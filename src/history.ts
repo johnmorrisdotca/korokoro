@@ -102,17 +102,23 @@ function readRoll(value: unknown): Roll | null {
  */
 export function parseHistory(text: string | null): Roll[] {
   if (text === null) return [];
+  let data: unknown;
   try {
-    const data = JSON.parse(text) as unknown;
-    const list = Array.isArray(data) ? data : (data as { rolls?: unknown })?.rolls;
-    if (!Array.isArray(list)) return [];
-    return list.flatMap((item) => {
-      const roll = readRoll(item);
-      return roll === null ? [] : [roll];
-    });
+    data = JSON.parse(text) as unknown;
   } catch {
     return [];
   }
+  const list = Array.isArray(data) ? data : (data as { rolls?: unknown })?.rolls;
+  if (!Array.isArray(list)) return [];
+  return list.flatMap((item) => {
+    try {
+      const roll = readRoll(item);
+      return roll === null ? [] : [roll];
+    } catch {
+      // A damaged record may fail while its saved values are converted.
+      return [];
+    }
+  });
 }
 
 /** A history as text, to keep in a browser's storage or anywhere else. `parseHistory` reads it back.

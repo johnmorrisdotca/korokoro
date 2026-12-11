@@ -178,11 +178,12 @@ export function takeOne(session: Session, index: number) {
 
 /** The tray in another language. A choice made with the tray's own chooser is remembered on the device. */
 export function setLocale(session: Session, next: string, remember: boolean) {
-  session.locale = next;
-  session.t = session.wordsFor(next);
+  const locale = next || "en";
+  session.locale = locale;
+  session.t = session.wordsFor(locale);
   if (remember) {
     try {
-      session.storage?.setItem(session.languageKey, next);
+      session.storage?.setItem(session.languageKey, locale);
     } catch {
       // Not remembered on a device that keeps nothing.
     }
