@@ -189,6 +189,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "1.4.0",
     "@playwright/test": "^1.63.0",
     "@types/react": "^19.0.0",
     "@vitest/coverage-v8": "5.0.2",

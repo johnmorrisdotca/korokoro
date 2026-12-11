@@ -16,7 +16,7 @@ test("every roll is kept, newest first, and the history is cleared when asked", 
   await tap(page, '[data-testid="kk-clear"]');
   // Clearing asks first on some trays; either way the list ends empty once confirmed.
   const again = page.locator('[data-testid="kk-clear"]');
-  if (await again.isVisible()) await again.click().catch(() => {});
+  if (await again.isVisible()) await again.click().catch(() => undefined);
   await expect(page.locator('[data-testid="kk-history-row"]')).toHaveCount(0);
   s = await sound(page, errors);
 });

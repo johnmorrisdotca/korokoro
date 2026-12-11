@@ -21,11 +21,11 @@ function fakeAudio(options: { state?: string; decodeFails?: boolean; resumeFails
       log.contexts += 1;
     }
     createGain() {
-      return { gain: { value: 1 }, connect() {} };
+      return { gain: { value: 1 }, connect: () => undefined };
     }
     createBiquadFilter() {
       log.filters += 1;
-      return { type: "", frequency: { value: 0 }, Q: { value: 0 }, connect() {} };
+      return { type: "", frequency: { value: 0 }, Q: { value: 0 }, connect: () => undefined };
     }
     createBuffer(_channels: number, length: number, rate: number) {
       return { duration: length / rate, getChannelData: () => new Float32Array(length) };
@@ -34,7 +34,7 @@ function fakeAudio(options: { state?: string; decodeFails?: boolean; resumeFails
       const source = {
         buffer: null as { duration: number } | null,
         playbackRate: { value: 1 },
-        connect() {},
+        connect: () => undefined,
         start(at: number, skip = 0) {
           log.started.push({ at, rate: source.playbackRate.value, seconds: source.buffer?.duration ?? 0, skip });
         },

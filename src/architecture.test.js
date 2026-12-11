@@ -1,4 +1,5 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { fullReadme } from "../scripts/full-readme.mjs";
@@ -16,4 +17,14 @@ describe("the README's Architecture", () => {
       .sort();
     expect(named).toEqual(files);
   });
+});
+
+it("keeps TypeScript checking on and documents any intentional type error", () => {
+  for (const path of readdirSync("src", { recursive: true }).filter((file) => /\.tsx?$/.test(file))) {
+    const code = readFileSync(join("src", path), "utf8");
+    expect(code, path).not.toMatch(/(?:\/\/|\/\*+)\s*@ts-nocheck\b/);
+    for (const [, explanation] of code.matchAll(/(?:\/\/|\/\*+)\s*@ts-expect-error([^\r\n*]*)/g)) {
+      expect(explanation.replace(/^\s*:?\s*/, "").trim().length, path).toBeGreaterThanOrEqual(3);
+    }
+  }
 });
