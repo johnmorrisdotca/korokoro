@@ -1,5 +1,9 @@
 node_modules/
+.pnpm-store/
 dist/
+coverage/
+.env*
+!.env.example
 site/
 test-results/
 playwright-report/
