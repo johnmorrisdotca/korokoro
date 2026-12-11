@@ -98,7 +98,7 @@ export function renderResult(session: Session) {
   if (session.empty) {
     refill(
       session.result,
-      h("div", { class: "kk-total", style: "opacity:.35" }, h("small", {}, session.t.pool), "–"),
+      h("div", { class: "kk-total", "data-waiting": "true" }, h("small", {}, session.t.pool), "–"),
       h("div", { class: "kk-sum" }, session.t.addToRoll),
       ...session.waiting(),
     );
@@ -108,7 +108,7 @@ export function renderResult(session: Session) {
     const { min, max } = rangeOf(session.spec);
     refill(
       session.result,
-      h("div", { class: "kk-total", style: "opacity:.35" }, h("small", {}, formatNotation(session.spec)), "?"),
+      h("div", { class: "kk-total", "data-waiting": "true" }, h("small", {}, formatNotation(session.spec)), "?"),
       h(
         "div",
         { class: "kk-sum" },

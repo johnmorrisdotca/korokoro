@@ -11,7 +11,7 @@ Tap dice to build a roll, up to ten in any mix from a d4 to a d100, or type any 
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/korokoro/docs/api/main/index.html"><img alt="102.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-102.7%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/korokoro/docs/api/main/index.html"><img alt="102.4 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-102.4%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/korokoro#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -869,7 +869,7 @@ however many there are. Anything else past ten is refused by name.
 - **Nothing depends on colour alone.** A die dropped, held, exploded or counted as a success is marked by shape (faded and struck through, a pin, a mark) as well as by colour, and a loaded die wears a mark everywhere it appears.
 - **Reduced motion is respected.** The tumble and the landing are skipped on a device that asks for less motion, and the sound starts off there too. Nothing on the felt moves when the dice land: the box stays one size.
 - **Sound is optional and never the only sign.** The speaker button mutes it and the choice is remembered; every roll is also written down.
-- **Light and dark** follow the page, and every colour is a custom property (see [Theming](#theming)); the colour pairs have not been measured against WCAG contrast ratios.
+- **Light and dark** follow the page, and every colour is a custom property (see [Theming](#theming)). The browser suite uses axe to check contrast and accessible names in the demo, embeds and documentation.
 - **Not yet.** The felt's dice are drawn as pictures, so a screen reader hears them through the result line and not die by die on the felt. The Japanese has not been read by a native reader (see [Languages](#languages)).
 
 ## Browser support
@@ -1010,17 +1010,23 @@ Korokoro is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install
-pnpm check                # lint, types and tests
+pnpm check                # format, lint, types, build, coverage, package and file sizes
+pnpm lint                 # Biome formatting and lint checks
+pnpm test:coverage        # Vitest coverage and minimums
 pnpm test:package        # pack it, install it, and use it as published
 pnpm test:cli            # the command line, as a child process
 pnpm test:tray           # the demo and the documentation site, built and tapped in real browsers
 pnpm test:readme         # run every example in this README against the built package
-pnpm site                # build the demo into ./site, then serve it
+pnpm site                # build the demo into ./site
 pnpm screenshots:readme  # take the README's pictures from the built demo, in light and dark
 pnpm docs:site           # build the documentation site
 pnpm docs:check          # type-check and run every public API and guide example
 pnpm size --write        # refresh the measured entry-point sizes
 ```
+
+Playwright checks the demo and docs with axe and compares desktop Chromium screenshots in the Linux image pinned in CI. The tests serve the built files through browser routes. Set `KOROKORO_TEST_PORT` to your assigned port when running in a worktree.
+
+`pnpm check` は Biome、型チェック、ビルド、Vitest のカバレッジと配布パッケージを検証します。`pnpm test:demo` は Playwright でデモとドキュメントを確認し、axe で検査し、CI と同じ Linux の Chromium でスクリーンショットを比較します。
 
 ## Contributing
 

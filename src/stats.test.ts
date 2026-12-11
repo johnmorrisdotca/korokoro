@@ -103,6 +103,17 @@ describe("history", () => {
     expect(parseHistory(JSON.stringify({ rolls: [{ ...good, faces: [31, 1] }] }))).toEqual([]);
   });
 
+  it("recovers valid rolls on both sides of corrupt records in storage", () => {
+    const first = made([2, 5], 6, "all", 1);
+    const last = made([3], 6, "all", 3);
+    const text = JSON.stringify({
+      version: 1,
+      rolls: [first, { ...first, spec: null }, { ...first, at: { toString: null, valueOf: null } }, last],
+    });
+    const storage = { getItem: () => text, setItem: () => undefined, removeItem: () => undefined };
+    expect(loadHistory(storage, "tray")).toMatchObject([first, last]);
+  });
+
   it("a storage that throws reads as empty and says it refused", () => {
     const broken = {
       getItem: () => {

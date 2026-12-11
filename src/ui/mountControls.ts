@@ -96,6 +96,7 @@ export function renderControls(session: Session) {
   // The pool: one chip for each kind of dice, and a tap on a chip takes one die of it away.
   const chips = all.map((group, index) => {
     const text = formatNotation(specOf([group]));
+    const action = fillIn(session.t.takeOne, { die: dieName(group), n: group.count });
     const chip = h(
       "button",
       {
@@ -105,8 +106,8 @@ export function renderControls(session: Session) {
         "data-value": dieName(group).slice(1),
         "data-lit": String(index === session.lit),
         "data-suggested": String(session.suggested),
-        "aria-label": formula ? text : fillIn(session.t.takeOne, { die: dieName(group), n: group.count }),
-        title: formula ? text : fillIn(session.t.takeOne, { die: dieName(group), n: group.count }),
+        "aria-label": formula ? text : `${text}. ${action}`,
+        title: formula ? text : action,
         disabled: formula,
       },
       h("span", {}, text),
@@ -121,7 +122,7 @@ export function renderControls(session: Session) {
       type: "button",
       class: "kk-clear",
       "data-testid": "kk-clear-pool",
-      "aria-label": session.t.clearPoolLabel,
+      "aria-label": `${session.t.clearPool}. ${session.t.clearPoolLabel}`,
       disabled: session.empty,
     },
     session.t.clearPool,

@@ -1,6 +1,5 @@
-// Keep published VitePress/TypeDoc addresses leading to the shared site's pages.
-// The source guides remain in docs/; this writes redirects, never another copy of their content.
-import { mkdirSync, writeFileSync } from "node:fs";
+// Keep published documentation addresses and apply Korokoro's local styles after the shared build.
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -32,8 +31,12 @@ const guideAliases = {
 };
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
-/** Restore the old documentation URLs after the shared generator builds its pages. */
+/** Restore the old documentation URLs and apply local styles after the shared build. */
 export default function docsCompatibility() {
+  const stylesheet = join(root, "site", "docs", "docs.css");
+  const accessibility = readFileSync(join(root, "demo", "accessibility.css"), "utf8");
+  if (!readFileSync(stylesheet, "utf8").endsWith(accessibility)) appendFileSync(stylesheet, `\n${accessibility}`);
+
   const model = modelOf(root);
   const aliases = new Map();
   for (const language of ["", "ja/"]) {

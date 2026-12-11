@@ -95,7 +95,7 @@ export function mountRoller(target: HTMLElement, options: RollerOptions = {}): R
     ...(tag.toLowerCase().startsWith("ja") ? STRINGS.ja : STRINGS.en),
     ...options.strings,
   });
-  let locale = options.locale ?? doc.documentElement.lang ?? "en";
+  let locale = options.locale || doc.documentElement.lang || "en";
   let t: RollerStrings = wordsFor(locale);
   const storage = options.storage === null ? undefined : (options.storage ?? defaultStorage());
   const storageKey = options.storageKey ?? "korokoro.history";

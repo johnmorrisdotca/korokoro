@@ -73,10 +73,7 @@ test("the iframe accepts canonical parameter names and writes no stored history"
 });
 
 test("the standalone die iframe validates attributes and honours false spellings", async ({ page }) => {
-  await open(page, "/embed/?size=small&sound=off");
-  await page.goto(
-    "http://korokoro.test/embed/die/?sides=20&face=7&width=120&rollable=off&sound=no&lang=ja&label=One%20die",
-  );
+  await open(page, "/embed/die/?sides=20&face=7&width=120&rollable=off&sound=no&lang=ja&label=One%20die");
   await expect(page.locator(".kk-die")).toBeVisible();
   const state = await page.locator("korokoro-die").evaluate((element) => ({
     face: element.face,

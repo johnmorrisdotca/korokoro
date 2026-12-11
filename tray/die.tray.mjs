@@ -180,7 +180,7 @@ test("the documentation opens both native dice: one rolls on a tap, one never do
   const errors = await open(page, "/korokoro/docs/guide/use.html");
   const example = page.locator("main").getByRole("link", { name: "Try both single dice", exact: true });
   const address = await example.getAttribute("href");
-  await page.goto(address.replace("https://johnmorrisdotca.github.io/korokoro/", "http://korokoro.test/"));
+  await page.goto(address.replace("https://johnmorrisdotca.github.io/korokoro/", "/"));
   const live = page.locator('[data-testid="solo-dice"]');
   await live.scrollIntoViewIfNeeded();
   await expect(live.locator('[data-testid="kk-solo-die"]')).toHaveCount(2);

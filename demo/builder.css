@@ -24,6 +24,11 @@ main {
 .family-bld-stage korokoro-roller {
   max-width: 100%;
 }
+.family-bld-stage korokoro-roller .kk-root {
+  background: var(--kk-surface);
+  border-radius: var(--kk-radius);
+  padding: 8px;
+}
 .family-bld-group {
   margin: 12px 0;
 }

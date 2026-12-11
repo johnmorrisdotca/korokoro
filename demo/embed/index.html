@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Korokoro · dice</title>
-<style>html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}body{padding:8px;box-sizing:border-box;font-family:system-ui}korokoro-roller{display:block;max-width:100%}.credit{display:block;text-align:right;font-size:12px;color:CanvasText;min-height:24px;margin-top:4px}</style>
-</head><body><korokoro-roller id="roller" storage="none" keyboard="false"></korokoro-roller>
+<link rel="stylesheet" href="../accessibility.css">
+<style>html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}body{padding:8px;box-sizing:border-box;font-family:system-ui}korokoro-roller{display:block;max-width:100%}korokoro-roller .kk-root{background:var(--kk-surface);border-radius:var(--kk-radius)}.credit{display:block;text-align:right;font-size:12px;color:CanvasText;min-height:24px;margin-top:4px}</style>
+</head><body><main><h1 class="korokoro-sr-only" id="title">Korokoro dice tray</h1><korokoro-roller id="roller" storage="none" keyboard="false"></korokoro-roller>
 <a class="credit" href="https://johnmorrisdotca.github.io/korokoro/" target="_blank" rel="noopener">Korokoro</a>
+</main>
 <script type="module">
 import { parseNotation, formatNotation } from "../dist/index.js";
 import "../dist/element-define.js";
@@ -20,6 +22,7 @@ for (const [name, values] of Object.entries(choices)) {
 }
 const lang = q.get("lang") === "ja" ? "ja" : q.get("lang") === "en" ? "en" : String(navigator.language).toLowerCase().startsWith("ja") ? "ja" : "en";
 document.documentElement.lang = lang;
+if (lang === "ja") document.getElementById("title").textContent = "コロコロのダイストレイ";
 element.setAttribute("lang", lang);
 for (const name of ["sound", "hold", "placeholder", "keyboard", "wide", "language-chooser", "dice-war"]) {
   const value = q.get(name);
