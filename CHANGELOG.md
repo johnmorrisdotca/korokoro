@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The development gate runs Biome's shared rules, strict TypeScript, Vitest with a coverage floor and an installed-package check. Playwright adds screenshot comparisons and axe accessibility checks for the demo, embeds and documentation.
+- The tray's visible control labels are part of their accessible names, its idle result has stronger contrast, and the embed pages have headings for screen readers. The tray defaults to English on pages without a language, and corrupt history entries leave the other rolls intact.
 - Source files over 500 lines are split by what they do (dice, odds, Dice War, the command line, the tray and its panels, and their tests), with the same exports and no change to the package. `pnpm check` now runs `scripts/check-max-lines.mjs`, which fails a file over 500 lines.
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 

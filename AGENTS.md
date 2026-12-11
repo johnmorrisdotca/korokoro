@@ -1,3 +1,7 @@
 # Agents: korokoro
 
 - **Ports.** Only 8700 to 8724 (this repo's block): 8700 demo and dev server, 8701 browser tests, 8702 pictures, 8703 and up for anything else and for worktrees. Nothing here opens a port today: the demo tests and the README pictures serve `site/` to the browser through routes. A server or Playwright run of your own names its port explicitly, inside the block, and never falls back to a tool default. Check `lsof -iTCP:<port> -sTCP:LISTEN` before taking one.
+- **Gate.** `pnpm check` runs Biome, strict no-emit TypeScript, the build, Vitest with V8 coverage, the packed-package check and the file-size checks. `pnpm test:coverage` measures lines, branches, functions and statements. The thresholds in `vitest.config.ts` may only rise.
+- **Browsers.** Run `KOROKORO_TEST_PORT=8701 pnpm test:demo` in the normal checkout, or substitute the port assigned to your worktree. Playwright runs the demo and docs with axe accessibility checks. The desktop Chromium screenshots use the Linux image pinned in CI. Regenerate a baseline with `pnpm test:demo e2e/demo-quality.demo.mjs --project=chromium-desk --grep screenshot --update-snapshots` with the same port and image.
+
+`pnpm check` は Biome、厳格な TypeScript 型チェック、ビルド、Vitest の V8 カバレッジ、配布パッケージとファイルサイズを検証します。`pnpm test:coverage` で行・分岐・関数・文のカバレッジを測定します。しきい値は引き上げることだけができます。`pnpm test:demo` は Playwright でデモとドキュメントを開き、axe で検査し、CI と同じ Linux の Chromium でスクリーンショットを比較します。

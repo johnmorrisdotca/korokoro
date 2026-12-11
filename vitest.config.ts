@@ -8,7 +8,7 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.fixture.ts", "src/**/*.data.ts"],
-      thresholds: { lines: 59, branches: 59, functions: 48, statements: 60 },
+      thresholds: { lines: 84, branches: 77, functions: 74, statements: 82 },
     },
   },
 });
