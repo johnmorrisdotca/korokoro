@@ -39,7 +39,7 @@ describe("the documentation site's shared files", () => {
   });
 
   it("are wired in: the scripts, the dev dependencies, the Pages step and the ignored examples folder", () => {
-    expect(pkg.scripts["docs:site"]).toBe("pnpm build && node scripts/docs-site.mjs build");
+    expect(pkg.scripts["docs:site"]).toBe("pnpm build && node scripts/docs-site.mjs build && node scripts/docs-compat.mjs");
     expect(pkg.scripts["docs:check"]).toBe("pnpm build && node scripts/docs-site.mjs check");
     expect(pkg.scripts.size).toBe("node scripts/docs-site.mjs size");
     expect(pkg.scripts["test:demo"]).toMatch(/pnpm site && node scripts\/docs-site\.mjs build && playwright test/);

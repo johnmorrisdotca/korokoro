@@ -34,7 +34,7 @@ export async function open(page, query = "?seed=tray") {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://korokoro.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     // The demo, and beside it the pages that try the custom element and the Vue component, with Vue's own browser build for the second.
     // The documentation site is built for the address it is published at: /korokoro/docs/ is site/docs.
@@ -72,9 +72,8 @@ export async function open(page, query = "?seed=tray") {
         })
       : route.fulfill({ status: 404, body: "" });
   });
-  await page.goto(`http://korokoro.test/${query.startsWith("/") ? query.slice(1) : query}`);
-  // Every page has a tray but the plain-output page and the page that frames it.
-  if (!/^\/(api\/|pages\/frame|korokoro\/docs\/guide)/.test(query))
+  await page.goto(query.startsWith("/") ? query : `/${query}`);
+  if (!/^\/(api\/|embed\/die\/|pages\/frame|korokoro\/docs\/)/.test(query))
     await expect(page.locator('[data-testid="kk-tray"]')).toBeVisible();
   return errors;
 }

@@ -8,7 +8,7 @@ export const STYLE_ID = "korokoro-style";
 /** The tray's stylesheet. */
 export const CSS = `
 .kk-root {
-  --kk-surface: #fbf8f1; --kk-ink: #1f2320; --kk-muted: #6b6f68; --kk-rule: #ddd6c6;
+  --kk-surface: #fbf8f1; --kk-ink: #1f2320; --kk-muted: #62665f; --kk-rule: #ddd6c6;
   --kk-felt: #2f5d4a; --kk-felt-deep: #1f4135; --kk-felt-ink: #f3efe4;
   --kk-accent: #b5452c; --kk-accent-ink: #fff; --kk-good: #2f7a4f; --kk-bad: #b5452c;
   --kk-die: #fffdf7; --kk-die-edge: #c9bfa9; --kk-die-ink: #1f2320; --kk-pip-one: #b5452c;
@@ -171,9 +171,9 @@ button.kk-die[aria-pressed="true"]::before { content: attr(data-tag); position: 
 .kk-luck[data-waiting="true"] { opacity: .3; min-height: 3.1em; align-content: start; }
 @media (min-width: 700px) { .kk-felt { min-height: 272px; } .kk-result { min-height: 226px; } }
 .kk-total { font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.kk-total[data-waiting="true"] { color: var(--kk-muted); }
 .kk-total small { font-size: .9rem; font-weight: 600; color: var(--kk-muted); letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 4px; }
 .kk-sum { font-variant-numeric: tabular-nums; color: var(--kk-muted); font-size: .95rem; }
-.kk-sum s { opacity: .6; }
 .kk-badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: .8rem; background: var(--kk-ink); color: var(--kk-surface); }
 .kk-badge[data-tone="good"] { background: #e0b43b; color: #1f2320; }
 .kk-badge[data-tone="bad"] { background: var(--kk-bad); color: #fff; }

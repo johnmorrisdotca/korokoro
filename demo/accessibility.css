@@ -1,0 +1,18 @@
+/* Muted labels need AA contrast on both the light paper and the light surface. */
+:root[data-theme="light"] {
+  --muted: #62665f;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --muted: #62665f;
+  }
+}
+
+.korokoro-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

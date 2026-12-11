@@ -155,7 +155,7 @@
     "typecheck": "tsc -p tsconfig.check.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "docs:site": "pnpm build && node scripts/docs-site.mjs build",
+    "docs:site": "pnpm build && node scripts/docs-site.mjs build && node scripts/docs-compat.mjs",
     "test:tray": "pnpm test:demo",
     "test:languages": "pnpm build && node scripts/check-languages.mjs",
     "test:cli": "pnpm build && node scripts/check-cli.mjs",

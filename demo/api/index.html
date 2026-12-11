@@ -7,6 +7,7 @@
     <meta name="description" content="Roll dice from an address: ?roll=2d6+3 gives the roll as plain text, JSON or CSV, with exact odds. It runs in your browser." />
     <meta name="theme-color" content="#2f5d4a" />
     <link rel="stylesheet" href="../family.css" />
+    <link rel="stylesheet" href="../accessibility.css" />
     <link rel="stylesheet" href="../korokoro.css" />
     <style>
       /* This page's own: the answer, as large as it needs to be, and nothing beside it. */
@@ -18,9 +19,10 @@
   </head>
   <body>
     <main>
+      <h1 class="korokoro-sr-only" id="api-title">Plain-text dice output</h1>
       <pre id="out" data-testid="api-out" aria-live="polite"></pre>
       <p id="err" data-testid="api-err" role="alert" hidden></p>
-      <p class="note" data-testid="api-note">
+      <p class="note" lang="en" data-testid="api-note">
         This page runs in your browser. Nothing is sent anywhere, and there is no server to ask: a program cannot fetch dice from this address, because what comes
         back is this page, not the answer. A program should use <a href="https://github.com/johnmorrisdotca/korokoro#the-command-line">the command line</a> or
         <a href="https://github.com/johnmorrisdotca/korokoro#use-it-in-your-project">the package</a>. A page can embed this one in a frame and be sent the answer:
@@ -71,7 +73,10 @@ A + in dice is written %2B in an address, as a # is %23.
       out.dataset.code = String(result.code);
       err.textContent = result.err;
       err.hidden = result.err === "";
-      document.documentElement.lang = new URLSearchParams(location.search).get("lang") === "ja" ? "ja" : "en";
+      if (new URLSearchParams(location.search).get("lang") === "ja") {
+        document.documentElement.lang = "ja";
+        document.getElementById("api-title").textContent = "ダイスの結果をテキストで表示";
+      }
 
       /** What is sent to a page that frames this one: the answer, and the JSON read when that is what was asked for. */
       function message(query, made) {
