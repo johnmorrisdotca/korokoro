@@ -56,7 +56,7 @@ that counts for something other than its face.
 | `-j`, `--json` | Print JSON: `{ "format": 1, "generator": …, "rolls": [ … ] }`, the same shape `toJSON` writes and `fromJSON` reads |
 | `--csv` | Print CSV, with a header |
 | `--stdin` | Read dice from standard input, one roll to a line. Windows line endings are fine |
-| `--lang <en\|ja>` | English or Japanese. Otherwise `LC_ALL`, `LC_MESSAGES` or `LANG` decides, and where none is set (Windows), the system's language |
+| `--lang <en\|ja\|fr>` | English, Japanese or French. Otherwise `LC_ALL`, `LC_MESSAGES` or `LANG` decides, and where none is set (Windows), the system's language |
 | `--no-color` | No colour. `NO_COLOR` is honoured too, and output that is piped is never coloured |
 | `-h`, `--help`, `-v`, `--version` | |
 

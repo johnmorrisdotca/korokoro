@@ -120,7 +120,7 @@ export function oddsPanel(
   onTarget: (value: number) => void,
   holding: { odds: Distribution; held: number; rest: string } | null = null,
   game: Preset | null = null,
-  language: "en" | "ja" = "en",
+  language: "en" | "ja" | "fr" = "en",
 ): HTMLElement {
   const times = spec.times ?? 1;
   // How the game's roll comes out, outcome by outcome, each counted exactly.

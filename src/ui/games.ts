@@ -33,13 +33,13 @@ export type PlayedGame = { name: string; says: string; chosen: boolean; choose: 
 export function gamesPanel(
   state: GamesState,
   chosen: Preset | null,
-  japanese: boolean,
+  language: "en" | "ja" | "fr",
   t: RollerStrings,
   choose: (preset: Preset) => void,
   stop: () => void,
   played: PlayedGame | null = null,
 ): HTMLElement {
-  const name = (p: Preset) => (japanese ? p.nameJa : p.name);
+  const name = (p: Preset) => (language === "ja" ? p.nameJa : language === "fr" ? p.nameFr : p.name);
   const search = h("input", {
     type: "search",
     class: "kk-field",
@@ -68,7 +68,7 @@ export function gamesPanel(
         },
         h("b", {}, name(preset)),
         h("code", {}, preset.notation),
-        h("span", {}, japanese ? preset.saysJa : preset.says),
+        h("span", {}, language === "ja" ? preset.saysJa : language === "fr" ? preset.saysFr : preset.says),
       );
       button.addEventListener("click", () => choose(preset));
       entries.set(preset.id, button);

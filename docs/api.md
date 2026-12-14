@@ -130,7 +130,7 @@ expectedHighest(spec, times): number           // the best of several rolls, on 
 
 ```ts
 PRESETS: readonly Preset[]                // every game; `presets` is the same list
-getPreset(name): Preset | undefined       // by id, name, Japanese name or any other name
+getPreset(name): Preset | undefined       // by id, name, Japanese or French name or any other name
 findPresets(search): Preset[]             // what the tray's search finds
 presetSpec(preset): RollSpec              // its dice
 rollPreset(name, { source?, at?, before?, language? }): PresetRoll  // throws RangeError for an unknown name
@@ -211,8 +211,8 @@ mountRoller(element: HTMLElement, options?: RollerOptions): RollerHandle
 | `wide` | `false` | Tray and panels side by side on a screen 900px or wider |
 | `size` | `"large"` | How much is drawn. `"small"`: the felt and the result alone, for the dice it was given. `"medium"`: those and the choice of dice. `"large"`: everything, with history, stats and odds |
 | `onRoll` | none | Called with each `Roll` once it has landed |
-| `locale` | the page's `lang` | Numbers and times; `"ja…"` also picks the Japanese words |
-| `strings` | English or Japanese | Your own words, for any language: `{ ...STRINGS.en, total: "Suma" }` |
+| `locale` | the page's `lang` | Numbers and times; `"ja…"` also picks the Japanese words, `"fr…"` the French |
+| `strings` | English, Japanese or French | Your own words, for any language: `{ ...STRINGS.en, total: "Suma" }` |
 | `storage` | `localStorage` | Where the history and the mute choice are kept; `null` keeps nothing |
 | `storageKey` | `"korokoro.history"` | The key for the history; the mute choice is kept under this key plus `.muted` |
 | `query` | the page's own | A query string that may hold a shared roll or a seed |
@@ -234,7 +234,7 @@ type RollerHandle = {
   roll(): void;                         // throw the dice showing
   history(): readonly Roll[];
   setSpec(spec: Partial<RollSpec>): void;  // part of the dice, or a whole spec
-  setLocale(locale: string): void;         // "ja…" for Japanese, anything else English
+  setLocale(locale: string): void;         // "ja…" Japanese, "fr…" French, else English
   destroy(): void;
 };
 ```

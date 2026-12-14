@@ -235,7 +235,7 @@ describe("limits", () => {
   });
 
   it("the tray's words name the same limits the code keeps", () => {
-    for (const words of [STRINGS.en, STRINGS.ja]) {
+    for (const words of [STRINGS.en, STRINGS.ja, STRINGS.fr]) {
       expect(words.notationCount).toContain(String(MAX_DICE));
       expect(words.notationSides).toContain(String(MAX_SIDES));
       expect(words.notationBonus).toContain(String(MAX_MODIFIER));
@@ -253,6 +253,7 @@ describe("limits", () => {
       }
     }
     expect(Object.keys(STRINGS.ja).sort()).toEqual(Object.keys(STRINGS.en).sort());
+    expect(Object.keys(STRINGS.fr).sort()).toEqual(Object.keys(STRINGS.en).sort());
   });
 });
 

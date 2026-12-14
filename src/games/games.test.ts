@@ -57,7 +57,7 @@ describe("every preset", () => {
     expect(preset.reading in READERS).toBe(true);
     const thrown = rollPreset(preset.id, { source: seededSource(`preset ${preset.id}`), at: 1 });
     expect(thrown.rolls.length).toBe(spec!.times ?? 1);
-    for (const language of ["en", "ja"] as const) {
+    for (const language of ["en", "ja", "fr"] as const) {
       const reading = readPreset(preset, thrown.roll, [], language);
       expect(reading.text, `${preset.id} ${reading.outcome}`).not.toContain("{");
       // Every outcome has its words, in both languages; only a die that says it all itself is silent.
@@ -79,6 +79,9 @@ describe("every preset", () => {
       expect(`${preset.reading}.${reading.outcome}` in READING_WORDS.ja, `${preset.reading}.${reading.outcome}`).toBe(
         true,
       );
+      expect(`${preset.reading}.${reading.outcome}` in READING_WORDS.fr, `${preset.reading}.${reading.outcome}`).toBe(
+        true,
+      );
       expect(reading.text).not.toContain("{");
       before.push(r);
       if (before.length > 6) before.shift();
@@ -87,6 +90,8 @@ describe("every preset", () => {
     expect(preset.nameJa.length).toBeGreaterThan(1);
     expect(preset.says.length).toBeGreaterThan(10);
     expect(preset.saysJa.length).toBeGreaterThan(3);
+    expect(preset.nameFr.length).toBeGreaterThan(1);
+    expect(preset.saysFr.length).toBeGreaterThan(3);
     expect(preset.how.length).toBeGreaterThan(20);
     // No stakes, no betting advice, no money words: children use the site this is made for.
     expect(`${preset.says} ${preset.how}`).not.toMatch(
@@ -105,15 +110,21 @@ describe("every preset", () => {
       expect(presetOdds(preset, undefined, "ja")!.every((line) => line.text !== "" && !line.text.includes("{"))).toBe(
         true,
       );
+      expect(presetOdds(preset, undefined, "fr")!.every((line) => line.text !== "" && !line.text.includes("{"))).toBe(
+        true,
+      );
     }
   });
 
   it("the words in both languages cover the same outcomes and keep the same places to fill", () => {
     expect(Object.keys(READING_WORDS.ja).sort()).toEqual(Object.keys(READING_WORDS.en).sort());
+    expect(Object.keys(READING_WORDS.fr).sort()).toEqual(Object.keys(READING_WORDS.en).sort());
     const places = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1] as string).sort();
     for (const key of Object.keys(READING_WORDS.en) as (keyof typeof READING_WORDS.en)[]) {
       // Japanese may leave a figure out where the sentence does not need it, never add one.
       for (const place of places(READING_WORDS.ja[key] as string))
+        expect(places(READING_WORDS.en[key] as string).concat(["dice", "total"]), key).toContain(place);
+      for (const place of places(READING_WORDS.fr[key] as string))
         expect(places(READING_WORDS.en[key] as string).concat(["dice", "total"]), key).toContain(place);
     }
   });
@@ -121,6 +132,10 @@ describe("every preset", () => {
   it("is found by its name, its other names and a search", () => {
     expect(getPreset("yahtzee")?.id).toBe("yahtzee");
     expect(getPreset("Yacht")?.id).toBe("yahtzee");
+    expect(getPreset("Yam's")?.id).toBe("yahtzee");
+    expect(getPreset("Videau")?.id).toBe("doubling-cube");
+    expect(getPreset("Roche, papier, ciseaux")?.id).toBe("rock-paper-scissors");
+    expect(findPresets("cauris").map((p) => p.id)).toEqual(["pachisi"]);
     expect(getPreset("Ten Thousand")?.id).toBe("farkle");
     expect(getPreset("10000")?.id).toBe("farkle");
     expect(getPreset("丁半")?.id).toBe("cho-han");

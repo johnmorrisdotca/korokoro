@@ -6,6 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The tray, the single die, the command line and the games' names, descriptions and readings in French: `locale: "fr"`, `lang="fr"` on the elements and the embeds, `--lang fr`, or a page in French. Every tray string is listed beside its English in `docs/strings-fr.md`. `Preset` gains `nameFr` and `saysFr`, and the language of `readPreset`, `rollPreset` and `presetOdds` may be `"fr"`.
 - The development gate runs Biome's shared rules, strict TypeScript, Vitest with a coverage floor and an installed-package check. Playwright adds screenshot comparisons and axe accessibility checks for the demo, embeds and documentation.
 - The tray's visible control labels are part of their accessible names, its idle result has stronger contrast, and the embed pages have headings for screen readers. The tray defaults to English on pages without a language, and corrupt history entries leave the other rolls intact.
 - Source files over 500 lines are split by what they do (dice, odds, Dice War, the command line, the tray and its panels, and their tests), with the same exports and no change to the package. `pnpm check` now runs `scripts/check-max-lines.mjs`, which fails a file over 500 lines.

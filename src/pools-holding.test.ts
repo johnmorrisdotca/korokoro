@@ -147,7 +147,7 @@ describe("holding dice", () => {
 });
 
 it("the tray's words for the new refusals name the limits the code keeps", () => {
-  for (const words of [STRINGS.en, STRINGS.ja]) {
+  for (const words of [STRINGS.en, STRINGS.ja, STRINGS.fr]) {
     expect(words.notationKinds).toContain(String(MAX_GROUPS));
     expect(words.notationKinds).toContain("{part}");
     expect(words.notationMinus).toContain("{part}");

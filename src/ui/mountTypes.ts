@@ -14,7 +14,7 @@ import type { RollerStrings } from "./strings.ts";
  * ```
  */
 export type RollerOptions = {
-  /** For numbers and times, and for which built-in words to use: "ja…" is Japanese, anything else English. */
+  /** For numbers and times, and for which built-in words to use: "ja…" is Japanese, "fr…" is French, anything else English. */
   locale?: string;
   /** Words to use instead of the built-in ones. */
   strings?: Partial<RollerStrings>;
@@ -74,7 +74,7 @@ export type RollerOptions = {
    * (`diceWar.ts` has the rules). Off unless asked for, so a tray that does not want a game in it is as it was.
    */
   diceWar?: boolean;
-  /** Whether the tray offers its own small choice of language, English or 日本語, remembered on the device. Off unless asked for, so the tray stays as plain as it was. */
+  /** Whether the tray offers its own small choice of language, English, 日本語 or Français, remembered on the device. Off unless asked for, so the tray stays as plain as it was. */
   languageChooser?: boolean;
   /**
    * How much of the tray is drawn, for a tray put into a small space on
@@ -114,7 +114,7 @@ export type RollerHandle = {
   history(): readonly Roll[];
   /** Change part of the dice, or all of them: a spec with its count, sides, bonus and keep all given, as `parseNotation` returns, replaces the lot. */
   setSpec(spec: Partial<RollSpec>): void;
-  /** Change the tray's language: "ja…" for Japanese, anything else for English, with `strings` still laid over it. */
+  /** Change the tray's language: "ja…" for Japanese, "fr…" for French, anything else for English, with `strings` still laid over it. */
   setLocale(locale: string): void;
   /** Lay the felt in another cloth, at once, keeping every die and roll: "green", "blue", "red", "black" or "wood". */
   setCloth(cloth: Cloth): void;

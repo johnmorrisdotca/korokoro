@@ -31,7 +31,7 @@ for it.
 | `odds=1` | Show the exact odds and do not roll |
 | `game=yahtzee` | A game's dice, read the way the game reads them. `games` lists them |
 | `max-dice=40` | Allow up to that many plain dice in a roll, 10 to 100 |
-| `lang=ja` | English (the default) or Japanese |
+| `lang=ja` | English (the default), Japanese (`ja`) or French (`fr`) |
 
 With no `roll` it shows this list. The answers are the command line's: the
 page hands the address to the same function `koro` is, so

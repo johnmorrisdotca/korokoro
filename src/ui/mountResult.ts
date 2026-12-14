@@ -148,9 +148,7 @@ export function renderResult(session: Session) {
   );
   // What the game makes of the roll, in the game's words.
   const reading =
-    session.game === null
-      ? null
-      : readPreset(session.game, r, session.gameRolls.slice(0, -1), session.japanese() ? "ja" : "en");
+    session.game === null ? null : readPreset(session.game, r, session.gameRolls.slice(0, -1), session.language());
   const says =
     reading === null || reading.text === ""
       ? null
@@ -168,9 +166,7 @@ export function renderResult(session: Session) {
       const line = session.sumLine(one);
       line.removeAttribute("data-testid");
       const words =
-        session.game === null
-          ? ""
-          : readPreset(session.game, one, set.slice(0, i), session.japanese() ? "ja" : "en").text;
+        session.game === null ? "" : readPreset(session.game, one, set.slice(0, i), session.language()).text;
       return h(
         "li",
         { "data-mark": mark, "data-testid": "kk-set-line" },
@@ -224,7 +220,11 @@ export function renderResult(session: Session) {
       h(
         "div",
         { class: "kk-total kk-words", "data-testid": "kk-total", "data-tone": reading.tone },
-        h("small", {}, `${session.japanese() ? session.game.nameJa : session.game.name} · ${formatNotation(r.spec)}`),
+        h(
+          "small",
+          {},
+          `${session.language() === "ja" ? session.game.nameJa : session.language() === "fr" ? session.game.nameFr : session.game.name} · ${formatNotation(r.spec)}`,
+        ),
         h("span", { "data-testid": "kk-reading" }, reading.text),
       ),
       r.faces.length > 1 ? session.sumLine(r) : h("div", { class: "kk-sum" }, "\u00a0"),
@@ -353,7 +353,7 @@ export function renderPanels(session: Session) {
         (value) => (session.goal = value),
         holding,
         session.game,
-        session.japanese() ? "ja" : "en",
+        session.language(),
       ),
     );
   }

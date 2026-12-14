@@ -34,7 +34,7 @@ export interface Session {
   readonly gamesState: GamesState;
   exportOpen: boolean;
   exportSaid: string;
-  readonly japanese: () => boolean;
+  readonly language: () => "en" | "ja" | "fr";
   readonly TRAY_TIMES: 10;
   readonly setsKey: string;
   sets: DiceSet[];

@@ -1,6 +1,7 @@
 import { type Roll, type RollSpec, roll, rollMany } from "../dice.ts";
 import { parseNotation } from "../notation.ts";
 import { cryptoSource, type RandomSource } from "../random.ts";
+import { GROUP_WORDS } from "./groupWords.data.ts";
 import { PRESETS } from "./presets.data.ts";
 import { type diceFor, type Outcome, patternsOf, READERS, type ReadingId, readDiceAs } from "./readings.ts";
 import { READING_WORDS } from "./words.ts";
@@ -38,6 +39,8 @@ export type Preset = {
   name: string;
   /** The same in Japanese, for the tray. */
   nameJa: string;
+  /** The same in French, for the tray. */
+  nameFr: string;
   /** Other names it is found by: an older or public-domain name, a name in another language. */
   aliases: string[];
   family: GameFamily;
@@ -59,6 +62,8 @@ export type Preset = {
   says: string;
   /** The same in Japanese. */
   saysJa: string;
+  /** The same in French. */
+  saysFr: string;
   /** How the dice are used in the game, in a few sentences of our own. */
   how: string;
   /** Where the rule can be read. Left out of a preset that has no rule to cite, such as a coin. */
@@ -89,7 +94,12 @@ export function getPreset(name: string): Preset | undefined {
   if (wanted === "") return undefined;
   return (
     PRESETS.find((p) => plainName(p.id) === wanted || plainName(p.name) === wanted) ??
-    PRESETS.find((p) => plainName(p.nameJa) === wanted || p.aliases.some((a) => plainName(a) === wanted))
+    PRESETS.find(
+      (p) =>
+        plainName(p.nameJa) === wanted ||
+        plainName(p.nameFr) === wanted ||
+        p.aliases.some((a) => plainName(a) === wanted),
+    )
   );
 }
 
@@ -112,9 +122,10 @@ export function findPresets(search: string): Preset[] {
     .split(/\s+/)
     .filter((w) => w !== "");
   return PRESETS.filter((p) => {
-    const about = `${p.name} ${p.nameJa} ${p.aliases.join(" ")} ${p.says} ${p.saysJa} ${p.notation} ${p.id}`
-      .toLowerCase()
-      .normalize("NFKD");
+    const about =
+      `${p.name} ${p.nameJa} ${p.nameFr} ${p.aliases.join(" ")} ${p.says} ${p.saysJa} ${p.saysFr} ${p.notation} ${p.id}`
+        .toLowerCase()
+        .normalize("NFKD");
     return words.every((w) => about.includes(w));
   });
 }
@@ -158,15 +169,15 @@ const fill = (template: string, values: Outcome["values"]) =>
 /**
  * Read a roll the way a game does. `before` is the rolls made just before it
  * in the same game, oldest first, for a game that reads a roll in their
- * light: the point in craps, a turn's total in Pig. `language` is "en" or
- * "ja". The roll may be of other dice than the preset opens with (a pool made
+ * light: the point in craps, a turn's total in Pig. `language` is "en", "ja"
+ * or "fr". The roll may be of other dice than the preset opens with (a pool made
  * larger, a bonus added): it is read all the same.
  *
  * @param preset - The game preset whose dice and reading are used.
  * @param thrown - The completed roll to read or announce.
  * @param before - Earlier rolls needed by a reading with a running result.
- * @param language - English or Japanese for the reading text.
- * @returns Read a roll the way a game does. `before` is the rolls made just before it in the same game, oldest first, for a game that reads a roll in their light: the point in craps, a turn's total in Pig. `language` is "en" or "ja". The roll may be of other dice than the preset opens with (a pool made larger, a bonus added): it is read all the same.
+ * @param language - English, Japanese or French for the reading text.
+ * @returns Read a roll the way a game does. `before` is the rolls made just before it in the same game, oldest first, for a game that reads a roll in their light: the point in craps, a turn's total in Pig. `language` is "en", "ja" or "fr". The roll may be of other dice than the preset opens with (a pool made larger, a bonus added): it is read all the same.
 
  *
  * @example
@@ -183,7 +194,7 @@ export function readPreset(
   preset: Preset,
   thrown: Roll,
   before: readonly Roll[] = [],
-  language: "en" | "ja" = "en",
+  language: "en" | "ja" | "fr" = "en",
 ): PresetReading {
   const outcome = readDiceAs(preset.reading, thrown, preset.runs === true ? before : [], preset.options ?? {});
   return {
@@ -233,7 +244,7 @@ export type PresetRoll = {
  */
 export function rollPreset(
   name: string,
-  options: { source?: RandomSource; at?: number; before?: readonly Roll[]; language?: "en" | "ja" } = {},
+  options: { source?: RandomSource; at?: number; before?: readonly Roll[]; language?: "en" | "ja" | "fr" } = {},
 ): PresetRoll {
   const preset = getPreset(name);
   if (preset === undefined) throw new RangeError(`korokoro: no game is called “${name}”`);
@@ -281,7 +292,7 @@ export type OutcomeOdds = {
  *
  * @param preset - The game preset whose dice and reading are used.
  * @param spec - Dice counts, sides, rules and modifier; omitted fields use the documented defaults.
- * @param language - English or Japanese for the reading text.
+ * @param language - English, Japanese or French for the reading text.
  * @returns The exact odds of each outcome of a game's first roll: a natural in craps, each hand in chinchirorin, each result of a Risk battle. Every way the dice can fall is counted, in whole numbers. `spec` is the preset's own dice unless others are given (a larger pool, fewer battle dice). null where there is nothing to count: a reading that is only the total, whose odds `distributionOf` gives; a reading that depends on the order of the dice; or dice that are rerolled or explode.
 
  *
@@ -296,7 +307,7 @@ export type OutcomeOdds = {
 export function presetOdds(
   preset: Preset,
   spec: RollSpec = presetSpec(preset),
-  language: "en" | "ja" = "en",
+  language: "en" | "ja" | "fr" = "en",
 ): OutcomeOdds[] | null {
   if (["sum", "scores", "faces", "d66", "counts", "shutTheBox", "percentile", "highest"].includes(preset.reading))
     return null;
@@ -388,99 +399,3 @@ const GROUPED = new Set([
   "cowries.move",
   "cowries.grace",
 ]);
-
-/** The words for a line of odds that gathers several figures. */
-const GROUP_WORDS: { en: Record<string, string>; ja: Record<string, string> } = {
-  en: {
-    "doubles.total": "No doubles",
-    "doubles.doubles": "Doubles",
-    "robber.total": "Any other total",
-    "backgammon.moves": "Two different numbers",
-    "backgammon.doubles": "Doubles",
-    "sixAgain.move": "One to five",
-    "craps.natural": "A natural (7 or 11)",
-    "craps.craps": "Craps (2, 3 or 12)",
-    "craps.point": "A point (4, 5, 6, 8, 9 or 10)",
-    "hazard.nick": "A nick",
-    "hazard.out": "Out",
-    "hazard.chance": "A chance",
-    "yahtzee.yahtzee": "Yahtzee",
-    "yahtzee.four": "Four of a kind",
-    "yahtzee.three": "Three of a kind",
-    "yahtzee.chance": "Nothing but chance",
-    "farkle.scores": "Something scores",
-    "bunco.three": "Three alike",
-    "bunco.count": "Anything else",
-    "pig.turn": "Two to six",
-    "shipCaptainCrew.crew": "Ship, captain and crew",
-    "mexico.doubles": "Doubles",
-    "mexico.number": "Anything else",
-    "sicBo.big": "Big",
-    "sicBo.small": "Small",
-    "sicBo.triple": "A triple",
-    "choHan.cho": "Chō (even)",
-    "choHan.han": "Han (odd)",
-    "chinchirorin.arashi": "Arashi (a triple but ones)",
-    "chinchirorin.point": "A pair and a point",
-    "d20.natural20": "A natural 20",
-    "d20.natural1": "A natural 1",
-    "d20.total": "Anything else",
-    "bladesPool.partial": "A 4 or a 5 at best",
-    "bladesPool.bad": "A 3 at best",
-    "pbta.strong": "10 or more",
-    "pbta.weak": "7 to 9",
-    "pbta.miss": "6 or less",
-    "rollUnder.under": "5 to 16: a success at that skill or more",
-    "rollUnder.critical": "3 or 4: always a critical success",
-    "rollUnder.fail": "17: a failure",
-    "rollUnder.fumble": "18: always a critical failure",
-    "cowries.move": "Two to five up",
-    "cowries.grace": "None, one or six up: a grace",
-  },
-  ja: {
-    "doubles.total": "ゾロ目以外",
-    "doubles.doubles": "ゾロ目",
-    "robber.total": "7以外",
-    "backgammon.moves": "異なる2つの目",
-    "backgammon.doubles": "ゾロ目",
-    "sixAgain.move": "1〜5",
-    "craps.natural": "ナチュラル（7か11）",
-    "craps.craps": "クラップス（2・3・12）",
-    "craps.point": "ポイント（4・5・6・8・9・10）",
-    "hazard.nick": "ニック",
-    "hazard.out": "アウト",
-    "hazard.chance": "チャンス",
-    "yahtzee.yahtzee": "ヤッツィー",
-    "yahtzee.four": "フォーカード",
-    "yahtzee.three": "スリーカード",
-    "yahtzee.chance": "チャンスのみ",
-    "farkle.scores": "得点あり",
-    "bunco.three": "3個そろい",
-    "bunco.count": "それ以外",
-    "pig.turn": "2〜6",
-    "shipCaptainCrew.crew": "船・船長・乗組員",
-    "mexico.doubles": "ゾロ目",
-    "mexico.number": "それ以外",
-    "sicBo.big": "大",
-    "sicBo.small": "小",
-    "sicBo.triple": "ゾロ目",
-    "choHan.cho": "丁（偶数）",
-    "choHan.han": "半（奇数）",
-    "chinchirorin.arashi": "アラシ（1以外のゾロ目）",
-    "chinchirorin.point": "ペアと目",
-    "d20.natural20": "出目20",
-    "d20.natural1": "出目1",
-    "d20.total": "それ以外",
-    "bladesPool.partial": "最大が4か5",
-    "bladesPool.bad": "最大が3以下",
-    "pbta.strong": "10以上",
-    "pbta.weak": "7〜9",
-    "pbta.miss": "6以下",
-    "rollUnder.under": "5〜16: 技能値がその数以上なら成功",
-    "rollUnder.critical": "3か4: 必ずクリティカル成功",
-    "rollUnder.fail": "17: 失敗",
-    "rollUnder.fumble": "18: 必ずクリティカル失敗",
-    "cowries.move": "表が2〜5個",
-    "cowries.grace": "表が0・1・6個（もう一度）",
-  },
-};

@@ -12,6 +12,18 @@ afterEach(() => {
 });
 
 describe("the registered dice elements", () => {
+  it("speaks French for lang fr and for a page in French", () => {
+    const tray = document.createElement(ROLLER_TAG) as KorokoroRoller;
+    tray.options = { animationMs: 0, storage: null, sound: false };
+    tray.lang = "fr";
+    document.body.append(tray);
+    expect(screen.getByRole("textbox", { name: "Notation des dés" })).toBeDefined();
+    tray.lang = "fr-CA";
+    expect(screen.getByRole("textbox", { name: "Notation des dés" })).toBeDefined();
+    tray.removeAttribute("lang");
+    expect(screen.getByRole("textbox", { name: "Dice notation" })).toBeDefined();
+  });
+
   it("updates tray notation and language in place and emits the same roll it keeps", async () => {
     const user = userEvent.setup();
     const tray = document.createElement(ROLLER_TAG) as KorokoroRoller;

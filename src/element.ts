@@ -19,7 +19,7 @@ export { DIE_TAG, defineDie, KorokoroDie } from "./elementDie.ts";
  *
  * Attributes, all optional:
  *   notation         the dice showing at first, and again whenever it changes
- *   lang             "ja" for Japanese; anything else English. The page's own language when left out
+ *   lang             "ja" for Japanese, "fr" for French; anything else English. The page's own language when left out
  *   wide             tray and panels side by side on a wide screen
  *   cloth            the felt's cloth: "green" (unless said), "blue", "red", "black" or "wood"
  *   one-pip          the colour of a d6's one pip: "red" (unless said) or "black"
@@ -28,7 +28,7 @@ export { DIE_TAG, defineDie, KorokoroDie } from "./elementDie.ts";
  *   hold="off"       dice are not held
  *   placeholder="off"   the opening dice are the user's own roll
  *   keyboard="off"   Space rolls only when the focus is inside the tray, and the page keeps it otherwise
- *   language-chooser    the tray's own choice of English or 日本語
+ *   language-chooser    the tray's own choice of English, 日本語 or Français
  *   dice-war         Dice War among the games: a table of the person at the tray and computers (`diceWar` in the options)
  *   storage="none"   keep no history
  *   storage-key      the key the history is kept under

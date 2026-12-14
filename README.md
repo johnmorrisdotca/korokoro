@@ -11,7 +11,7 @@ Tap dice to build a roll, up to ten in any mix from a d4 to a d100, or type any 
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/korokoro/docs/api/main/index.html"><img alt="102.4 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-102.4%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/korokoro/docs/api/main/index.html"><img alt="111.4 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-111.4%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/korokoro#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -142,7 +142,7 @@ affiliated with or endorsed by them; it rolls the dice their rules call for.
   plain text.
 - **Made for a phone.** One thumb does everything: every control is at least
   44px, nothing needs a hover or a long press, and nothing moves when the dice
-  land. English and Japanese.
+  land. English, Japanese and French.
 - **It feels like dice.** Tap anywhere on the felt or press Space. The dice
   tumble for about half a second and land, with the sound of real dice and a
   mute button. Light and dark, and themeable. Under reduced motion there is no
@@ -334,7 +334,7 @@ from your own bundle:
 | Attribute | What it does |
 | --- | --- |
 | `notation` | The dice showing at first, and again whenever it changes |
-| `lang` | `ja` for Japanese, anything else English; the page's own language when left out |
+| `lang` | `ja` for Japanese, `fr` for French, anything else English; the page's own language when left out |
 | `wide` | Tray and panels side by side on a wide screen |
 | `size` | `small` is the felt and the result alone, `medium` adds the choice of dice, `large` (or left out) is everything |
 | `sound="off"` | No sound and no mute button |
@@ -882,14 +882,16 @@ It is tested in Chromium and in WebKit, Safari's engine, at phone size with
 touch. The core also runs in Node 22 and later, Deno and Bun.
 ## Languages
 
-English and Japanese, chosen by `locale` or the page's `lang`, or by the
+English, Japanese and French, chosen by `locale` or the page's `lang`, or by the
 reader where a page turns on `languageChooser`. The demo has a chooser of its
 own, follows the browser's language on a first visit, and takes `?lang=ja` or
 `?lang=en` in the address. **Japanese:
 included; not yet reviewed by a native reader. Corrections welcome.** Every
 Japanese string is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an issue template
-for fixing one. Any other language is a table of your own passed as `strings`.
+for fixing one. French: every string is listed beside its English in
+[docs/strings-fr.md](./docs/strings-fr.md); the command line speaks it with
+`--lang fr`, and the demo's own chooser stays English and Japanese. Any other language is a table of your own passed as `strings`.
 ## Roadmap
 
 - More notation, as tables ask for it

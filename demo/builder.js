@@ -102,9 +102,9 @@ const options = [
     "lang",
     "choice",
     both("lang"),
-    ["Language", "English or Japanese words."],
-    ["言語", "英語または日本語で表示します。"],
-    { choices: ["en", "ja"] },
+    ["Language", "English, Japanese or French words."],
+    ["言語", "英語、日本語、フランス語のどれかで表示します。"],
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

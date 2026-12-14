@@ -115,6 +115,12 @@ check("Japanese by flag", ["--game", "cho-han", "--seed", "table", "--lang", "ja
   err: "",
 });
 check("Japanese by LANG", ["--help"], { code: 0, out: /^使い方: korokoro/ }, { env: { LANG: "ja_JP.UTF-8" } });
+check("French by flag", ["--game", "cho-han", "--seed", "table", "--lang", "fr"], {
+  code: 0,
+  out: /^Chō-han \(2d6\): (Chō|Han)/,
+  err: "",
+});
+check("French by LANG", ["--help"], { code: 0, out: /^Utilisation\u00a0: korokoro/ }, { env: { LANG: "fr_CA.UTF-8" } });
 check(
   "Japanese by LC_ALL over LANG",
   ["11d6"],

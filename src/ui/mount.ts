@@ -92,7 +92,7 @@ export function mountRoller(target: HTMLElement, options: RollerOptions = {}): R
   const tree = target.getRootNode();
   injectStyle(doc, tree.nodeType === 11 && "host" in tree ? (tree as ShadowRoot) : undefined);
   const wordsFor = (tag: string): RollerStrings => ({
-    ...(tag.toLowerCase().startsWith("ja") ? STRINGS.ja : STRINGS.en),
+    ...(tag.toLowerCase().startsWith("ja") ? STRINGS.ja : tag.toLowerCase().startsWith("fr") ? STRINGS.fr : STRINGS.en),
     ...options.strings,
   });
   let locale = options.locale || doc.documentElement.lang || "en";
@@ -108,7 +108,7 @@ export function mountRoller(target: HTMLElement, options: RollerOptions = {}): R
     // What this device chose last time, when the tray has its own chooser.
     try {
       const kept = storage?.getItem(languageKey);
-      if (kept === "en" || kept === "ja") {
+      if (kept === "en" || kept === "ja" || kept === "fr") {
         locale = kept;
         t = wordsFor(kept);
       }
@@ -151,7 +151,8 @@ export function mountRoller(target: HTMLElement, options: RollerOptions = {}): R
   /** Whether the history's export is open, and what it last said. */
   let exportOpen = false;
   let exportSaid = "";
-  const japanese = () => locale.toLowerCase().startsWith("ja");
+  const language = () =>
+    locale.toLowerCase().startsWith("ja") ? "ja" : locale.toLowerCase().startsWith("fr") ? "fr" : "en";
   /** The most times the tray throws a roll as a set. */
   const TRAY_TIMES = 10;
   const setsKey = `${storageKey}.sets`;
@@ -277,7 +278,7 @@ export function mountRoller(target: HTMLElement, options: RollerOptions = {}): R
       gamesState: () => gamesState,
       exportOpen: () => exportOpen,
       exportSaid: () => exportSaid,
-      japanese: () => japanese,
+      language: () => language,
       TRAY_TIMES: () => TRAY_TIMES,
       setsKey: () => setsKey,
       sets: () => sets,

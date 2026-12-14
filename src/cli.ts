@@ -70,12 +70,12 @@ export type CliResult = {
   err: string;
 };
 
-/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  *
  * @param flag - Explicit language flag, when supplied.
  * @param env - Environment variables used to choose the language.
  * @param locale - Locale to use when no explicit language is supplied.
- * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+ * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
 
  *
  * @example
@@ -92,7 +92,8 @@ export function cliLanguage(
   const named = [flag, env.LC_ALL, env.LC_MESSAGES, env.LANG].find(
     (value) => value !== undefined && value !== "" && value !== "C" && value !== "POSIX" && !value.startsWith("C."),
   );
-  return (named ?? locale ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+  const tag = (named ?? locale ?? "en").toLowerCase();
+  return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
 }
 
 const FLAGS_WITH_VALUES: Record<string, string> = {
@@ -182,7 +183,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const t = WORDS[language];
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `korokoro: ${message}\n${t.tryHelp}\n` });
   if (asked.wrong !== null) return wrong(fillIn(t[asked.wrong.message], { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja") return wrong(t.langBad);
+  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "fr") return wrong(t.langBad);
   if (asked.flags.has("help")) return { code: 0, out: t.usage, err: "" };
   if (asked.flags.has("version")) return { code: 0, out: `${VERSION}\n`, err: "" };
   const json = asked.flags.has("json");
@@ -228,7 +229,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     if (json)
       return {
         code: 0,
-        out: `${JSON.stringify({ format: EXPORT_FORMAT, games: PRESETS.map((p) => ({ id: p.id, name: p.name, nameJa: p.nameJa, aliases: p.aliases, family: p.family, notation: p.notation, says: p.says, saysJa: p.saysJa })) }, null, 2)}\n`,
+        out: `${JSON.stringify({ format: EXPORT_FORMAT, games: PRESETS.map((p) => ({ id: p.id, name: p.name, nameJa: p.nameJa, nameFr: p.nameFr, aliases: p.aliases, family: p.family, notation: p.notation, says: p.says, saysJa: p.saysJa, saysFr: p.saysFr })) }, null, 2)}\n`,
         err: "",
       };
     const wide = Math.max(...PRESETS.map((p) => p.id.length));
@@ -236,7 +237,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
       code: 0,
       out: PRESETS.map(
         (p) =>
-          `${p.id.padEnd(wide)}  ${language === "ja" ? p.nameJa : p.name} (${p.notation}): ${language === "ja" ? p.saysJa : p.says}\n`,
+          `${p.id.padEnd(wide)}  ${language === "ja" ? p.nameJa : language === "fr" ? p.nameFr : p.name} (${p.notation}): ${language === "ja" ? p.saysJa : language === "fr" ? p.saysFr : p.says}\n`,
       ).join(""),
       err: "",
     };
@@ -287,7 +288,8 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
         input,
         problem: read.problem,
         part: read.part,
-        message: language === "ja" ? fillIn(STRINGS.ja[REFUSALS[read.problem]], { part: read.part }) : read.message,
+        message:
+          language === "en" ? read.message : fillIn(STRINGS[language][REFUSALS[read.problem]], { part: read.part }),
       });
   }
   if (typed.length === 0)
@@ -365,7 +367,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
       const name =
         game === undefined
           ? formatNotation({ ...r.spec, times: undefined } as RollSpec)
-          : `${language === "ja" ? game.nameJa : game.name} (${formatNotation({ ...r.spec, times: undefined } as RollSpec)})`;
+          : `${language === "ja" ? game.nameJa : language === "fr" ? game.nameFr : game.name} (${formatNotation({ ...r.spec, times: undefined } as RollSpec)})`;
       if (!hasTotal(r.spec))
         return `${name}: ${bold(words ?? resultText(r))}${words === null ? "" : `  [${diceText(r)}]`}\n`;
       const headline =

@@ -9,7 +9,7 @@ export { READERS, waysToShut } from "./readingsReaders.ts";
  * named functions, so that a new game is a line of data and rarely new code.
  * Each takes the dice, kind by kind, and says what they come to in the game's
  * own terms: an outcome with a stable name, and the figures that go with it.
- * The words for each outcome, in English and Japanese, are in `words.ts`.
+ * The words for each outcome, in English, Japanese and French, are in `words.ts`.
  *
  * Readings are small and particular on purpose. They do not run a game (turn
  * order, scores across rounds): they read one roll, with the rolls just before

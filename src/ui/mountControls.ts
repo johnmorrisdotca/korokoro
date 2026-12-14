@@ -247,9 +247,9 @@ export function renderControls(session: Session) {
     session.options.languageChooser === true
       ? session.segment(
           session.t.language,
-          ["en", "ja"] as const,
-          session.locale.toLowerCase().startsWith("ja") ? "ja" : "en",
-          (l) => (l === "en" ? "English" : "日本語"),
+          ["en", "ja", "fr"] as const,
+          session.language(),
+          (l) => (l === "en" ? "English" : l === "ja" ? "日本語" : "Français"),
           (l) => session.setLocale(l, true),
           "kk-language",
         )
@@ -257,7 +257,7 @@ export function renderControls(session: Session) {
     gamesPanel(
       session.gamesState,
       session.game,
-      session.japanese(),
+      session.language(),
       session.t,
       session.chooseGame,
       () => {

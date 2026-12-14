@@ -3,7 +3,7 @@ import type { NotationProblem } from "../notation.ts";
 export { STRINGS } from "./strings.data.ts";
 
 /**
- * Every word the tray says, in English and Japanese. A page in another
+ * Every word the tray says, in English, Japanese and French. A page in another
  * language passes its own table: `{ ...STRINGS.en, roll: "Lanzar" }`.
  * `{n}` and the other braces are filled in; a table must keep them.
  *

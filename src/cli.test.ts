@@ -56,7 +56,7 @@ describe("the command line rolls dice", () => {
     expect(run("--bogus")).toEqual({ code: 2, out: "", err: "korokoro: unknown option --bogus\nTry `koro --help`.\n" });
     expect(run("2d6 --seed")).toMatchObject({ code: 2, err: "korokoro: --seed needs a value\nTry `koro --help`.\n" });
     expect(run("2d6 --json --csv").code).toBe(2);
-    expect(run("2d6 --lang fr").code).toBe(2);
+    expect(run("2d6 --lang de").code).toBe(2);
   });
 
   it("helps, and says its version", () => {
@@ -267,7 +267,10 @@ describe("language", () => {
     expect(cliLanguage(undefined, { LANG: "C" }, "ja-JP")).toBe("ja");
     expect(cliLanguage(undefined, { LC_ALL: "C.UTF-8", LANG: "POSIX" }, "ja-JP")).toBe("ja");
     expect(cliLanguage(undefined, { LANG: "" }, "ja-JP")).toBe("ja");
-    expect(cliLanguage(undefined, {}, "fr-FR")).toBe("en");
+    expect(cliLanguage(undefined, {}, "fr-FR")).toBe("fr");
+    expect(cliLanguage(undefined, { LANG: "fr_CA.UTF-8" })).toBe("fr");
+    expect(cliLanguage("fr", { LANG: "ja_JP.UTF-8" })).toBe("fr");
+    expect(cliLanguage(undefined, {}, "de-DE")).toBe("en");
   });
 
   it("speaks Japanese when asked", () => {
@@ -277,6 +280,16 @@ describe("language", () => {
     expect(run("11d6 --lang ja").err).toBe("korokoro: 11d6: 「11」: 一度に振れるのは1〜10個です\n");
     expect(run("--bogus --lang ja").err).toContain("不明なオプションです: --bogus");
     expect(run("6#2d6 -s table --lang ja").out).toMatch(/合計 \d+ · 最大 \d+ · 最小 \d+/);
+  });
+
+  it("speaks French when asked", () => {
+    expect(run("--help --lang fr").out).toContain("Utilisation\u00a0: korokoro");
+    expect(run("--help", { env: { LANG: "fr_CA.UTF-8" } }).out).toContain("Utilisation");
+    expect(run("-g cho-han -s table --lang fr").out).toMatch(/^Chō-han \(2d6\): (Chō|Han)/);
+    expect(run("11d6 --lang fr").err).toBe("korokoro: 11d6: «\u00a011\u00a0»\u00a0: lancez de 1 à 10 dés à la fois\n");
+    expect(run("--bogus --lang fr").err).toContain("option inconnue --bogus");
+    expect(run("6#2d6 -s table --lang fr").out).toMatch(/somme \d+ · plus haut \d+ · plus bas \d+/);
+    expect(run("--lang de").err).toContain("--lang takes en, ja or fr");
   });
 });
 

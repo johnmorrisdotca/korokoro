@@ -33,38 +33,43 @@ describe("the migration note", () => {
   });
 });
 
-describe("the list of Japanese strings", () => {
-  const lines = [
-    "# The tray's words, in English and Japanese",
-    "",
-    "Made from `src/ui/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-    "",
-    "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-    "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
-    "",
-    "| Name | English | Japanese |",
-    "| --- | --- | --- |",
-    ...Object.keys(STRINGS.en).map(
-      (key) => `| \`${key}\` | ${STRINGS.en[key].replace(/\|/g, "\\|")} | ${STRINGS.ja[key].replace(/\|/g, "\\|")} |`,
-    ),
-    "",
-  ];
-  const made = lines.join("\n");
+for (const [code, name] of [
+  ["ja", "Japanese"],
+  ["fr", "French"],
+])
+  describe(`the list of ${name} strings`, () => {
+    const lines = [
+      `# The tray's words, in English and ${name}`,
+      "",
+      "Made from `src/ui/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+      "",
+      `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+      "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
+      "",
+      `| Name | English | ${name} |`,
+      "| --- | --- | --- |",
+      ...Object.keys(STRINGS.en).map(
+        (key) =>
+          `| \`${key}\` | ${STRINGS.en[key].replace(/\|/g, "\\|")} | ${STRINGS[code][key].replace(/\|/g, "\\|")} |`,
+      ),
+      "",
+    ];
+    const made = lines.join("\n");
 
-  it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
-  });
+    it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
 
-  it("has a Japanese line for every English one, and keeps every place to fill in", () => {
-    expect(Object.keys(STRINGS.ja)).toEqual(Object.keys(STRINGS.en));
-    for (const key of Object.keys(STRINGS.en)) {
-      const places = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
-      expect(places(STRINGS.ja[key]), key).toEqual(places(STRINGS.en[key]));
-      expect(STRINGS.ja[key].trim(), key).not.toBe("");
-    }
+    it(`has a ${name} line for every English one, and keeps every place to fill in`, () => {
+      expect(Object.keys(STRINGS[code])).toEqual(Object.keys(STRINGS.en));
+      for (const key of Object.keys(STRINGS.en)) {
+        const places = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
+        expect(places(STRINGS[code][key]), key).toEqual(places(STRINGS.en[key]));
+        expect(STRINGS[code][key].trim(), key).not.toBe("");
+      }
+    });
   });
-});
 
 describe("the README on rolling a set and on games", () => {
   it("the three lines at the top", () => {

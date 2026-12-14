@@ -40,7 +40,7 @@
   &format=text           text (the default), json or csv
   &odds=1                show the exact odds and do not roll
   &game=yahtzee          a game's dice, read the way the game reads them
-  &lang=ja               English (the default) or Japanese
+  &lang=ja               English (the default), Japanese (ja) or French (fr)
 
   ?roll=2d20kh1%2B5&seed=table&format=json
 
@@ -76,6 +76,10 @@ A + in dice is written %2B in an address, as a # is %23.
       if (new URLSearchParams(location.search).get("lang") === "ja") {
         document.documentElement.lang = "ja";
         document.getElementById("api-title").textContent = "ダイスの結果をテキストで表示";
+      }
+      if (new URLSearchParams(location.search).get("lang") === "fr") {
+        document.documentElement.lang = "fr";
+        document.getElementById("api-title").textContent = "Les résultats des dés en texte";
       }
 
       /** What is sent to a page that frames this one: the answer, and the JSON read when that is what was asked for. */

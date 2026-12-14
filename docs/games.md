@@ -40,7 +40,7 @@ Rules: <https://en.wikipedia.org/wiki/Monopoly_(game)>
 
 ### Catan
 
-`catan` · dice `2d6` · カタン · also found as Settlers of Catan, settlers
+`catan` · dice `2d6` · カタン · also found as Settlers of Catan, settlers, Les Colons de Catane
 
 Two dice for which hexes produce; a seven moves the robber.
 
@@ -97,7 +97,7 @@ Rules: <https://en.wikipedia.org/wiki/Snakes_and_ladders>
 
 ### Ludo
 
-`ludo` · dice `1d6` · ルドー · also found as Parchís, Mensch ärgere Dich nicht
+`ludo` · dice `1d6` · ルドー · also found as Parchís, Mensch ärgere Dich nicht, Petits chevaux
 
 One die; a six brings a token out and rolls again, but a third six in a row does not move.
 
@@ -160,7 +160,7 @@ Rules: <https://risk.fandom.com/wiki/Risk_Board_Game>
 
 ### Yahtzee
 
-`yahtzee` · dice `5d6` · ヤッツィー · also found as Yacht, Generala, Yatzy
+`yahtzee` · dice `5d6` · ヤッツィー · also found as Yacht, Generala, Yatzy, Yam's
 
 Five dice, three rolls, hold between them; names the combination.
 

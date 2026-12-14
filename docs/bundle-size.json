@@ -2,24 +2,24 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 284068,
-      "gzip": 102383
+      "minified": 312056,
+      "gzip": 111441
     },
     "./react": {
-      "minified": 298589,
-      "gzip": 107534
+      "minified": 322980,
+      "gzip": 115708
     },
     "./element": {
-      "minified": 274520,
-      "gzip": 98448
+      "minified": 298950,
+      "gzip": 106608
     },
     "./element/define": {
-      "minified": 274530,
-      "gzip": 98458
+      "minified": 298960,
+      "gzip": 106623
     },
     "./vue": {
-      "minified": 305309,
-      "gzip": 111303
+      "minified": 329700,
+      "gzip": 119522
     },
     "./sounds": {
       "minified": 35773,

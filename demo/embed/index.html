@@ -20,9 +20,10 @@ for (const [name, values] of Object.entries(choices)) {
   const value = q.get(name) ?? (name === "one-pip" ? q.get("onepip") : null);
   if (values.includes(value)) element.setAttribute(name, value);
 }
-const lang = q.get("lang") === "ja" ? "ja" : q.get("lang") === "en" ? "en" : String(navigator.language).toLowerCase().startsWith("ja") ? "ja" : "en";
+const lang = ["en", "ja", "fr"].includes(q.get("lang")) ? q.get("lang") : ["ja", "fr"].find((code) => String(navigator.language).toLowerCase().startsWith(code)) ?? "en";
 document.documentElement.lang = lang;
 if (lang === "ja") document.getElementById("title").textContent = "コロコロのダイストレイ";
+if (lang === "fr") document.getElementById("title").textContent = "Plateau de dés Korokoro";
 element.setAttribute("lang", lang);
 for (const name of ["sound", "hold", "placeholder", "keyboard", "wide", "language-chooser", "dice-war"]) {
   const value = q.get(name);

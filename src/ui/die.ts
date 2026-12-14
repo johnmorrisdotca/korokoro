@@ -81,7 +81,7 @@ export type DieOptions = {
   cloth?: Cloth;
   /** CSS variables for the die, such as `{ "--kk-die": "#fff" }`. */
   theme?: Record<`--kk-${string}`, string>;
-  /** "ja…" for Japanese, anything else English. The page's own language when left out. */
+  /** "ja…" for Japanese, "fr…" for French, anything else English. The page's own language when left out. */
   locale?: string;
   /** Words to use instead of the built-in ones. */
   strings?: Partial<RollerStrings>;
@@ -175,7 +175,7 @@ export function mountDie(target: HTMLElement, options: DieOptions = {}): DieHand
   const animationMs = reduced ? 0 : Math.max(0, options.animationMs ?? DEFAULT_TUMBLE_MS);
   let locale = options.locale ?? doc.documentElement.lang ?? "en";
   const wordsFor = (tag: string): RollerStrings => ({
-    ...(tag.toLowerCase().startsWith("ja") ? STRINGS.ja : STRINGS.en),
+    ...(tag.toLowerCase().startsWith("ja") ? STRINGS.ja : tag.toLowerCase().startsWith("fr") ? STRINGS.fr : STRINGS.en),
     ...options.strings,
   });
   let t = wordsFor(locale);

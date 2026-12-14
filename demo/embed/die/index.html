@@ -12,11 +12,15 @@ const sides = q.get("sides") === "F" ? "F" : Number(q.get("sides"));
 if (isSides(sides)) element.setAttribute("sides", String(sides));
 const face = Number(q.get("face"));
 if (q.has("face") && Number.isInteger(face) && (sides === "F" ? face >= -1 && face <= 1 : face >= 1 && face <= (isSides(sides) ? sides : 6))) element.setAttribute("face", String(face));
-const choices = { size: ["small", "medium", "large"], theme: ["auto", "light", "dark"], cloth: ["green", "blue", "red", "black", "wood"], "one-pip": ["red", "black"], lang: ["en", "ja"] };
+const choices = { size: ["small", "medium", "large"], theme: ["auto", "light", "dark"], cloth: ["green", "blue", "red", "black", "wood"], "one-pip": ["red", "black"], lang: ["en", "ja", "fr"] };
 for (const [name, values] of Object.entries(choices)) if (values.includes(q.get(name))) element.setAttribute(name, q.get(name));
 if (q.get("lang") === "ja") {
   document.documentElement.lang = "ja";
   document.getElementById("title").textContent = "コロコロのダイス1個";
+}
+if (q.get("lang") === "fr") {
+  document.documentElement.lang = "fr";
+  document.getElementById("title").textContent = "Un dé Korokoro";
 }
 for (const name of ["rollable", "sound"]) {
   const value = q.get(name);

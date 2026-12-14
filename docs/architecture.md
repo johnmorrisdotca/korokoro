@@ -16,7 +16,7 @@ of dice and a named reading, rarely new code.
 src/
 ├── cli.ts             the command line as a pure function: arguments in, text and an exit code out
 ├── cliOdds.ts         the odds lines the command line prints
-├── cliWords.data.ts   the command line's English and Japanese words
+├── cliWords.data.ts   the command line's English, Japanese and French words
 ├── dice.ts            the dice the tray offers as buttons: the polyhedral set, the d30 and the percentile die
 ├── diceInternal.ts    the face range and the rule-copying shared by the spec and the throw
 ├── diceLabels.ts      the labels, faces and weights a spec is written with, and its rules in words
@@ -53,12 +53,13 @@ src/
 ├── version.ts         the version of this package, as package.json has it
 ├── vue.ts             the "/vue" entry: the tray as a Vue component
 ├── games/  the board and tabletop games whose dice the tray can set up and read
+│   ├── groupWords.data.ts  the words for a line of odds that gathers several figures, in each language
 │   ├── odds.ts      exact odds for games that take more than one roll
 │   ├── presets.ts        each game as a preset: its dice and how it reads them, and finding one by name
-│   ├── presets.data.ts   the table of games: dice, readings and the English and Japanese lines
+│   ├── presets.data.ts   the table of games: dice, readings and the English, Japanese and French lines
 │   ├── readings.ts  how a roll is read in a game: a small set of named functions
 │   ├── readingsReaders.ts  the named functions that read a roll
-│   └── words.ts     the words for every outcome of every reading, in English and Japanese
+│   └── words.ts     the words for every outcome of every reading, in English, Japanese and French
 └── ui/  the tray that draws and rolls the dice
     ├── cloth.ts        the cloths a tray may be laid in
     ├── die.ts          one die on its own, rolling or only showing a face
@@ -81,8 +82,8 @@ src/
     ├── panelsOdds.ts   the odds panel and the real-die check
     ├── sound.ts        the sound of a roll
     ├── sounds-data.ts  the tray's recorded dice, as base64 AAC audio, for the "/sounds" entry
-    ├── strings.ts         every word the tray says, in English and Japanese
-    ├── strings.data.ts    the built-in English and Japanese words
+    ├── strings.ts         every word the tray says, in English, Japanese and French
+    ├── strings.data.ts    the built-in English, Japanese and French words
     ├── style.ts        the tray's look, injected once per document
     └── war.ts          the Dice War panel under the felt: the table, the scores, the last throw and the choices
 ```
