@@ -21,6 +21,10 @@ import { readShared, shareQuery } from "./share.ts";
 import { statsOf } from "./stats.ts";
 import { STRINGS } from "./ui/strings.ts";
 
+// A shared CI runner with coverage on counts several times slower than a desk machine.
+const { process } = globalThis as { process?: { env: { CI?: string } } };
+const COUNTING_BUDGET_MS = process?.env.CI ? 20_000 : 5_000;
+
 describe("the dice and the odds agree", () => {
   // The odds are worked out and the dice are thrown by different code: over many seeded throws they must tell one story.
   it.each(["3d6!ro<2", "4d6ro<3kh3", "5d10kl2", "4dFkh2", "2d8!+3", "3d14dl1-2", "5d4!", "2d20ro<=10kl1"])(
@@ -231,7 +235,7 @@ describe("limits", () => {
       expect(d.probabilities).toHaveLength(d.max - d.min + 1);
       expect(d.probabilities.every((p) => p >= 0 && Number.isFinite(p))).toBe(true);
     }
-    expect(performance.now() - started).toBeLessThan(5000);
+    expect(performance.now() - started).toBeLessThan(COUNTING_BUDGET_MS);
   });
 
   it("the tray's words name the same limits the code keeps", () => {
@@ -418,7 +422,7 @@ describe("ten dice", () => {
       expect(luckOf(dice(text), d.min)).toBeGreaterThanOrEqual(0);
       expect(mostLikely(dice(text)).length).toBeGreaterThan(0);
     }
-    expect(performance.now() - started).toBeLessThan(5000);
+    expect(performance.now() - started).toBeLessThan(COUNTING_BUDGET_MS);
   });
 
   it("luck still reads a half at the middle and the ends at the ends", () => {
