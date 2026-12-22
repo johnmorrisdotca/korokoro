@@ -81,7 +81,9 @@
     "widget",
     "dice-widget",
     "dice-war",
-    "war"
+    "war",
+    "ダイス",
+    "サイコロ"
   ],
   "homepage": "https://johnmorrisdotca.github.io/korokoro/",
   "bugs": {
