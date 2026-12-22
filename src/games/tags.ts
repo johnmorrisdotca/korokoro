@@ -40,7 +40,7 @@ const TAG_DEFINITIONS = [
     en: "Dice poker",
     ja: "ダイスポーカー",
     fr: "Poker aux dés",
-    reading: "だいすぽおかあ",
+    reading: "だいすぽーかー",
     parent: "matching-dice",
     search: {
       en: ["poker dice", "poker hands", "full house"],
@@ -78,7 +78,11 @@ const TAG_DEFINITIONS = [
     ja: "小さい出目",
     fr: "Résultat bas",
     reading: "ちいさいでめ",
-    search: { en: ["low rolls", "lowest die"], ja: ["一番小さい出目", "低い出目"], fr: ["lancer bas", "dé le plus bas"] },
+    search: {
+      en: ["low rolls", "lowest die"],
+      ja: ["一番小さい出目", "低い出目"],
+      fr: ["lancer bas", "dé le plus bas"],
+    },
   },
   {
     id: "parity",
@@ -87,7 +91,11 @@ const TAG_DEFINITIONS = [
     fr: "Pair ou impair",
     reading: "ぐうすうかきすうか",
     parent: "roll-total",
-    search: { en: ["even or odd", "odd or even"], ja: ["偶数と奇数", "丁か半か"], fr: ["parité", "pair impair"] },
+    search: {
+      en: ["even or odd", "odd or even"],
+      ja: ["偶数と奇数", "丁か半か"],
+      fr: ["parité", "pair impair"],
+    },
   },
   {
     id: "target-sum",
@@ -137,7 +145,11 @@ const TAG_DEFINITIONS = [
     ja: "振り直し",
     fr: "Relance",
     reading: "ふりなおし",
-    search: { en: ["re-roll", "roll again"], ja: ["振りなおし", "もう一度振る"], fr: ["relancer", "rejouer les dés"] },
+    search: {
+      en: ["re-roll", "roll again"],
+      ja: ["振りなおし", "もう一度振る"],
+      fr: ["relancer", "rejouer les dés"],
+    },
   },
   {
     id: "move-by-roll",
@@ -243,6 +255,4 @@ export function expandTags(...tags: TagId[]): readonly TagId[] {
 }
 
 /** Search spellings keyed by tag id. */
-export const TAG_SEARCH_TERMS = new Map(
-  TAG_DEFINITIONS.map(({ id, search }) => [id, [...search.en, ...search.ja, ...search.fr]]),
-);
+export const TAG_SEARCH_TERMS = new Map(TAG_DEFINITIONS.map(({ id, search }) => [id, search]));

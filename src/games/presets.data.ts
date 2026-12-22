@@ -1,8 +1,9 @@
-import type { Preset } from "./presets.ts";
+import type { TaggedPreset } from "./presets.ts";
+import { expandTags } from "./tags.ts";
 
 const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`;
 
-/** Game presets with their dice, readings and English, Japanese and French help.
+/** Game presets with their dice, readings, tags and English, Japanese and French help.
  *
  * @example
  * ```ts
@@ -10,10 +11,11 @@ const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`;
  * console.log(PRESETS.map((preset) => preset.id).slice(0, 5));
  * ```
  */
-export const PRESETS: readonly Preset[] = [
+export const PRESETS: readonly TaggedPreset[] = [
   // Board games
   {
     id: "monopoly",
+    tags: expandTags("move-by-roll", "pairs", "reroll", "roll-total"),
     name: "Monopoly",
     nameJa: "モノポリー",
     nameFr: "Monopoly",
@@ -33,6 +35,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "catan",
+    tags: expandTags("target-sum"),
     name: "Catan",
     nameJa: "カタン",
     nameFr: "Catan",
@@ -50,6 +53,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "backgammon",
+    tags: expandTags("move-by-roll", "pairs"),
     name: "Backgammon",
     nameJa: "バックギャモン",
     nameFr: "Backgammon",
@@ -67,6 +71,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "doubling-cube",
+    tags: expandTags("random-choice"),
     name: "Doubling cube",
     nameJa: "ダブリングキューブ",
     nameFr: "Videau",
@@ -84,6 +89,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "snakes-and-ladders",
+    tags: expandTags("move-by-roll", "reroll"),
     name: "Snakes and Ladders",
     nameJa: "ヘビとはしご",
     nameFr: "Serpents et échelles",
@@ -102,6 +108,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "ludo",
+    tags: expandTags("move-by-roll", "reroll"),
     name: "Ludo",
     nameJa: "ルドー",
     nameFr: "Ludo",
@@ -121,6 +128,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "parcheesi",
+    tags: expandTags("move-by-roll", "pairs", "reroll", "target-sum"),
     name: "Parcheesi",
     nameJa: "パーチージ",
     nameFr: "Parcheesi",
@@ -139,6 +147,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "pachisi",
+    tags: expandTags("move-by-roll", "reroll"),
     name: "Pachisi",
     nameJa: "パチーシ",
     nameFr: "Pachisi",
@@ -156,6 +165,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "risk",
+    tags: expandTags("high-roll"),
     name: "Risk",
     nameJa: "リスク",
     nameFr: "Risk",
@@ -175,6 +185,7 @@ export const PRESETS: readonly Preset[] = [
   // Dice games
   {
     id: "yahtzee",
+    tags: expandTags("dice-poker", "pairs", "reroll", "roll-and-keep", "scorecard", "sequence"),
     name: "Yahtzee",
     nameJa: "ヤッツィー",
     nameFr: "Yahtzee",
@@ -192,6 +203,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "farkle",
+    tags: expandTags("matching-dice", "push-your-luck", "reroll", "roll-and-keep"),
     name: "Farkle",
     nameJa: "ファークル",
     nameFr: "Farkle",
@@ -208,6 +220,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "bunco",
+    tags: expandTags("matching-dice"),
     name: "Bunco",
     nameJa: "バンコ",
     nameFr: "Bunco",
@@ -225,6 +238,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "pig",
+    tags: expandTags("push-your-luck", "reroll", "roll-total"),
     name: "Pig",
     nameJa: "ピッグ",
     nameFr: "Cochon",
@@ -243,6 +257,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "liars-dice",
+    tags: expandTags("bluffing", "matching-dice"),
     name: "Liar's dice",
     nameJa: "ライアーズダイス",
     nameFr: "Dés du menteur",
@@ -260,6 +275,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "poker-dice",
+    tags: expandTags("dice-poker", "pairs", "sequence"),
     name: "Poker dice",
     nameJa: "ポーカーダイス",
     nameFr: "Poker d'as",
@@ -276,6 +292,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "ship-captain-crew",
+    tags: expandTags("reroll", "roll-and-keep", "roll-total", "sequence"),
     name: "Ship, captain and crew",
     nameJa: "シップ・キャプテン・クルー",
     nameFr: "Navire, capitaine et équipage",
@@ -293,6 +310,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "shut-the-box",
+    tags: expandTags("target-sum"),
     name: "Shut the box",
     nameJa: "シャット・ザ・ボックス",
     nameFr: "Shut the box",
@@ -310,6 +328,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "mexico",
+    tags: expandTags("high-roll", "pairs", "reroll"),
     name: "Mexico",
     nameJa: "メキシコ",
     nameFr: "Mexico",
@@ -327,6 +346,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "left-center-right",
+    tags: expandTags("random-choice"),
     name: "Left Center Right",
     nameJa: "レフト・センター・ライト",
     nameFr: "Gauche, centre, droite",
@@ -346,6 +366,7 @@ export const PRESETS: readonly Preset[] = [
   // Casino and traditional games: the roll and how it is read, and nothing about stakes
   {
     id: "craps",
+    tags: expandTags("reroll", "target-sum"),
     name: "Craps",
     nameJa: "クラップス",
     nameFr: "Craps",
@@ -364,6 +385,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "sic-bo",
+    tags: expandTags("matching-dice", "roll-total"),
     name: "Sic bo",
     nameJa: "大小（シックボー）",
     nameFr: "Sic bo",
@@ -381,6 +403,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "chuck-a-luck",
+    tags: expandTags("matching-dice"),
     name: "Chuck-a-luck",
     nameJa: "チャック・ア・ラック",
     nameFr: "Chuck-a-luck",
@@ -398,6 +421,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "hazard",
+    tags: expandTags("reroll", "target-sum"),
     name: "Hazard",
     nameJa: "ハザード",
     nameFr: "Hazard",
@@ -417,6 +441,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "cho-han",
+    tags: expandTags("parity"),
     name: "Chō-han",
     nameJa: "丁半",
     nameFr: "Chō-han",
@@ -434,6 +459,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "chinchirorin",
+    tags: expandTags("pairs", "reroll", "sequence"),
     name: "Chinchirorin",
     nameJa: "チンチロリン",
     nameFr: "Chinchirorin",
@@ -453,6 +479,7 @@ export const PRESETS: readonly Preset[] = [
   // Beside a card table
   {
     id: "first-player",
+    tags: expandTags("high-roll", "reroll"),
     name: "Who goes first",
     nameJa: "先攻を決める",
     nameFr: "Qui commence",
@@ -471,6 +498,7 @@ export const PRESETS: readonly Preset[] = [
   // Roleplaying games: the dice mechanic only
   {
     id: "d20",
+    tags: expandTags("target-sum"),
     name: "d20 check",
     nameJa: "d20判定",
     nameFr: "Jet de d20",
@@ -488,6 +516,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "advantage",
+    tags: expandTags("high-roll", "roll-and-keep"),
     name: "Advantage",
     nameJa: "有利",
     nameFr: "Avantage",
@@ -505,6 +534,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "disadvantage",
+    tags: expandTags("low-roll", "roll-and-keep"),
     name: "Disadvantage",
     nameJa: "不利",
     nameFr: "Désavantage",
@@ -522,6 +552,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "ability-scores",
+    tags: expandTags("roll-and-keep", "roll-total"),
     name: "Ability scores",
     nameJa: "能力値",
     nameFr: "Caractéristiques",
@@ -539,6 +570,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "fate",
+    tags: expandTags("roll-total"),
     name: "Fate",
     nameJa: "フェイト",
     nameFr: "Fate",
@@ -556,6 +588,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "blades",
+    tags: expandTags("high-roll", "matching-dice"),
     name: "Blades in the Dark",
     nameJa: "ブレイズ・イン・ザ・ダーク",
     nameFr: "Blades in the Dark",
@@ -573,6 +606,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "pbta",
+    tags: expandTags("target-sum"),
     name: "Powered by the Apocalypse",
     nameJa: "パワード・バイ・ジ・アポカリプス",
     nameFr: "Powered by the Apocalypse",
@@ -590,6 +624,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "d10-pool",
+    tags: expandTags("count-successes"),
     name: "d10 pool, 8 or more",
     nameJa: "d10プール（8以上）",
     nameFr: "Réserve de d10, 8 ou plus",
@@ -608,6 +643,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "d6-pool",
+    tags: expandTags("count-successes"),
     name: "d6 pool, fives and sixes",
     nameJa: "d6プール（5と6）",
     nameFr: "Réserve de d6, cinq et six",
@@ -625,6 +661,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "percentile",
+    tags: expandTags("low-roll"),
     name: "Percentile check",
     nameJa: "パーセンテージ判定",
     nameFr: "Jet de pourcentage",
@@ -642,6 +679,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "roll-under",
+    tags: expandTags("low-roll", "roll-total"),
     name: "3d6, roll under",
     nameJa: "3d6（技能値以下）",
     nameFr: "3d6, sous la compétence",
@@ -659,6 +697,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "d66",
+    tags: expandTags("random-choice"),
     name: "d66",
     nameJa: "d66",
     nameFr: "d66",
@@ -677,6 +716,7 @@ export const PRESETS: readonly Preset[] = [
   // Handy
   {
     id: "coin",
+    tags: expandTags("random-choice"),
     name: "Coin",
     nameJa: "コイン",
     nameFr: "Pièce de monnaie",
@@ -693,6 +733,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "yes-no-maybe",
+    tags: expandTags("random-choice"),
     name: "Yes, no, maybe",
     nameJa: "はい・いいえ・たぶん",
     nameFr: "Oui, non, peut-être",
@@ -709,6 +750,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "pick-a-number",
+    tags: expandTags("random-choice"),
     name: "Pick a number",
     nameJa: "数字を選ぶ",
     nameFr: "Choisir un nombre",
@@ -725,6 +767,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "rock-paper-scissors",
+    tags: expandTags("random-choice"),
     name: "Rock, paper, scissors",
     nameJa: "じゃんけん",
     nameFr: "Roche, papier, ciseaux",
@@ -741,6 +784,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "compass",
+    tags: expandTags("random-choice"),
     name: "Compass",
     nameJa: "方位",
     nameFr: "Boussole",
@@ -757,6 +801,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: "colour",
+    tags: expandTags("random-choice"),
     name: "Colour die",
     nameJa: "色ダイス",
     nameFr: "Dé de couleur",

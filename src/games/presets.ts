@@ -4,6 +4,7 @@ import { cryptoSource, type RandomSource } from "../random.ts";
 import { GROUP_WORDS } from "./groupWords.data.ts";
 import { PRESETS } from "./presets.data.ts";
 import { type diceFor, type Outcome, patternsOf, READERS, type ReadingId, readDiceAs } from "./readings.ts";
+import { type PresetTag, TAG_SEARCH_TERMS, TAGS } from "./tags.ts";
 import { READING_WORDS } from "./words.ts";
 
 export { PRESETS };
@@ -44,6 +45,8 @@ export type Preset = {
   /** Other names it is found by: an older or public-domain name, a name in another language. */
   aliases: string[];
   family: GameFamily;
+  /** Sorted tag ids, including broader kinds, on the built-in presets. */
+  readonly tags?: readonly PresetTag["id"][];
   /** The dice, as notation. */
   notation: string;
   /** How a roll is read: one of the named readings. */
@@ -70,12 +73,21 @@ export type Preset = {
   source?: string;
 };
 
-/** A preset's name, for finding it: lower case, with what is not a letter or a digit taken out. */
-const plainName = (text: string) =>
-  text
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^\p{L}\p{N}]/gu, "");
+/** A built-in preset with its tags.
+ *
+ * @example
+ * ```ts
+ * import { getPreset, type TaggedPreset } from "@johnmorrisdotca/korokoro";
+ * const preset: TaggedPreset | undefined = getPreset("yahtzee");
+ * console.log(preset?.tags);
+ * ```
+ */
+export type TaggedPreset = Preset & { readonly tags: readonly PresetTag["id"][] };
+
+const normalizeSearch = (text: string) => text.toLowerCase().normalize("NFKD");
+
+/** A preset's name with punctuation and spaces removed. */
+const plainName = (text: string) => normalizeSearch(text).replace(/[^\p{L}\p{N}]/gu, "");
 
 /** A preset by its id, its name or any of its other names: `getPreset("yahtzee")` and `getPreset("Yacht")` are the same game. Undefined when there is none.
  *
@@ -89,7 +101,7 @@ const plainName = (text: string) =>
  * console.log(getPreset("Yacht")?.id, getPreset("unknown"));
  * ```
  */
-export function getPreset(name: string): Preset | undefined {
+export function getPreset(name: string): TaggedPreset | undefined {
   const wanted = plainName(name);
   if (wanted === "") return undefined;
   return (
@@ -103,11 +115,32 @@ export function getPreset(name: string): Preset | undefined {
   );
 }
 
-/** The presets a search finds: every word typed has to be in the name, another name, the one-line description or the notation. An empty search finds them all.
+/** Narrow the preset catalogue by shelf or by any of the selected tag ids.
  *
- * @param search - Text to match against preset ids, names and aliases.
- * @returns The presets a search finds: every word typed has to be in the name, another name, the one-line description or the notation. An empty search finds them all.
+ * @example
+ * ```ts
+ * import { findPresets, type PresetFilter } from "@johnmorrisdotca/korokoro";
+ * const filter: PresetFilter = { family: "dice", tag: ["scorecard", "push-your-luck"] };
+ * console.log(findPresets("", filter).map(({ id }) => id));
+ * ```
+ */
+export type PresetFilter = {
+  family?: GameFamily;
+  tag?: PresetTag["id"] | readonly PresetTag["id"][];
+};
 
+const tagSearch = new Map(
+  TAGS.map(({ id, en, ja, fr, reading }) => {
+    const terms = TAG_SEARCH_TERMS.get(id);
+    return [id, normalizeSearch([id, en, ja, fr, reading, ...Object.values(terms ?? {}).flat()].join(" "))];
+  }),
+);
+
+/** Find presets by id, name, alias, description, notation or tag in English, Japanese or French.
+ *
+ * @param search - Every word must match. An empty search finds every preset allowed by the filters.
+ * @param filter - A shelf, a tag id or a list that matches any of its tag ids.
+ * @returns Matching presets, with an exact name or id first.
  *
  * @example
  * ```ts
@@ -115,19 +148,46 @@ export function getPreset(name: string): Preset | undefined {
  * console.log(findPresets("yahtzee").map((preset) => preset.id));
  * ```
  */
-export function findPresets(search: string): Preset[] {
-  const words = search
-    .toLowerCase()
-    .normalize("NFKD")
-    .split(/\s+/)
-    .filter((w) => w !== "");
-  return PRESETS.filter((p) => {
-    const about =
-      `${p.name} ${p.nameJa} ${p.nameFr} ${p.aliases.join(" ")} ${p.says} ${p.saysJa} ${p.saysFr} ${p.notation} ${p.id}`
-        .toLowerCase()
-        .normalize("NFKD");
-    return words.every((w) => about.includes(w));
-  });
+export function findPresets(search: string, { family, tag }: PresetFilter = {}): TaggedPreset[] {
+  const words = normalizeSearch(search).split(/\s+/).filter(Boolean);
+  const selected = typeof tag === "string" ? [tag] : tag;
+  const exact = getPreset(search);
+  const matches: TaggedPreset[] = [];
+  const tagMatches: TaggedPreset[] = [];
+  for (const preset of PRESETS) {
+    if (family !== undefined && preset.family !== family) continue;
+    if (selected !== undefined && !selected.some((id) => preset.tags.includes(id))) continue;
+    if (preset === exact) {
+      matches.unshift(preset);
+      continue;
+    }
+    const { name, nameJa, nameFr, aliases, says, saysJa, saysFr, notation, id, tags } = preset;
+    const about = normalizeSearch([name, nameJa, nameFr, ...aliases, says, saysJa, saysFr, notation, id].join(" "));
+    if (words.every((word) => about.includes(word))) matches.push(preset);
+    else if (words.every((word) => about.includes(word) || tags.some((id) => tagSearch.get(id)?.includes(word))))
+      tagMatches.push(preset);
+  }
+  return [...matches, ...tagMatches];
+}
+
+/** Count matching presets by tag, including broader tags and tags with zero matches.
+ *
+ * @param search - The same search text accepted by `findPresets`. Defaults to the whole catalogue.
+ * @param filter - The same shelf and tag filters accepted by `findPresets`.
+ * @returns The number of matching presets for each tag id.
+ *
+ * @example
+ * ```ts
+ * import { presetFacets } from "@johnmorrisdotca/korokoro";
+ * console.log(presetFacets("roll-and-write").tags.scorecard);
+ * ```
+ */
+export function presetFacets(search = "", filter: PresetFilter = {}): { tags: Record<PresetTag["id"], number> } {
+  const tags = Object.fromEntries(TAGS.map(({ id }) => [id, 0])) as Record<PresetTag["id"], number>;
+  for (const preset of findPresets(search, filter)) {
+    for (const id of preset.tags) tags[id] += 1;
+  }
+  return { tags };
 }
 
 /** A preset's dice, as a spec.

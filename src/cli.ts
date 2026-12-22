@@ -229,7 +229,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     if (json)
       return {
         code: 0,
-        out: `${JSON.stringify({ format: EXPORT_FORMAT, games: PRESETS.map((p) => ({ id: p.id, name: p.name, nameJa: p.nameJa, nameFr: p.nameFr, aliases: p.aliases, family: p.family, notation: p.notation, says: p.says, saysJa: p.saysJa, saysFr: p.saysFr })) }, null, 2)}\n`,
+        out: `${JSON.stringify({ format: EXPORT_FORMAT, games: PRESETS.map((p) => ({ id: p.id, name: p.name, nameJa: p.nameJa, nameFr: p.nameFr, aliases: p.aliases, family: p.family, notation: p.notation, says: p.says, saysJa: p.saysJa, saysFr: p.saysFr, tags: p.tags })) }, null, 2)}\n`,
         err: "",
       };
     const wide = Math.max(...PRESETS.map((p) => p.id.length));
