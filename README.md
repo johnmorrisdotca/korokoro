@@ -6,7 +6,7 @@
 Tap dice to build a roll, up to ten in any mix from a d4 to a d100, or type any dice at all. Exact probabilities, roll history and stats, in a tray that runs anywhere.</p>
 
 <p align="center"><strong>卓で使える公平なダイスと、すべてのロールの確率です。</strong><br>
-ダイスをタップしてロールを組み立てます。d4 から d100 まで自由に組み合わせて10個までで、どんなダイスも文字で入力できます。正確な確率、ロールの履歴、統計を、どこでも動くトレイで使えます。</p>
+ダイスをタップしてロールを組み立てます。d4 から d100 まで自由に組み合わせて、10個まで選べます。ほかのどんなダイスも、文字で入力できます。正確な確率、ロールの履歴、統計を、どこでも動くトレイで使えます。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/korokoro/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/korokoro/actions/workflows/ci.yml/badge.svg"></a>
@@ -44,16 +44,17 @@ Tap dice to build a roll, up to ten in any mix from a d4 to a d100, or type any 
 A dice roller and a dice notation parser for tabletop games, RPGs and board
 games, with the exact odds of every roll.
 
-テーブルトークRPGやボードゲーム向けのダイスローラーと、ダイス表記の読み取りです。
+テーブルトークRPGやボードゲーム向けのダイスローラーと、ダイス表記のパーサーです。
 すべてのロールの正確な確率も分かります。
 
 - **What is different.** The odds are exact, worked out and never simulated,
   for every notation it reads. The tray is finished: dice you tap, real dice
   sounds, history, stats and a link to any roll. And a seeded roll can be
   checked by anybody, die for die.
-  <br>**違い。** 読み取れるすべてのダイス表記について、確率はシミュレーションではなく正確に計算します。トレイは完成品で、タップするダイス、本物のダイスの音、履歴、統計、どのロールにもリンクがあります。シードを使ったロールは、だれでも1個ずつ確かめられます。
+  <br>**ほかとの違い。** 読み取れるすべてのダイス表記について、確率はシミュレーションではなく正確に計算します。トレイは完成品で、タップするダイス、本物のダイスの音、履歴、統計、どのロールにもリンクがあります。シードを使ったロールは、だれでも1個ずつ確かめられます。
 - **What it costs a project.** Nothing: no dependencies, and one import.
-  <br>**プロジェクトの負担。** ありません。依存パッケージはなく、import は一つです。
+  <br>**プロジェクトの負担。** ありません。依存パッケージはなく、import が1つだけです。
+
 ## Roll in 30 seconds / 30秒で振る
 
 ```sh
@@ -89,9 +90,10 @@ npx @johnmorrisdotca/korokoro 2d20kh1+5 --seed table   # 2d20kh1+5: 24  [19 (12)
 ```
 
 Or with nothing to install, [roll some dice in the demo](https://johnmorrisdotca.github.io/korokoro/).
-## Who it is for / こんな人向け
 
 何もインストールせずに、[デモでダイスを振る](https://johnmorrisdotca.github.io/korokoro/)こともできます。
+
+## Who it is for / こんな人向け
 
 - **Roleplaying games.** A d20 with advantage (`2d20kh1+5`), ability scores
   (`4d6dl1`), a fireball's damage (`8d6`), a d20 and a d4 together
@@ -113,10 +115,11 @@ Or with nothing to install, [roll some dice in the demo](https://johnmorrisdotca
 
 Game names are trademarks of their respective owners. Korokoro is not
 affiliated with or endorsed by them; it rolls the dice their rules call for.
-## Features / 機能
 
 ゲーム名はそれぞれの権利者の商標です。Korokoro はそれらと提携しておらず、
 推奨も受けていません。それぞれのルールで必要なダイスを振ります。
+
+## Features / 機能
 
 Dice of every kind by tap or by notation, exact odds, 44 games, Dice War, history, loaded dice marked as loaded, a command line and a tray made for a phone. [Features](docs/features.md) has the whole list.
 
@@ -154,7 +157,7 @@ Each picture is the real tray, drawn by the package and taken from [the demo](ht
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/korokoro/main/docs/images/pool-desk-light.webp" alt="A dice pool in the demo on a desk: six d10 on the felt, three of them with a tick for a success because they show 8 or more, the result 3 successes, and beside it the odds chart for successes and the chance of at least 1" width="420">
 </picture>
 <br><em><strong>Dice pools.</strong> Count successes (<code>6d10>=8f=1</code>): the ticked dice are the ones that count.</em>
-<br><em><strong>ダイスプール。</strong>成功数を数えます（<code>6d10>=8f=1</code>）。印の付いたダイスを数えます。</em>
+<br><em><strong>ダイスプール。</strong>成功数を数えます（<code>6d10>=8f=1</code>）。チェックの付いたダイスが、数える対象です。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -162,7 +165,7 @@ Each picture is the real tray, drawn by the package and taken from [the demo](ht
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/korokoro/main/docs/images/custom-dice-desk-light.webp" alt="A die of your own in the demo on a desk: three dice on the felt labelled Miss, Miss and Hit, the total 1 with a luck meter, and beside them the history of two rolls of the custom dice" width="420">
 </picture>
 <br><em><strong>Dice of your own.</strong> Faces you write, worth numbers or not: <code>3d[Hit=1,Miss=0,Miss=0]</code>.</em>
-<br><em><strong>自分だけのダイス。</strong>面は自由に書けて、数値はあってもなくてもかまいません。</em>
+<br><em><strong>自分だけのダイス。</strong>面は自由に書けて、数値はあってもなくてもかまいません（<code>3d[Hit=1,Miss=0,Miss=0]</code>）。</em>
 </td>
 </tr>
 <tr>
@@ -180,7 +183,7 @@ Each picture is the real tray, drawn by the package and taken from [the demo](ht
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/korokoro/main/docs/images/dice-war-phone-light.webp" alt="Dice War in the demo on a phone: you and two computers, the scores, the last throws and the odds of your roll under the felt, after four throws with the goal set to 20 rounds" width="240">
 </picture>
 <br><em><strong>Dice War.</strong> Everybody rolls, the highest scores, and a tie is war; two to eight players, any of them a computer.</em>
-<br><em><strong>ダイスウォー。</strong>全員が振り、いちばん大きい人が点を取り、同点なら戦争です。2〜8人で、何人かはコンピューターにできます。</em>
+<br><em><strong>ダイスウォー。</strong>全員が振り、いちばん大きい人が点を取り、同点なら戦争です。2〜8人で、どのプレイヤーもコンピューターにできます。</em>
 </td>
 </tr>
 <tr>
@@ -332,7 +335,7 @@ out:
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print. The odds, the notation and the games each have a reference of their own, linked from the section that names them.
 
-どの例もそのままコピーして使える完全なものです。TypeScript の例は、ビルドしたパッケージに対して CI で実行します（`pnpm test:readme`）。推測で書いた例はなく、示している出力は実際に表示されるものです。確率、ダイス表記、ゲームには、それぞれの節からリンクした詳しい説明があります。
+どの例も、そのままコピーすれば動きます。TypeScript の例は、ビルドしたパッケージに対して CI で実行します（`pnpm test:readme`）。推測で書いた例はなく、示している出力は実際に表示されるものです。確率、ダイス表記、ゲームには、それぞれの節からリンクした詳しい説明があります。
 
 ### A tray on a page with no script of your own / スクリプトを書かずにトレイを置く
 
@@ -499,7 +502,7 @@ A set is a roll with a name, kept on the device and shared by a link. [More](doc
 
 Korokoro knows the dice of 44 games and how each game reads them: Yahtzee, Risk, craps, backgammon, Catan, Farkle, chō-han (丁半), chinchirorin (チンチロリン) and more, in one searchable list, each with the exact odds of every outcome. A game is read, not run. [Games and Dice War](docs/games-and-dice-war.md#games) has the shelves, the code and the limits; the [gallery](docs/games.md) shows every game one by one.
 
-Korokoro は44のゲームのダイスと、それぞれの出目の読み方を知っています。Yahtzee、Risk、クラップス、バックギャモン、Catan、Farkle、丁半、チンチロリンなどを一つの検索できる一覧にまとめ、すべての結果の正確な確率も示します。ゲームの出目は読みますが、ゲームを進行するわけではありません。棚、コード、制限は[ゲームとダイスウォー](docs/games-and-dice-war.md#games)に、各ゲームは[ギャラリー](docs/games.md)にあります。
+Korokoro は44のゲームのダイスと、それぞれの出目の読み方を知っています。Yahtzee、Risk、クラップス、バックギャモン、Catan、Farkle、丁半、チンチロリンなどを一つの検索できる一覧にまとめ、すべての結果の正確な確率も示します。ゲームの出目は読みますが、ゲームを進行するわけではありません。ゲームの分類、コード、制限は[ゲームとダイスウォー](docs/games-and-dice-war.md#games)にあり、[ギャラリー](docs/games.md)では各ゲームを1つずつ見られます。
 
 ## Find games by kind / 種類でゲームを探す
 
@@ -515,7 +518,7 @@ Games are found by tag as well as by name, in English, Japanese and French. [Fin
 
 The one game here that is played and not only read: two to eight players, any of them a computer; everybody rolls, the highest total scores, and a tie is war. Seeded, kept as text, with exact odds, and in the tray's Games. [More](docs/games-and-dice-war.md#dice-war).
 
-出目を読むだけでなく実際に遊べる、ただ一つのゲームです。2〜8人で、何人かはコンピューターにできます。全員が振り、合計がいちばん大きい人が点を取り、同点なら戦争です。シードで再現でき、テキストで保存でき、正確な確率が分かります。トレイの「ゲーム」にあります。[詳しく見る](docs/games-and-dice-war.md#dice-war)。
+出目を読むだけでなく実際に遊べる、ただ一つのゲームです。2〜8人で、どのプレイヤーもコンピューターにできます。全員が振り、合計がいちばん大きい人が点を取り、同点なら戦争です。シードで再現でき、テキストで保存でき、正確な確率が分かります。トレイの「ゲーム」にあります。[詳しく見る](docs/games-and-dice-war.md#dice-war)。
 
 ## Holding dice / ダイスをホールドする
 
@@ -563,7 +566,7 @@ A page at `api/` shows a roll as plain text from its address, in your browser, f
 
 Under **Randomness** the tray switches between **Fair**, the device's cryptographic generator, and **Seeded**, where the same seed throws the same sequence everywhere, so anybody can check a roll die for die. [More](docs/rolls.md#seeded-and-shared-rolls).
 
-トレイの **Randomness（乱数）** で、端末の暗号論的乱数を使う **Fair（公平）** と、同じシードならどこでも同じ順番で出る **Seeded（シード）** を切り替えます。そのため、だれでもロールを1個ずつ確かめられます。[詳しく見る](docs/rolls.md#seeded-and-shared-rolls)。
+トレイの「**乱数**」では、端末の暗号論的乱数を使う「**公平**」と、同じシードならどこでも同じ順番で出る「**シード**」を切り替えます。そのため、だれでもロールを1個ずつ確かめられます。[詳しく見る](docs/rolls.md#seeded-and-shared-rolls)。
 
 ## One die on its own / ダイス1個だけを使う
 
@@ -595,7 +598,7 @@ The tray plays recordings of real dice, with a mute button, and `sound: false` t
 
 Every function is pure unless it says otherwise, every type is exported, and each has a doc comment your editor will show. The [API reference](https://johnmorrisdotca.github.io/korokoro/api.html), made from the source by `pnpm docs:site`, lists every export of every entry point with its signature and its doc comment. [The API page](docs/api.md#api) says what each call does, by what it is for.
 
-特に書いていない限り、すべての関数は副作用がありません。型はすべて公開していて、エディターに表示される説明コメントがあります。[API リファレンス](https://johnmorrisdotca.github.io/korokoro/api.html)は `pnpm docs:site` でソースから作り、すべてのエントリポイントの公開項目を、型の定義と説明コメント付きで載せています。[API のページ](docs/api.md#api)は、目的ごとに各呼び出しを説明します。
+特に書いていない限り、すべての関数は副作用がありません。型はすべて公開していて、エディターに表示される説明コメントがあります。[API リファレンス](https://johnmorrisdotca.github.io/korokoro/api.html)は `pnpm docs:site` でソースから作り、すべてのエントリポイントの公開項目を、シグネチャと説明コメント付きで載せています。[API のページ](docs/api.md#api)は、目的ごとに各呼び出しを説明します。
 
 [Entry points and first calls](docs/entry-points.md) lists what each import holds and the calls to learn first.
 
@@ -635,12 +638,6 @@ Any browser from the last few years, and Node 22 and later for the core. [Browse
 
 ## Languages / 言語
 
-ここ数年のブラウザなら使えます。ES2020 の `BigInt`、`crypto.getRandomValues`、
-CSS の `color-mix` が必要です（Chrome と Edge 111、Firefox 113、Safari 16.2）。
-音には Web Audio API と AAC の再生が必要で、これらのブラウザは対応しています。対応していない場合、
-トレイは音を鳴らさないか、自分で作る短い音を鳴らします。Chromium と、Safari のエンジンである WebKit で、
-スマートフォンの大きさとタッチ操作でテストしています。中心部分は Node 22 以降、Deno、Bun でも動きます。
-
 <!-- moved: docs/languages.md -->
 
 The tray speaks English, Japanese and French. The Japanese has not yet been reviewed by a native reader. [Languages](docs/languages.md) says how the language is chosen and where every string is listed.
@@ -661,7 +658,7 @@ More notation and more games, standalone command line programs and documentation
 
 The core is plain functions over plain data with no DOM and no dependency: dice, notation, exact odds, history and statistics, each in a module of its own, and the command line a pure function too. The tray is a small DOM layer, and the React and Vue components and the custom element are thin wrappers around it, each its own entry point, so a page loads only what it uses. The tabletop games are data: a preset is a line of dice and a named reading. [Architecture](docs/architecture.md#architecture) lists every source file and what it does.
 
-中心部分は、DOM も依存パッケージも使わず、普通のデータを扱う普通の関数です。ダイス、ダイス表記、正確な確率、履歴と統計はそれぞれ別のモジュールで、コマンドラインも副作用のない関数です。トレイは小さな DOM の層で、React と Vue のコンポーネントとカスタム要素は、それを薄く包んだものです。それぞれ別のエントリポイントなので、ページは使うものだけを読み込みます。テーブルゲームはデータです。一つの設定は、ダイスの指定と読み方の名前の1行です。[構成](docs/architecture.md#architecture)に、すべてのソースファイルと役割があります。
+中心部分は、DOM も依存パッケージも使わず、普通のデータを扱う普通の関数です。ダイス、ダイス表記、正確な確率、履歴と統計はそれぞれ別のモジュールで、コマンドラインも副作用のない関数です。トレイは小さな DOM の層で、React と Vue のコンポーネントとカスタム要素は、それを薄く包んだものです。それぞれ別のエントリポイントなので、ページは使うものだけを読み込みます。テーブルゲームはデータです。1つのゲームは、ダイスの指定と読み方の名前を書いた1行です。[構成](docs/architecture.md#architecture)に、すべてのソースファイルと役割があります。
 
 ## The name / 名前の由来
 
@@ -673,9 +670,6 @@ The core is plain functions over plain data with no DOM and no dependency: dice,
 
 ## Where it comes from, and where it is used / 生まれた場所と使われている場所
 
-ちなみに、日本語でダイスは「サイコロ」で、最後の2拍が同じです。
-どちらの言葉の由来についても、何かを主張するものではありません。楽しい響き合いです。
-
 Korokoro was built for [Itsutsu](https://itsutsu.com), a site for board games,
 puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is
 Japanese for "five", after five in a row, the game the site began with. The
@@ -683,13 +677,14 @@ site needed dice that were fair and that anybody could check, and once they
 existed they seemed worth sharing.
 
 Korokoro は、自分のペースで遊ぶボードゲーム、パズル、カードゲーム、ダイスゲームのサイト
-[Itsutsu](https://itsutsu.com) のために作りました。「五つ」は日本語の 5 で、サイトが最初に扱ったゲーム、
+[Itsutsu](https://itsutsu.com) のために作りました。「五つ」は日本語で「5つ」のことで、サイトが最初に扱ったゲーム、
 五目並べにちなんでいます。サイトには、公平で、だれでも確かめられるダイスが必要でした。
 できあがってみると、ほかの人にも使ってもらう価値があると思えました。
 
 ### Used by / 使っているサイト
 
 - [Itsutsu](https://itsutsu.com), for its dice.
+  <br>[Itsutsu](https://itsutsu.com)（サイトのダイスに使っています）。
 
 That is the whole list so far. Using Korokoro in something? Open an *Add my
 project* issue and we will add you.

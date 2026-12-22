@@ -20,7 +20,7 @@ recordings of real dice. Ten dice landing are five knocks, not ten.
   before: a muted tray, or one mounted with `sound: false`, never downloads
   them. If they cannot be fetched or decoded, the tray plays a short knock it
   makes itself.
-  <br>録音（36 kB）は、ロールで最初に必要になったときだけ取得します。消音したトレイや、`sound: false` で取り付けたトレイは、ダウンロードしません。取得や再生の準備ができない場合は、自分で作る短い当たる音を鳴らします。
+  <br>録音（36 kB）は、ロールで初めて必要になったときだけ取得します。消音したトレイや、`sound: false` で取り付けたトレイは、ダウンロードしません。取得やデコードができない場合は、代わりにトレイ自身が作る短い音を鳴らします。
 - A browser only lets a page make sound after somebody has touched it, so a
   roll started by code before any tap is silent.
   <br>ブラウザは、人がページに触れたあとでしか音を鳴らせないので、タップの前にコードから始めたロールは無音です。

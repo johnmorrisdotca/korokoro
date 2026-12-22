@@ -25,7 +25,7 @@ to count the matching games by tag. The game list in `--games --json` carries
 the same tag ids.
 
 コードでは、`findPresets("roll-and-write")` で Yahtzee が見つかります。
-`findPresets("", { family: "dice", tag: "dice-poker" })` のように棚とタグを渡すと、その棚の
+`findPresets("", { family: "dice", tag: "dice-poker" })` のように分類とタグを渡すと、その分類の
 ポーカー系ダイスゲームが見つかります。タグ ID の一覧を渡すと、どれか一つに一致するものを返します。
 組み込みのゲームには、上位の分類も含む、並べ替えた `tags` があり、`TAGS` で名前と読みが分かります。
 タグごとのゲーム数は `presetFacets(search, filter).tags` で数えます。`--games --json` のゲーム一覧にも、

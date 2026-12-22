@@ -13,7 +13,7 @@ What each import holds, and the calls to learn first. Back to the [README](../RE
 | `@johnmorrisdotca/korokoro/vue` | `DiceRoller`: the tray as a Vue component<br>`DiceRoller`：Vue コンポーネントのトレイ |
 | `@johnmorrisdotca/korokoro/element` | The custom elements, defined by `defineRoller()`<br>`defineRoller()` で定義するカスタム要素 |
 | `@johnmorrisdotca/korokoro/element/define` | Defines `<korokoro-roller>` and `<korokoro-die>` by being imported<br>読み込むだけで `<korokoro-roller>` と `<korokoro-die>` を定義します |
-| `@johnmorrisdotca/korokoro/sounds` | The recorded dice, as base64 AAC audio, fetched by the first roll that needs them<br>録音したダイスの音（base64 の AAC）。最初に必要になったロールで取得します |
+| `@johnmorrisdotca/korokoro/sounds` | The recorded dice, as base64 AAC audio, fetched by the first roll that needs them<br>録音したダイスの音（base64 の AAC）。初めて必要になったロールで取得します |
 
 ## The calls to learn first / はじめに覚える呼び出し
 

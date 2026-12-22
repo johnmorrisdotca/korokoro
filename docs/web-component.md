@@ -38,7 +38,7 @@ from your own bundle:
 | `storage="none"`, `storage-key` | Keep no history; or the key it is kept under<br>履歴を残しません。または、保存するキーを指定します |
 | `animation-ms`, `share-base`, `query` | As the options of the same names<br>同じ名前のオプションと同じです |
 | `cloth` | The felt's cloth: `green` (unless said), `blue`, `red`, `black` or `wood`, the family's five; changed in place, keeping the dice and the rolls<br>フェルトの色：`green`（指定なしの場合）、`blue`、`red`、`black`、`wood` の5色。ダイスとロールを保ったまま変わります |
-| `width` | Pixel width, within the available host space<br>置き場所の幅の範囲内の、ピクセルでの幅 |
+| `width` | Pixel width, within the available host space<br>ピクセル単位の幅。置き場所の幅は超えません |
 | `theme` | `light`, `dark` or `auto` for the controls<br>操作部品の `light`、`dark`、`auto` |
 | `label` | An accessible name for the dice group<br>ダイスのグループの読み上げ名 |
 | `seed` | The same seed gives the same sequence of throws<br>同じシードなら同じ順番の出目になります |
@@ -56,6 +56,6 @@ page's `--kk-…` variables theme it as they do a mounted tray.
 属性で表せないもの（独自の CSS 変数、独自の文言、独自の音）は、要素の `options` プロパティに
 指定します。React 19、Vue 3、Svelte 5 は、カスタム要素に同じ名前のプロパティがあると、属性ではなく
 プロパティを設定します。監視しているすべての属性はプロパティにも反映し、ハイフンを含む名前には
-キャメルケースの別名があります。ダイスの既存の数値の `face` の取得はそのまま残り、`die.face = 5` も
-`face` 属性を設定します。`roll()`、`setSpec()`、`history` は要素にあります。トレイは要素自体の
+キャメルケースの別名があります。ダイスの `face` が数値を返す動きはそのままで、`die.face = 5` は
+これまでどおり `face` 属性を設定します。`roll()`、`setSpec()`、`history` は要素にあります。トレイは要素自体の
 ライト DOM に描くので、取り付けたトレイと同じように、ページの `--kk-…` 変数で見た目を変えられます。

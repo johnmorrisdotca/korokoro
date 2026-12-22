@@ -9,7 +9,7 @@ Everything the package does. Back to the [README](../README.md#features--機能)
 - **Every die a table needs, in any mix.** Tap a die to add it: up to ten of
   d4, d6, d8, d10, d12, d20, d30 and d100, up to four kinds in one roll
   (`1d20+2d4+3`), with a bonus, and advantage or disadvantage.
-  <br>**卓に必要なすべてのダイスを、自由な組み合わせで。** ダイスをタップして追加します。d4、d6、d8、d10、d12、d20、d30、d100 を10個まで、1回のロールで4種類まで（`1d20+2d4+3`）使え、ボーナスと、アドバンテージやディスアドバンテージも付けられます。
+  <br>**卓に必要なすべてのダイスを、自由な組み合わせで。** ダイスをタップして追加します。d4、d6、d8、d10、d12、d20、d30、d100 を10個まで、1回のロールで4種類まで（`1d20+2d4+3`）使え、修正値と、アドバンテージやディスアドバンテージも付けられます。
 - **Hold and roll again.** After a roll, tap a die to hold it and roll the
   rest, as Yahtzee and Farkle do. The odds follow the dice still to roll.
   <br>**ホールドして振り直し。** 振ったあと、ダイスをタップしてホールドし、残りを振ります。Yahtzee や Farkle と同じです。確率は、これから振るダイスに合わせて変わります。
@@ -21,7 +21,7 @@ Everything the package does. Back to the [README](../README.md#features--機能)
   away (`f=1`), dice that explode on the faces you say, compounding and
   penetrating dice, a least and a most for each die, critical marks, sorted
   dice and a label for the roll. The odds are exact for all of it.
-  <br>**ダイスプール。** 成功数を数えます（`6d10>=8`）。成功を打ち消す失敗（`f=1`）、指定した面での爆発、合算や減算付きの爆発、各ダイスの下限と上限、クリティカルの印、並べ替え、ロールの名前も使えます。すべて正確な確率が出ます。
+  <br>**ダイスプール。** 成功数を数えます（`6d10>=8`）。成功を打ち消す失敗（`f=1`）、指定した面での爆発、爆発分を合算する方式や1ずつ減らす方式、各ダイスの下限と上限、クリティカルの印、並べ替え、ロールの名前も使えます。すべて正確な確率が出ます。
 - **Arithmetic.** `(2d6+3)*2`, `1d20-1d4`, `floor(4d6/2)`, `max(1d20,1d20)+5`,
   worked out in exact fractions, with exact odds. And dice that all differ
   (`4d6u`).
@@ -30,12 +30,12 @@ Everything the package does. Back to the [README](../README.md#features--機能)
   backgammon, Catan, Farkle, chō-han (丁半), chinchirorin (チンチロリン) and
   more: 44 games in one searchable list, each read the way the game reads
   it, with the exact odds of each outcome. See [Games](../README.md#games--ゲーム).
-  <br>**ゲームと、そのダイスと読み方。** Yahtzee、Risk、クラップス、バックギャモン、Catan、Farkle、丁半、チンチロリンなど、44のゲームを一つの検索できる一覧にまとめました。それぞれのゲームの読み方で出目を読み、各結果の正確な確率を示します。[ゲーム](../README.md#games--ゲーム)をご覧ください。
+  <br>**ゲームと、そのダイスと読み方。** Yahtzee、Risk、クラップス、バックギャモン、Catan、Farkle、丁半、チンチロリンなど、44のゲームを検索できる1つの一覧にまとめました。それぞれのゲームの読み方で出目を読み、各結果の正確な確率を示します。[ゲーム](../README.md#games--ゲーム)をご覧ください。
 - **A game to play: Dice War.** Everyone rolls, the highest total scores, and a
   tie is war. Two to eight players, any of them a computer, seeded and saved
   as text, with its exact odds, and in the tray's Games. See
   [Dice War](../README.md#dice-war--ダイスウォー).
-  <br>**遊べるゲーム：ダイスウォー。** 全員が振り、合計がいちばん大きい人が点を取り、同点なら戦争です。2〜8人で、何人かはコンピューターにでき、シードで再現し、テキストで保存できます。正確な確率が分かり、トレイの「ゲーム」にあります。[ダイスウォー](../README.md#dice-war--ダイスウォー)をご覧ください。
+  <br>**遊べるゲーム：ダイスウォー。** 全員が振り、合計がいちばん大きい人が点を取り、同点なら戦争です。2〜8人で、どのプレイヤーもコンピューターにでき、シードで再現し、テキストで保存できます。正確な確率が分かり、トレイの「ゲーム」にあります。[ダイスウォー](../README.md#dice-war--ダイスウォー)をご覧ください。
 - **Several rolls in one tap.** `6#4d6dl1` is six ability scores at once, with
   the highest, the lowest and the sum.
   <br>**一回のタップで何回も。** `6#4d6dl1` は能力値6個を一度に振り、最大、最小、合計も示します。
@@ -49,7 +49,7 @@ Everything the package does. Back to the [README](../README.md#features--機能)
   <br>**正直に印を付けたイカサマダイスと、公平さの検定。** 好きなように重みを付けたダイス（`d6{6:3}`）は、表示されるすべての場所でそうと示します。カイ二乗検定で、このパッケージのダイスでも実物のダイスでも、公平らしいかを調べられます。
 - **Fair by construction.** Rolls come from `crypto.getRandomValues`, turned
   into faces by rejection sampling, so no face is favoured by a modulo.
-  <br>**仕組みから公平。** ロールは `crypto.getRandomValues` の値を、棄却サンプリングで面にします。そのため、剰余の計算で特定の面が出やすくなることはありません。
+  <br>**仕組みからして公平。** `crypto.getRandomValues` の値を、棄却サンプリングで出目に変換します。そのため、剰余のせいで特定の面が出やすくなることはありません。
 - **Reproducible when asked.** A seeded mode throws the same dice for the same
   seed on every device, so a table can check a roll.
   <br>**必要なら再現できます。** シードモードでは、同じシードならどの端末でも同じ出目になるので、卓の全員がロールを確かめられます。

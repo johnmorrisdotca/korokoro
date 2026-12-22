@@ -9,7 +9,7 @@ Every limit of the notation and the history. Back to the [README](../README.md#l
 All of these are exported constants, and the notation refuses anything past
 them by name.
 
-これらはすべて公開している定数で、ダイス表記は、これを超える指定を名前を示して
+これらはすべて公開している定数で、ダイス表記は、これを超える指定は、どの部分かを示して
 受け付けません。
 
 | Limit / 制限 | Value / 値 | Constant / 定数 |
@@ -27,7 +27,7 @@ them by name.
 | A loaded die<br>イカサマダイス | up to 100 sides, weights 0 to 99<br>100面まで、重みは 0〜99 | `MAX_LOADED_SIDES`, `MAX_WEIGHT` |
 | Sets kept on a device<br>端末に保存するセット | 50, names up to 40 characters<br>50個、名前は40文字まで | `MAX_SETS`, `MAX_SET_NAME` |
 | Sides of a die<br>ダイスの面数 | 2 to 1000, or `F`<br>2〜1000、または `F` | `MIN_SIDES`, `MAX_SIDES` |
-| Bonus<br>ボーナス | −99 to +99<br>−99〜+99 | `MAX_MODIFIER` |
+| Bonus<br>修正値 | −99 to +99<br>−99〜+99 | `MAX_MODIFIER` |
 | Explosions for each die<br>爆発（ダイスごと） | 10 more dice<br>追加で10個まで | `MAX_EXPLOSIONS` |
 | Largest die that may explode<br>爆発できる最大のダイス | d100 | `MAX_EXPLODING_SIDES` |
 | Times a roll is thrown in one go<br>一度に振る回数 | 1 to 100 (1 to 10 in the tray)<br>1〜100（トレイでは 1〜10） | `MAX_TIMES` |
@@ -57,7 +57,7 @@ stops at ten without it, as it always has: `roll({ count: 50, sides: 6 })`
 throws ten dice. `roll`'s third argument is the time of the roll, as before,
 or `{ at, maxDice }`. On the command line it is `--max-dice 100`.
 
-指定する値 `maxDice` は、この三つと `rollMany` で同じです。指定しなければ、
+オプション `maxDice` は、この三つと `rollMany` で共通です。指定しなければ、
 これまでどおりどれも10個までで、`roll({ count: 50, sides: 6 })` が振るのは10個です。
 `roll` の三つ目の引数は、これまでどおりロールの時刻か、`{ at, maxDice }` です。
 コマンドラインでは `--max-dice 100` を使います。
@@ -68,4 +68,4 @@ however many there are. Anything else past ten is refused by name.
 
 10個を超える場合は、すべての種類が普通のダイスである必要があります。公平な数字のダイスか
 Fate ダイスで、すべて足すか、1個を採用します（`100d20kh1`）。この範囲なら、何個でも確率を
-正確にすばやく計算できます。そのほかの指定で10個を超えるものは、名前を示して受け付けません。
+正確にすばやく計算できます。そのほかの指定で10個を超えるものは、どの部分かを示して受け付けません。

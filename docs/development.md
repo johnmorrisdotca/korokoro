@@ -24,4 +24,4 @@ pnpm size --write        # refresh the measured entry-point sizes
 
 Playwright checks the demo and docs with axe and compares desktop Chromium screenshots in the Linux image pinned in CI. The tests serve the built files through browser routes. Set `KOROKORO_TEST_PORT` to your assigned port when running in a worktree.
 
-`pnpm check` は Biome、型チェック、ビルド、Vitest のカバレッジと配布パッケージを検証します。`pnpm test:demo` は Playwright でデモとドキュメントを確認し、axe で検査し、CI と同じ Linux の Chromium でスクリーンショットを比較します。
+Playwright はデモとドキュメントを axe で検査し、CI で固定した Linux イメージで、デスクトップ版 Chromium のスクリーンショットを比較します。テストでは、ビルドしたファイルをブラウザのルーティング機能で配信します。worktree で実行するときは、`KOROKORO_TEST_PORT` に割り当てられたポートを指定してください。
