@@ -55,10 +55,11 @@ src/
 ├── games/  the board and tabletop games whose dice the tray can set up and read
 │   ├── groupWords.data.ts  the words for a line of odds that gathers several figures, in each language
 │   ├── odds.ts      exact odds for games that take more than one roll
-│   ├── presets.ts        each game as a preset: its dice and how it reads them, and finding one by name
-│   ├── presets.data.ts   the table of games: dice, readings and the English, Japanese and French lines
+│   ├── presets.ts        read the dice of each game and find presets by name or tag
+│   ├── presets.data.ts   the table of games: dice, readings, tags and the English, Japanese and French lines
 │   ├── readings.ts  how a roll is read in a game: a small set of named functions
 │   ├── readingsReaders.ts  the named functions that read a roll
+│   ├── tags.ts      the kinds of games, their names and search words
 │   └── words.ts     the words for every outcome of every reading, in English, Japanese and French
 └── ui/  the tray that draws and rolls the dice
     ├── cloth.ts        the cloths a tray may be laid in

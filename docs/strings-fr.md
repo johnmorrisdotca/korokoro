@@ -211,3 +211,27 @@ open a *Fix a translation* issue with the string's name. `{n}` and the other bra
 | `newSeed` | New seed | Nouvelle graine |
 | `shared` | A roll somebody shared | Un lancer partagé par quelqu'un |
 | `savedNowhere` | History is not being kept on this device (storage is blocked). | L'historique n'est pas conservé sur cet appareil (le stockage est bloqué). |
+
+## Game tags
+
+Made from `src/games/tags.ts` by `pnpm docs:make`.
+
+| Tag id | English | French | Search words in French |
+| --- | --- | --- | --- |
+| `scorecard` | Scorecard | Feuille de score | fiche de score, jeu de dés à cocher |
+| `push-your-luck` | Push your luck | Stop ou encore | tenter sa chance, risquer ses points |
+| `matching-dice` | Matching dice | Dés identiques | faces identiques, même valeur |
+| `dice-poker` | Dice poker | Poker aux dés | poker de dés, mains de poker |
+| `sequence` | Sequence | Suite | suites, ordre des dés |
+| `high-roll` | High roll | Résultat élevé | lancer élevé, dé le plus haut |
+| `low-roll` | Low roll | Résultat bas | lancer bas, dé le plus bas |
+| `parity` | Parity | Pair ou impair | parité, pair impair |
+| `target-sum` | Target sum | Total cible | somme cible, total à atteindre |
+| `pairs` | Pairs | Doubles | double, paires de dés |
+| `bluffing` | Bluffing | Bluff | bluffer, dés cachés |
+| `roll-and-keep` | Roll and keep | Lancer et garder | garder des dés, conserver des dés |
+| `reroll` | Reroll | Relance | relancer, rejouer les dés |
+| `move-by-roll` | Move by roll | Déplacement au dé | avancer au dé, bouger un pion |
+| `roll-total` | Roll total | Total du lancer | somme des dés, additionner les dés |
+| `count-successes` | Count successes | Décompte des réussites | compter les réussites, compter les succès |
+| `random-choice` | Random choice | Choix au hasard | tirage au sort, choix aléatoire |

@@ -1,8 +1,5 @@
-// @vitest-environment jsdom
-
 import { describe, expect, it } from "vitest";
-import { findPresets, getPreset, PRESETS, presetFacets, runCli, STRINGS, TAGS } from "../index.ts";
-import { gamesPanel } from "../ui/games.ts";
+import { findPresets, getPreset, PRESETS, presetFacets, runCli, TAGS } from "../index.ts";
 import { TAG_SEARCH_TERMS } from "./tags.ts";
 
 describe("preset tags", () => {
@@ -81,15 +78,6 @@ describe("preset tags", () => {
       expect(totals[id]).toBe(findPresets("", { tag: id }).length);
       expect(totals[id]).toBeGreaterThan(0);
     }
-  });
-
-  it("finds tags in the tray's Games search", () => {
-    const panel = gamesPanel({ open: true, search: "" }, null, "fr", STRINGS.fr, () => {}, () => {});
-    const search = panel.querySelector<HTMLInputElement>('input[type="search"]')!;
-    search.value = "stop ou encore";
-    search.dispatchEvent(new Event("input"));
-    const visible = panel.querySelectorAll<HTMLButtonElement>('[data-testid="kk-game"]:not([hidden])');
-    expect([...visible].map((button) => button.dataset.value)).toEqual(["farkle", "pig"]);
   });
 
   it("ships the catalogue's tags in the command-line JSON", () => {

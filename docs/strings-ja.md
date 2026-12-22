@@ -211,3 +211,27 @@ open a *Fix a translation* issue with the string's name. `{n}` and the other bra
 | `newSeed` | New seed | 新しいシード |
 | `shared` | A roll somebody shared | 共有された出目 |
 | `savedNowhere` | History is not being kept on this device (storage is blocked). | この端末では履歴を保存できません（ストレージが無効です）。 |
+
+## Game tags
+
+Made from `src/games/tags.ts` by `pnpm docs:make`.
+
+| Tag id | English | Japanese | Search words in Japanese |
+| --- | --- | --- | --- |
+| `scorecard` | Scorecard | 得点表 (とくてんひょう) | 点数表, てんすうひょう, 紙ペンゲーム |
+| `push-your-luck` | Push your luck | 続けるかやめるか (つづけるかやめるか) | 得点を失うかも, もう一度振るか |
+| `matching-dice` | Matching dice | 出目の組み合わせ (でめのくみあわせ) | 同じ出目, おなじでめ, 出目をそろえる |
+| `dice-poker` | Dice poker | ダイスポーカー (だいすぽーかー) | ポーカーダイス, ポーカーの役, フルハウス |
+| `sequence` | Sequence | 出目の並び (でめのならび) | 決まった順番, きまったじゅんばん |
+| `high-roll` | High roll | 大きい出目 (おおきいでめ) | 一番大きい出目, 最大の出目 |
+| `low-roll` | Low roll | 小さい出目 (ちいさいでめ) | 一番小さい出目, 低い出目 |
+| `parity` | Parity | 偶数か奇数か (ぐうすうかきすうか) | 偶数と奇数, 丁か半か |
+| `target-sum` | Target sum | 合計の目標 (ごうけいのもくひょう) | 目標の合計, もくひょうのごうけい |
+| `pairs` | Pairs | ゾロ目 (ぞろめ) | ぞろ目, ペア |
+| `bluffing` | Bluffing | はったり (はったり) | ブラフ, だまし合い |
+| `roll-and-keep` | Roll and keep | ダイスを選んで残す (だいすをえらんでのこす) | ダイスを取っておく, 出目を選ぶ |
+| `reroll` | Reroll | 振り直し (ふりなおし) | 振りなおし, もう一度振る |
+| `move-by-roll` | Move by roll | 出目でコマを進める (でめでこまをすすめる) | コマを動かす, 出目で進む |
+| `roll-total` | Roll total | 出目の合計 (でめのごうけい) | 出目を足す, でめをたす |
+| `count-successes` | Count successes | 成功したダイスを数える (せいこうしただいすをかぞえる) | 成功数, せいこうすう |
+| `random-choice` | Random choice | 偶然にまかせて選ぶ (ぐうぜんにまかせてえらぶ) | ランダムに選ぶ, くじ引き |
