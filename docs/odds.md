@@ -1,6 +1,6 @@
 # Odds
 
-The exact odds: chances, averages and luck, for any roll. Back to the [README](../README.md#odds).
+The exact odds: chances, averages and luck, for any roll. Back to the [README](../README.md#odds--確率).
 
 ## Odds
 

@@ -10,6 +10,7 @@ All notable changes to this project are written here. The format follows
 
 - All 44 game presets have tags for how they play. The tray and `findPresets` search tag names and synonyms in English, Japanese and French. Use `TAGS` for names and `presetFacets` for counts.
 - Repository only: the time limit on counting the largest rolls is wider on CI, where coverage on a shared runner slows the count several times over.
+- The README is in English and Japanese, and its longer sections are in pages under `docs/`.
 
 ## [1.17.0] - 2026-12-15
 

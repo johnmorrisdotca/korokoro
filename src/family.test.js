@@ -142,7 +142,7 @@ describe("the README's family", () => {
     expect(block, "README.md has no family markers").not.toBeNull();
     expect(block).toBe(familyReadmeBlock(id));
     expect(readme.split("<!-- family:start").length - 1).toBe(1);
-    expect(readme).toMatch(/\n#{2,3} The family\n+<!-- family:start/);
+    expect(readme).toMatch(/\n#{2,3} The family(?: \/ [^\n]*)?\n+<!-- family:start/);
   });
 
   it("names every package once, as a link", () => {

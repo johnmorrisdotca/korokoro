@@ -1,6 +1,6 @@
 # The command line and export
 
-The command line, export, and dice from an address. Back to the [README](../README.md#the-command-line).
+The command line, export, and dice from an address. Back to the [README](../README.md#the-command-line--コマンドライン).
 
 ## The command line
 

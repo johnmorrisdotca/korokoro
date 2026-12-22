@@ -1,6 +1,6 @@
 # Games and Dice War
 
-The dice of 44 games and how each is read, and the game of Dice War. Back to the [README](../README.md#games).
+The dice of 44 games and how each is read, and the game of Dice War. Back to the [README](../README.md#games--ゲーム).
 
 ## Games
 

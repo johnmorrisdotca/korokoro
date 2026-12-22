@@ -4,9 +4,11 @@
 // tests that hold the documentation to the code, and the documentation site, read the whole.
 //
 // A section that moved says so in a comment on its first line: `<!-- moved: docs/notation.md -->`, and the page holds the section
-// under the same `## ` heading.
+// under the same `## ` heading, or its English alone.
 import { readFileSync } from "node:fs";
 import { posix } from "node:path";
+
+import { english } from "./readme-lint.mjs";
 
 const MOVED = /<!-- moved: (docs\/[\w./-]+) -->/;
 
@@ -52,7 +54,9 @@ export function fullReadme(read = (file) => readFileSync(file, "utf8")) {
     .map((part) => {
       const file = MOVED.exec(part.text)?.[1];
       if (file === undefined || part.heading === null) return part.text;
-      const found = pages.get(file).find((candidate) => candidate.heading === part.heading);
+      const found = pages
+        .get(file)
+        .find((candidate) => candidate.heading !== null && english(candidate.heading) === english(part.heading));
       if (found === undefined)
         throw new Error(`${file} has no “## ${part.heading}”, which the README says moved there`);
       return fromDocs(found.text, moved).replace(/\n+$/, "\n");

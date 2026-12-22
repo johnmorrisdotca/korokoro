@@ -1,6 +1,6 @@
 # Dice of your own
 
-Custom dice, loaded dice and the fairness test, and sets of dice. Back to the [README](../README.md#custom-dice).
+Custom dice, loaded dice and the fairness test, and sets of dice. Back to the [README](../README.md#custom-dice--カスタムダイス).
 
 ## Custom dice
 
