@@ -1,6 +1,6 @@
 # One die, and embedding the tray
 
-A die on its own, and the tray on a page you do not build. Back to the [README](../README.md#one-die-on-its-own).
+A die on its own, and the tray on a page you do not build. Back to the [README](../README.md#one-die-on-its-own--ダイス1個だけを使う).
 
 ## One die on its own
 

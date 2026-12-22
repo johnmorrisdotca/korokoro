@@ -152,7 +152,12 @@ describe("the README's examples", () => {
 
 describe("the README's list of who it is for", () => {
   const from = readme.indexOf("## Who it is for");
-  const list = readme.slice(from, readme.indexOf("Game names are trademarks"));
+  // The English lines only: each is followed by its Japanese, which names the same notation again.
+  const list = readme
+    .slice(from, readme.indexOf("Game names are trademarks"))
+    .split("\n")
+    .filter((line) => !/[\u3040-\u30ff\u3400-\u9fff]/.test(line))
+    .join("\n");
 
   it("names notation that rolls, every piece of it", () => {
     const found = codes(list);

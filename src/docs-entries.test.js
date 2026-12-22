@@ -110,7 +110,9 @@ describe("the README on rolling a set and on games", () => {
     expect(chanceAnyAtLeast(parseNotation("4d6dl1"), 18, 6)).toBeCloseTo(0.0934, 4);
     expect(readme).toContain('expectedHighest(parseNotation("4d6dl1")!, 6);       // 15.66');
     expect(expectedHighest(parseNotation("4d6dl1"), 6)).toBeCloseTo(15.66, 2);
-    expect(readme).toContain(`| 1 to ${MAX_TIMES} (1 to 10 in the tray) | \`MAX_TIMES\` |`);
+    expect(readme.replace(/<br>[^|\n]*(?= \|)/g, "")).toContain(
+      `| 1 to ${MAX_TIMES} (1 to 10 in the tray) | \`MAX_TIMES\` |`,
+    );
     expect(checkNotation("0#2d6").message).toBe("“0#”: a roll is thrown 1 to 100 times");
   });
 
@@ -329,7 +331,7 @@ describe("the README on formulas and many dice", () => {
 describe("the README on the web component and the Vue component", () => {
   it("names every attribute the element watches, and no other", async () => {
     const { KorokoroRoller } = await import("./element.ts");
-    const rows = table("### 5. A web component");
+    const rows = table("## Attributes of the web component");
     const named = rows.flatMap(([cell]) => codes(cell).map((text) => text.split("=")[0]));
     expect([...named].sort()).toEqual([...KorokoroRoller.observedAttributes].sort());
   });

@@ -1,6 +1,6 @@
 # Rolls
 
-What a roll returns, many rolls at once, holding dice, and seeds. Back to the [README](../README.md#what-a-roll-returns).
+What a roll returns, many rolls at once, holding dice, and seeds. Back to the [README](../README.md#what-a-roll-returns--ロールの結果).
 
 ## What a roll returns
 

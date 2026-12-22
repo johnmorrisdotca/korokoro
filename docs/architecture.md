@@ -1,6 +1,6 @@
 # Architecture
 
-How the source is laid out, and why. Back to the [README](../README.md#architecture).
+How the source is laid out, and why. Back to the [README](../README.md#architecture--構成).
 
 ## Architecture
 
