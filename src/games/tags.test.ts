@@ -14,7 +14,10 @@ describe("preset tags", () => {
         expect(tag[language].trim(), tag.id).not.toBe("");
         const words = terms?.[language] ?? [];
         expect(words.length, tag.id).toBeGreaterThan(0);
-        expect(words.every((word) => word.trim() !== ""), tag.id).toBe(true);
+        expect(
+          words.every((word) => word.trim() !== ""),
+          tag.id,
+        ).toBe(true);
       }
       const seen = new Set([tag.id]);
       for (let parent = tag.parent; parent !== undefined; parent = tags.get(parent)?.parent) {
