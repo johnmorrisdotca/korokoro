@@ -1,9 +1,10 @@
 # Games
 
-Made from `src/games/presets.ts` by `pnpm docs:make`; a test fails if the two differ, so this page is never out of date.
+Made from `src/games/presets.data.ts` by `pnpm docs:make`; a test fails if the two differ, so this page is never out of date.
 
 Korokoro knows the dice of 44 games: which dice are thrown, and how the game reads them. Choose one under **Games** in the tray,
 open it by a link (`?game=yahtzee`), or call `rollPreset("yahtzee")`. Any of a game's names finds it.
+Search **Games** by tag in English, Japanese or French to find games of the same kind.
 
 **Korokoro rolls and reads the dice; it does not run the game.** Whose turn it is, the board and the score sheet stay on your table.
 The odds are exact: every way the dice can fall is counted, never sampled.
@@ -27,6 +28,8 @@ or endorsed by any of them. The rules are described in our own words, with a lin
 
 `monopoly` · dice `2d6` · モノポリー · also found as property trading
 
+**Tags** `matching-dice`, `move-by-roll`, `pairs`, `reroll`, `roll-total`
+
 Two dice; doubles roll again, and a third doubles in a row ends the turn.
 
 Roll two dice and move their total. Doubles give another turn after the move. Doubles three times in a row send the player to jail without moving for the third.
@@ -41,6 +44,8 @@ Rules: <https://en.wikipedia.org/wiki/Monopoly_(game)>
 ### Catan
 
 `catan` · dice `2d6` · カタン · also found as Settlers of Catan, settlers, Les Colons de Catane
+
+**Tags** `roll-total`, `target-sum`
 
 Two dice for which hexes produce; a seven moves the robber.
 
@@ -57,6 +62,8 @@ Rules: <https://en.wikipedia.org/wiki/Catan>
 
 `backgammon` · dice `2d6` · バックギャモン · also found as tables
 
+**Tags** `matching-dice`, `move-by-roll`, `pairs`
+
 Two dice, each played as a move; doubles are played four times.
 
 Each die is a separate move. On doubles each die is played twice, four moves in all.
@@ -72,6 +79,8 @@ Rules: <https://en.wikipedia.org/wiki/Backgammon>
 
 `doubling-cube` · dice `1d[2,4,8,16,32,64]` · ダブリングキューブ · also found as backgammon cube
 
+**Tags** `random-choice`
+
 The cube of 2, 4, 8, 16, 32 and 64, as a die.
 
 In play the cube is turned, not rolled. It is here as a die for anybody who wants a power of two at random.
@@ -83,6 +92,8 @@ Rules: <https://en.wikipedia.org/wiki/Backgammon>
 ### Snakes and Ladders
 
 `snakes-and-ladders` · dice `1d6` · ヘビとはしご · also found as Chutes and Ladders, Moksha Patam
+
+**Tags** `move-by-roll`, `reroll`
 
 One die; a six moves and rolls again.
 
@@ -99,6 +110,8 @@ Rules: <https://en.wikipedia.org/wiki/Snakes_and_ladders>
 
 `ludo` · dice `1d6` · ルドー · also found as Parchís, Mensch ärgere Dich nicht, Petits chevaux
 
+**Tags** `move-by-roll`, `reroll`
+
 One die; a six brings a token out and rolls again, but a third six in a row does not move.
 
 A six is needed to bring a token into play, and earns another roll. If that is a six there is another; a third six in a row is not moved and the turn passes.
@@ -113,6 +126,8 @@ Rules: <https://en.wikipedia.org/wiki/Ludo>
 ### Parcheesi
 
 `parcheesi` · dice `2d6` · パーチージ · also found as Parchisi
+
+**Tags** `matching-dice`, `move-by-roll`, `pairs`, `reroll`, `roll-total`, `target-sum`
 
 Two dice; a five enters a piece, and doubles roll again.
 
@@ -129,6 +144,8 @@ Rules: <https://en.wikipedia.org/wiki/Parcheesi>
 
 `pachisi` · dice `6d[Down=0,Up=1]` · パチーシ · also found as Twenty-five, cowries
 
+**Tags** `move-by-roll`, `reroll`
+
 Six cowrie shells: the number that land mouth up is the move.
 
 Two to five mouths up move that many squares. Six up moves 6, one up moves 10 and none up moves 25, and each of those three earns a grace: another throw, and leave to bring a piece in.
@@ -143,6 +160,8 @@ Rules: <https://en.wikipedia.org/wiki/Pachisi>
 ### Risk
 
 `risk` · dice `3d6+2d[1,2,3,4,5,6]` · リスク · also found as world conquest, battle dice
+
+**Tags** `high-roll`
 
 Up to three attack dice against up to two defence dice, highest against highest.
 
@@ -161,6 +180,8 @@ Rules: <https://risk.fandom.com/wiki/Risk_Board_Game>
 ### Yahtzee
 
 `yahtzee` · dice `5d6` · ヤッツィー · also found as Yacht, Generala, Yatzy, Yam's
+
+**Tags** `dice-poker`, `matching-dice`, `pairs`, `reroll`, `roll-and-keep`, `scorecard`, `sequence`
 
 Five dice, three rolls, hold between them; names the combination.
 
@@ -185,6 +206,8 @@ Rules: <https://en.wikipedia.org/wiki/Yahtzee>
 
 `farkle` · dice `6d6` · ファークル · also found as Ten Thousand, 10000, Zilch
 
+**Tags** `matching-dice`, `push-your-luck`, `reroll`, `roll-and-keep`
+
 Six dice; ones, fives and three of a kind score, and nothing scoring is a farkle.
 
 A one scores 100 and a five 50. Three of a kind scores 100 times the face, and three ones 1,000. If no die scores, the turn's points are lost. Straights, three pairs and larger sets are scored differently from table to table and are not counted here.
@@ -199,6 +222,8 @@ Rules: <https://en.wikipedia.org/wiki/Farkle>
 ### Bunco
 
 `bunco` · dice `3d6` · バンコ · also found as Bunko, Bonko
+
+**Tags** `matching-dice`
 
 Three dice; a point for each that shows the round's number, and 21 for all three.
 
@@ -215,6 +240,8 @@ Rules: <https://en.wikipedia.org/wiki/Bunco>
 
 `pig` · dice `1d6` · ピッグ
 
+**Tags** `push-your-luck`, `reroll`, `roll-total`
+
 One die, as often as you dare: a one loses the turn's total.
 
 Each roll of 2 to 6 adds to the turn's total, and the player may hold at any time to bank it. A one ends the turn with nothing. First to 100 wins.
@@ -230,6 +257,8 @@ Rules: <https://en.wikipedia.org/wiki/Pig_(dice_game)>
 
 `liars-dice` · dice `5d6` · ライアーズダイス · also found as Perudo, Dudo
 
+**Tags** `bluffing`, `matching-dice`
+
 A hand of five dice, counted face by face.
 
 Each player rolls five dice under a cup and bids on how many of a face are showing under all the cups. Ones are often wild. This rolls one hand; keep the screen to yourself.
@@ -239,6 +268,8 @@ Rules: <https://en.wikipedia.org/wiki/Liar%27s_dice>
 ### Poker dice
 
 `poker-dice` · dice `5d[9,10,J,Q,K,A]` · ポーカーダイス
+
+**Tags** `dice-poker`, `matching-dice`, `pairs`, `sequence`
 
 Five dice faced 9, 10, J, Q, K and A; names the hand.
 
@@ -261,6 +292,8 @@ Rules: <https://en.wikipedia.org/wiki/Poker_dice>
 
 `ship-captain-crew` · dice `5d6` · シップ・キャプテン・クルー · also found as 6-5-4, Ship of Fools
 
+**Tags** `reroll`, `roll-and-keep`, `roll-total`, `sequence`
+
 Five dice, three rolls: a 6, then a 5, then a 4, and the other two are the cargo.
 
 The ship (6) must be kept before the captain (5), and the captain before the crew (4). With all three, the other two dice are the cargo and the score. Hold the dice you have banked and roll the rest.
@@ -280,6 +313,8 @@ Rules: <https://en.wikipedia.org/wiki/Ship,_captain,_and_crew>
 
 `shut-the-box` · dice `2d6` · シャット・ザ・ボックス · also found as Canoga
 
+**Tags** `roll-total`, `target-sum`
+
 Two dice; lists every set of tiles from 1 to 9 the total may shut.
 
 Shut any open tiles that add up to the total. Once 7, 8 and 9 are all shut a player may roll one die: take one away with its chip.
@@ -289,6 +324,8 @@ Rules: <https://en.wikipedia.org/wiki/Shut_the_box>
 ### Mexico
 
 `mexico` · dice `2d6` · メキシコ · also found as Mex
+
+**Tags** `high-roll`, `matching-dice`, `pairs`, `reroll`
 
 Two dice read as one number, the higher die first; 21 is Mexico.
 
@@ -306,6 +343,8 @@ Rules: <https://en.wikipedia.org/wiki/Mexico_(game)>
 
 `left-center-right` · dice `3d[L,C,R,Dot,Dot,Dot]` · レフト・センター・ライト · also found as LCR, Left Right Center
 
+**Tags** `random-choice`
+
 Three dice faced L, C, R and three dots.
 
 Roll one die for each chip you hold, up to three. An L passes a chip to the left, an R to the right, a C puts one in the centre, and a dot keeps one. Take dice away with the chip when you hold fewer than three.
@@ -317,6 +356,8 @@ Rules: <https://officialgamerules.org/game-rules/left-center-right/>
 ### Craps
 
 `craps` · dice `2d6` · クラップス
+
+**Tags** `reroll`, `roll-total`, `target-sum`
 
 The come-out, then the point or a seven.
 
@@ -335,6 +376,8 @@ Rules: <https://en.wikipedia.org/wiki/Craps>
 
 `sic-bo` · dice `3d6` · 大小（シックボー） · also found as Tai sai, Dai siu, 大小
 
+**Tags** `matching-dice`, `roll-total`
+
 Three dice: big is 11 to 17, small is 4 to 10, and a triple is neither.
 
 The three dice are totalled. Big and small both leave out the triples.
@@ -351,6 +394,8 @@ Rules: <https://en.wikipedia.org/wiki/Sic_bo>
 
 `chuck-a-luck` · dice `3d6` · チャック・ア・ラック · also found as Birdcage
 
+**Tags** `matching-dice`
+
 Three dice in a cage: how many times does your number show?
 
 A player names a number from one to six, and the three dice show it once, twice, three times or not at all.
@@ -360,6 +405,8 @@ Rules: <https://en.wikipedia.org/wiki/Chuck-a-luck>
 ### Hazard
 
 `hazard` · dice `2d6` · ハザード
+
+**Tags** `reroll`, `roll-total`, `target-sum`
 
 The old English game craps came from, played here with a main of seven.
 
@@ -377,6 +424,8 @@ Rules: <https://en.wikipedia.org/wiki/Hazard_(game)>
 
 `cho-han` · dice `2d6` · 丁半 · also found as 丁半, Cho-han, Cho-han bakuchi
 
+**Tags** `parity`, `roll-total`
+
 Two dice under a cup: chō (丁) is even, han (半) is odd.
 
 Two dice are shaken in a bamboo cup and turned over. The call is on the total: chō for even, han for odd.
@@ -391,6 +440,8 @@ Rules: <https://en.wikipedia.org/wiki/Ch%C5%8D-han>
 ### Chinchirorin
 
 `chinchirorin` · dice `3d6` · チンチロリン · also found as チンチロリン, Chinchiro, Cee-lo
+
+**Tags** `matching-dice`, `pairs`, `reroll`, `sequence`
 
 Three dice in a bowl: pinzoro, arashi, shigoro, a pair and its point, hifumi, or no hand.
 
@@ -414,6 +465,8 @@ Rules: <https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%B3%E3%83%81%E3%83%AD%E3%83
 
 `first-player` · dice `4d6` · 先攻を決める · also found as first player, dealer, high roll
 
+**Tags** `high-roll`, `reroll`
+
 One die for each player: the highest goes first, and a tie rolls again.
 
 Set the number of dice to the number of players. The dice are read in order, the first die for the first player. Those who tie for highest roll again among themselves.
@@ -425,6 +478,8 @@ No rule to cite: the dice say it all.
 ### d20 check
 
 `d20` · dice `1d20` · d20判定 · also found as Dungeons & Dragons, D&D, Pathfinder, ability check, attack roll, saving throw
+
+**Tags** `roll-total`, `target-sum`
 
 A d20 and a bonus, with the natural 20 and the natural 1 called out.
 
@@ -442,6 +497,8 @@ Rules: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-sco
 
 `advantage` · dice `2d20kh1` · 有利 · also found as D&D advantage, 2d20 keep highest
 
+**Tags** `high-roll`, `roll-and-keep`
+
 Two d20, and the higher one counts.
 
 Roll a second d20 and use the higher of the two.
@@ -453,6 +510,8 @@ Rules: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-sco
 ### Disadvantage
 
 `disadvantage` · dice `2d20kl1` · 不利 · also found as D&D disadvantage, 2d20 keep lowest
+
+**Tags** `low-roll`, `roll-and-keep`
 
 Two d20, and the lower one counts.
 
@@ -466,6 +525,8 @@ Rules: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-sco
 
 `ability-scores` · dice `6#4d6kh3` · 能力値 · also found as 4d6 drop lowest, stats, character creation
 
+**Tags** `roll-and-keep`, `roll-total`
+
 Four d6, drop the lowest, six times over.
 
 Roll four six-sided dice and total the highest three. Do it six times, for six numbers to assign.
@@ -477,6 +538,8 @@ Rules: <https://www.dndbeyond.com/sources/dnd/basic-rules-2014/step-by-step-char
 ### Fate
 
 `fate` · dice `4dF` · フェイト · also found as Fudge, Fate Core, 4dF
+
+**Tags** `roll-total`
 
 Four Fate dice and a skill, read off the ladder.
 
@@ -500,6 +563,8 @@ Rules: <https://fate-srd.com/fate-core/taking-action-dice-ladder>
 
 `blades` · dice `2d6` · ブレイズ・イン・ザ・ダーク · also found as Forged in the Dark, d6 pool highest
 
+**Tags** `high-roll`, `matching-dice`
+
 A pool of d6 read by its highest die; two sixes are a critical.
 
 Roll a die for each dot in the action: set how many with the numbers. A 6 does it, a 4 or a 5 does it with a consequence, and 1 to 3 goes badly. More than one 6 is a critical.
@@ -517,6 +582,8 @@ Rules: <https://bladesinthedark.com/action-roll>
 
 `pbta` · dice `2d6` · パワード・バイ・ジ・アポカリプス · also found as PbtA, Apocalypse World, Dungeon World, 2d6+stat
 
+**Tags** `roll-total`, `target-sum`
+
 Two d6 and a stat: 10 or more, 7 to 9, or 6 or less.
 
 Add the stat with the bonus. Ten or more is a full success, seven to nine a success at a cost, six or less a miss.
@@ -532,6 +599,8 @@ Rules: <https://en.wikipedia.org/wiki/Powered_by_the_Apocalypse>
 ### d10 pool, 8 or more
 
 `d10-pool` · dice `5d10` · d10プール（8以上） · also found as Chronicles of Darkness, World of Darkness, Storytelling System
+
+**Tags** `count-successes`
 
 A pool of d10; every die showing 8 or more is a success.
 
@@ -551,6 +620,8 @@ Rules: <https://en.wikipedia.org/wiki/Storytelling_System>
 ### d6 pool, fives and sixes
 
 `d6-pool` · dice `6d6` · d6プール（5と6） · also found as Shadowrun
+
+**Tags** `count-successes`
 
 A pool of d6; fives and sixes are hits, and too many ones are a glitch.
 
@@ -575,6 +646,8 @@ Rules: <https://en.wikipedia.org/wiki/Shadowrun>
 
 `percentile` · dice `1d100` · パーセンテージ判定 · also found as Call of Cthulhu, d100, BRP, roll under
 
+**Tags** `low-roll`
+
 A d100 to roll at or under a skill, with the hard and extreme levels.
 
 The roll succeeds against a skill at least as high as the number rolled. It is a hard success against a skill of twice the roll or more, and an extreme one at five times.
@@ -586,6 +659,8 @@ Rules: <https://en.wikipedia.org/wiki/Call_of_Cthulhu_(role-playing_game)>
 ### 3d6, roll under
 
 `roll-under` · dice `3d6` · 3d6（技能値以下） · also found as GURPS
+
+**Tags** `low-roll`, `roll-total`
 
 Three d6 to roll at or under a skill; 3 and 4 are critical, 18 a disaster.
 
@@ -604,6 +679,8 @@ Rules: <https://en.wikipedia.org/wiki/GURPS>
 
 `d66` · dice `2d6` · d66 · also found as d66 table
 
+**Tags** `random-choice`
+
 Two d6 read as tens and units: 11 to 66.
 
 The first die is the tens and the second the units, for tables of 36 entries. Every number from 11 to 66 without a 7, 8, 9 or 0 in it is as likely as the next.
@@ -616,6 +693,8 @@ No rule to cite: the dice say it all.
 
 `coin` · dice `1d[Heads,Tails]` · コイン · also found as heads or tails, flip
 
+**Tags** `random-choice`
+
 Heads or tails.
 
 A fair coin. Add coins with the numbers.
@@ -626,6 +705,8 @@ No rule to cite: the dice say it all.
 
 `yes-no-maybe` · dice `1d[Yes,No,Maybe]` · はい・いいえ・たぶん · also found as decision die
 
+**Tags** `random-choice`
+
 A die for deciding.
 
 Each answer comes up one time in three.
@@ -635,6 +716,8 @@ No rule to cite: the dice say it all.
 ### Pick a number
 
 `pick-a-number` · dice `1d10` · 数字を選ぶ · also found as 1 to N, random number
+
+**Tags** `random-choice`
 
 A number from 1 to 10, or to anything up to 1000.
 
@@ -648,6 +731,8 @@ No rule to cite: the dice say it all.
 
 `rock-paper-scissors` · dice `1d[Rock,Paper,Scissors]` · じゃんけん · also found as janken, じゃんけん
 
+**Tags** `random-choice`
+
 One throw, or one for each player.
 
 Set two dice for two players, and read them in order.
@@ -658,6 +743,8 @@ No rule to cite: the dice say it all.
 
 `compass` · dice `1d[N,NE,E,SE,S,SW,W,NW]` · 方位 · also found as direction, scatter
 
+**Tags** `random-choice`
+
 One of eight directions.
 
 For which way something wanders, drifts or scatters.
@@ -667,6 +754,8 @@ No rule to cite: the dice say it all.
 ### Colour die
 
 `colour` · dice `1d[Red#c0392b,Blue#2e6fbd,Green#2f8f4f,Yellow#e0b43b,Purple#8e5bb5,Orange#e07b39]` · 色ダイス · also found as color die
+
+**Tags** `random-choice`
 
 One of six colours.
 

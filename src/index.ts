@@ -19,14 +19,18 @@ export {
   PRESETS,
   PRESETS as presets,
   type Preset,
+  type PresetFilter,
   type PresetReading,
   type PresetRoll,
+  presetFacets,
   presetOdds,
   presetSpec,
   readPreset,
   rollPreset,
+  type TaggedPreset,
 } from "./games/presets.ts";
 export { type Outcome, patternsOf, type ReadingId, readDiceAs, waysToShut } from "./games/readings.ts";
+export { type PresetTag, TAGS } from "./games/tags.ts";
 export { READING_WORDS } from "./games/words.ts";
 export * from "./history.ts";
 export * from "./loaded.ts";

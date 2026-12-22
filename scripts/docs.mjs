@@ -4,5 +4,9 @@
 import { spawnSync } from "node:child_process";
 import process from "node:process";
 
-const made = spawnSync("pnpm", ["exec", "vitest", "run", "src/docs.test.js", "src/conformance.test.js"], { stdio: "inherit", shell: process.platform === "win32", env: { ...process.env, UPDATE_DOCS: "1" } });
+const made = spawnSync(
+  "pnpm",
+  ["exec", "vitest", "run", "src/docs.test.js", "src/docs-entries.test.js", "src/conformance.test.js", ...process.argv.slice(2)],
+  { stdio: "inherit", shell: process.platform === "win32", env: { ...process.env, UPDATE_DOCS: "1" } },
+);
 process.exit(made.status ?? 1);

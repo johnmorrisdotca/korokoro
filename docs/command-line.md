@@ -1,6 +1,6 @@
 # The command line and export
 
-The command line, export, and dice from an address. Back to the [README](../README.md#the-command-line).
+The command line, export, and dice from an address. Back to the [README](../README.md#the-command-line--コマンドライン).
 
 ## The command line
 
@@ -95,7 +95,7 @@ A history, or any list of rolls, is written out three ways. Each is a pure
 function that returns a string; what is done with it is yours.
 
 ```ts
-toJSON(rolls);                // { "format": 1, "generator": "korokoro 1.17.0", "rolls": [ … ] }
+toJSON(rolls);                // { "format": 1, "generator": "korokoro 1.18.0", "rolls": [ … ] }
 toJSON(rolls, { stats: true });  // with statsOf(rolls) beside them
 fromJSON(text);               // the rolls back again, or null if it is not an export
 toCSV(rolls);                 // for a spreadsheet

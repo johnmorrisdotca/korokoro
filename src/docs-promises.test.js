@@ -179,7 +179,7 @@ describe("the README on Dice War", () => {
 
 describe("the README's promises about the repository", () => {
   const section = (heading) => {
-    const from = readme.indexOf(`\n## ${heading}\n`);
+    const from = new RegExp(`\n## ${heading}(?: / [^\n]*)?\n`).exec(readme)?.index ?? -1;
     if (from < 0) throw new Error(`no section “${heading}”`);
     const next = readme.indexOf("\n## ", from + 4);
     return readme.slice(from, next < 0 ? undefined : next);

@@ -100,6 +100,9 @@ export function parts(readme) {
   return out;
 }
 
+/** A heading's English, without the Japanese after it: "Licence / ライセンス" is "Licence". */
+export const english = (title) => title.replace(/ \/ [^/]*[\u3040-\u30ff\u3400-\u9fff][^/]*$/, "");
+
 /** The README's `##` sections: [{ title, level, body, line }], with `###` ones listed after their parent as { parent }. */
 export function headings(readme) {
   const found = [];
@@ -164,9 +167,9 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
   const twos = all.filter((heading) => heading.level === 2);
   let from = 0;
   for (const [name, pattern] of REQUIRED_SECTIONS) {
-    const at = twos.findIndex((heading, index) => index >= from && pattern.test(heading.title));
+    const at = twos.findIndex((heading, index) => index >= from && pattern.test(english(heading.title)));
     if (at < 0) {
-      fault(twos.some((heading) => pattern.test(heading.title)) ? `"## ${name}" is out of order: it comes after a section it must come before.` : `There is no "## ${name}" section.`);
+      fault(twos.some((heading) => pattern.test(english(heading.title))) ? `"## ${name}" is out of order: it comes after a section it must come before.` : `There is no "## ${name}" section.`);
       continue;
     }
     from = at + 1;
@@ -174,11 +177,11 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
     if (body.length < 40) fault(`"## ${twos[at].title}" is empty or nearly: say something, even "nothing here uses a network".`);
   }
   for (const [parent, pattern] of REQUIRED_SUBSECTIONS) {
-    const at = all.findIndex((heading) => heading.level === 2 && REQUIRED_SECTIONS.find(([name]) => name === parent)?.[1].test(heading.title));
+    const at = all.findIndex((heading) => heading.level === 2 && REQUIRED_SECTIONS.find(([name]) => name === parent)?.[1].test(english(heading.title)));
     if (at < 0) continue;
     const end = all.slice(at + 1).findIndex((heading) => heading.level <= 2);
     const inside = all.slice(at + 1, end < 0 ? undefined : at + 1 + end).filter((heading) => heading.level === 3);
-    if (!inside.some((heading) => pattern.test(heading.title))) fault(`"## ${all[at].title}" has no "### ${pattern.source.replace(/^\^|\$$/g, "").replace(/\\/g, "")}" under it.`);
+    if (!inside.some((heading) => pattern.test(english(heading.title)))) fault(`"## ${all[at].title}" has no "### ${pattern.source.replace(/^\^|\$$/g, "").replace(/\\/g, "")}" under it.`);
   }
   // Headings: unique, sentence-like, no skipped levels.
   const seen = new Map();
@@ -203,7 +206,7 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
     else if (!LANGUAGES.has(language)) fault(`Line ${block.line}: "${language}" is not a language the standard lists (${[...LANGUAGES].join(", ")}).`);
     for (const flag of flags) if (!FENCE_FLAGS.has(flag)) fault(`Line ${block.line}: "${flag}" is not a fence flag (no-run, no-check).`);
   }
-  const examplesAt = all.findIndex((heading) => heading.level === 2 && heading.title === "Examples");
+  const examplesAt = all.findIndex((heading) => heading.level === 2 && english(heading.title) === "Examples");
   if (examplesAt >= 0) {
     const text = sectionText(readme, all, examplesAt);
     const count = parts(text).filter((part) => part.type === "code").length;

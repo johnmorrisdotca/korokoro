@@ -129,9 +129,11 @@ expectedHighest(spec, times): number           // the best of several rolls, on 
 ### Games
 
 ```ts
-PRESETS: readonly Preset[]                // every game; `presets` is the same list
-getPreset(name): Preset | undefined       // by id, name, Japanese or French name or any other name
-findPresets(search): Preset[]             // what the tray's search finds
+PRESETS: readonly TaggedPreset[]          // every game; `presets` is the same list
+TAGS: readonly PresetTag[]                // the names, readings and broader kinds of preset tags
+getPreset(name): TaggedPreset | undefined // by id, name, Japanese or French name or any other name
+findPresets(search, filter?): TaggedPreset[] // the tray's search, with optional family and tag filters
+presetFacets(search?, filter?): { tags: Record<PresetTag["id"], number> }
 presetSpec(preset): RollSpec              // its dice
 rollPreset(name, { source?, at?, before?, language? }): PresetRoll  // throws RangeError for an unknown name
 readPreset(preset, roll, before?, language?): PresetReading         // { outcome, values, tone, text }

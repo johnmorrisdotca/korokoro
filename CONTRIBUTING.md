@@ -162,11 +162,12 @@ A game is **one entry of data and a test**. Nothing in the tray changes: the
 Games list, the search, the odds table, the gallery in `docs/games.md` and
 `rollPreset` all read the same list.
 
-Here is Pig, whole. The entry, in `src/games/presets.ts`:
+Here is Pig, whole. The entry, in `src/games/presets.data.ts`:
 
 ```ts
 {
   id: "pig",                 // for code and links: ?game=pig
+  tags: expandTags("push-your-luck", "reroll", "roll-total"),
   name: "Pig",
   nameJa: "ピッグ",
   aliases: [],               // other names people search by
@@ -182,7 +183,8 @@ Here is Pig, whole. The entry, in `src/games/presets.ts`:
 }
 ```
 
-Most games need no more than that, because their reading already exists:
+Choose the most specific tags in `src/games/tags.ts`. Broader tags are included
+automatically. Most games need no more than that, because their reading already exists:
 `sum`, `doubles`, `sixAgain`, `counts`, `successes`, `highest` and the rest
 are in `src/games/readings.ts`. Pig has a reading of its
 own, which is a small pure function there and its words, in English and

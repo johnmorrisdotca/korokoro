@@ -1,6 +1,6 @@
 # Dice notation
 
-The notation: everything a roll can be written as, the grammar, the formulas, the order the modifiers apply in, and what is refused. Back to the [README](../README.md#dice-notation).
+The notation: everything a roll can be written as, the grammar, the formulas, the order the modifiers apply in, and what is refused. Back to the [README](../README.md#dice-notation--ダイス表記).
 
 ## Dice notation
 
@@ -173,7 +173,7 @@ than quietly rolling something different:
 
 | Refused | Why |
 | --- | --- |
-| `11d6`, `0d6` | one to ten dice at a time (code may ask for more: see [Limits](../README.md#limits)) |
+| `11d6`, `0d6` | one to ten dice at a time (code may ask for more: see [Limits](../README.md#limits--制限)) |
 | `d1`, `d1001` | a die has 2 to 1000 sides |
 | `2d6+100` | a bonus is at most 99 either way |
 | `4d6kh4`, `4d6dl4`, `1d20kh1` | keep or drop has to leave at least one die and fewer than all |
