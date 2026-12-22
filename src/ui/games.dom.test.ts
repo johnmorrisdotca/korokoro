@@ -5,7 +5,7 @@ import { gamesPanel } from "./games.ts";
 import { STRINGS } from "./strings.ts";
 
 it("finds tags in the tray's Games search", () => {
-  const panel = gamesPanel({ open: true, search: "" }, null, "fr", STRINGS.fr, () => {}, () => {});
+  const panel = gamesPanel({ open: true, search: "" }, null, "fr", STRINGS.fr, () => undefined, () => undefined);
   const search = panel.querySelector<HTMLInputElement>('input[type="search"]')!;
   search.value = "stop ou encore";
   search.dispatchEvent(new Event("input"));
