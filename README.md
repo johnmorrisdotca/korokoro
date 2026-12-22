@@ -694,6 +694,21 @@ A set is a roll with a name, kept on the device and shared by a link. [More](doc
 
 Korokoro knows the dice of 44 games and how each game reads them: Yahtzee, Risk, craps, backgammon, Catan, Farkle, chō-han (丁半), chinchirorin (チンチロリン) and more, in one searchable list, each with the exact odds of every outcome. A game is read, not run. [Games and Dice War](docs/games-and-dice-war.md#games) has the shelves, the code and the limits; the [gallery](docs/games.md) shows every game one by one.
 
+## Find games by kind
+
+Type **push your luck** in the tray's Games search to find Farkle and Pig,
+or **roll-and-write** to find Yahtzee. Tags match in English, Japanese and
+French, whichever language the tray is set to. Try **出目の組み合わせ** for
+matching dice or **pair ou impair** for chō-han.
+
+In code, `findPresets("roll-and-write")` finds Yahtzee. Pass a shelf and tag
+with `findPresets("", { family: "dice", tag: "dice-poker" })` to find the
+poker-style dice games on that shelf. A list of tag ids matches any one
+of them. Every built-in preset has sorted `tags`, including broader kinds,
+and `TAGS` gives their names and readings. Use `presetFacets(search, filter).tags`
+to count the matching games by tag. The game list in `--games --json` carries
+the same tag ids.
+
 ## Dice War
 
 <!-- moved: docs/games-and-dice-war.md -->

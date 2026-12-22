@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- All 44 game presets have tags for how they play. The tray and `findPresets` search tag names and synonyms in English, Japanese and French. Use `TAGS` for names and `presetFacets` for counts.
+
 ## [1.17.0] - 2026-12-15
 
 - The tray, the single die, the command line and the games' names, descriptions and readings in French: `locale: "fr"`, `lang="fr"` on the elements and the embeds, `--lang fr`, or a page in French. Every tray string is listed beside its English in `docs/strings-fr.md`. `Preset` gains `nameFr` and `saysFr`, and the language of `readPreset`, `rollPreset` and `presetOdds` may be `"fr"`.

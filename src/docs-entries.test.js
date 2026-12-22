@@ -7,6 +7,7 @@ import { codes, readme, table } from "./docs.fixture.js";
 import { toCSV, toJSON, toText } from "./export.ts";
 import { chinchirorinHandWithin, crapsPass, yahtzeeWithin } from "./games/odds.ts";
 import { getPreset, PRESETS, presetOdds, presetSpec, rollPreset } from "./games/presets.ts";
+import { TAG_SEARCH_TERMS, TAGS } from "./games/tags.ts";
 import { checkNotation, formatNotation, parseNotation } from "./notation.ts";
 import {
   chanceAnyAtLeast,
@@ -52,6 +53,17 @@ for (const [code, name] of [
         (key) =>
           `| \`${key}\` | ${STRINGS.en[key].replace(/\|/g, "\\|")} | ${STRINGS[code][key].replace(/\|/g, "\\|")} |`,
       ),
+      "",
+      "## Game tags",
+      "",
+      "Made from `src/games/tags.ts` by `pnpm docs:make`.",
+      "",
+      `| Tag id | English | ${name} | Search words in ${name} |`,
+      "| --- | --- | --- | --- |",
+      ...TAGS.map(({ id, en, ja, fr, reading }) => {
+        const label = code === "ja" ? `${ja} (${reading})` : fr;
+        return `| \`${id}\` | ${en} | ${label} | ${TAG_SEARCH_TERMS.get(id)[code].join(", ")} |`;
+      }),
       "",
     ];
     const made = lines.join("\n");
@@ -132,10 +144,11 @@ describe("the gallery of games", () => {
   const lines = [
     "# Games",
     "",
-    "Made from `src/games/presets.ts` by `pnpm docs:make`; a test fails if the two differ, so this page is never out of date.",
+    "Made from `src/games/presets.data.ts` by `pnpm docs:make`; a test fails if the two differ, so this page is never out of date.",
     "",
     `Korokoro knows the dice of ${PRESETS.length} games: which dice are thrown, and how the game reads them. Choose one under **Games** in the tray,`,
     'open it by a link (`?game=yahtzee`), or call `rollPreset("yahtzee")`. Any of a game\'s names finds it.',
+    "Search **Games** by tag in English, Japanese or French to find games of the same kind.",
     "",
     "**Korokoro rolls and reads the dice; it does not run the game.** Whose turn it is, the board and the score sheet stay on your table.",
     "The odds are exact: every way the dice can fall is counted, never sampled.",
@@ -163,6 +176,7 @@ describe("the gallery of games", () => {
         `\`${preset.id}\` · dice \`${preset.notation}\` · ${preset.nameJa}${preset.aliases.length > 0 ? ` · also found as ${preset.aliases.join(", ")}` : ""}`,
         "",
       );
+      lines.push(`**Tags** ${preset.tags.map((id) => `\`${id}\``).join(", ")}`, "");
       lines.push(preset.says, "", preset.how, "");
       if (preset.rolls !== undefined)
         lines.push(`A turn is up to ${preset.rolls} rolls, and the tray holds the dice you tap between them.`, "");
