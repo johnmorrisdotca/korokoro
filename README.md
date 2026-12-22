@@ -1053,7 +1053,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## Changes
 
-See [CHANGELOG.md](./CHANGELOG.md), and [docs/migrating.md](./docs/migrating.md) for the one change so far that needs a second look: what `r` means. The latest release, 1.17.0, adds French to the tray, the single die, the command line and the games.
+See [CHANGELOG.md](./CHANGELOG.md), and [docs/migrating.md](./docs/migrating.md) for the one change so far that needs a second look: what `r` means. The latest release, 1.18.0, adds tags for how each game plays, searched by name or synonym in English, Japanese and French.
 
 ## Licence
 

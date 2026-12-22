@@ -6,7 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-22
+
 - All 44 game presets have tags for how they play. The tray and `findPresets` search tag names and synonyms in English, Japanese and French. Use `TAGS` for names and `presetFacets` for counts.
+- Repository only: the time limit on counting the largest rolls is wider on CI, where coverage on a shared runner slows the count several times over.
 
 ## [1.17.0] - 2026-12-15
 
@@ -624,7 +627,8 @@ Nothing that was exported has changed.
 - `DiceRoller`, a React component, from `@johnmorrisdotca/korokoro/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/korokoro/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.0...HEAD
+[1.18.0]: https://github.com/johnmorrisdotca/korokoro/compare/v1.17.0...v1.18.0
 [1.16.0]: https://github.com/johnmorrisdotca/korokoro/compare/v1.15.2...v1.16.0
 [1.15.2]: https://github.com/johnmorrisdotca/korokoro/compare/v1.15.1...v1.15.2
 [1.15.1]: https://github.com/johnmorrisdotca/korokoro/compare/v1.15.0...v1.15.1
