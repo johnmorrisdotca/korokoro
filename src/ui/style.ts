@@ -305,6 +305,8 @@ button.kk-die[aria-pressed="true"]::before { content: attr(data-tag); position: 
 .kk-war-keep summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .85rem; }
 .kk-war-text { margin: 0; padding: 8px 10px; border: 1px solid var(--kk-rule); border-radius: 10px; font-size: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9rem; overflow-y: auto; }
 .kk-war-last ol { margin: 4px 0 0; padding-left: 1.2rem; font-size: .85rem; font-variant-numeric: tabular-nums; display: grid; gap: 2px; }
+.kk-root :where(button, select, summary, label, input[type=range], input[type=checkbox], input[type=radio], [role=button], [role=tab]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.kk-root label :where(textarea, input:not([type=range], [type=checkbox], [type=radio])) { -webkit-user-select: text; user-select: text; }
 `;
 
 /** Add the tray's stylesheet to a document, once. */
