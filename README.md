@@ -775,9 +775,9 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](./CHANGELOG.md), and [docs/migrating.md](./docs/migrating.md) for the one change so far that needs a second look: what `r` means. The latest release, 1.18.0, adds tags for how each game plays, searched by name or synonym in English, Japanese and French.
+See [CHANGELOG.md](./CHANGELOG.md), and [docs/migrating.md](./docs/migrating.md) for the one change so far that needs a second look: what `r` means. The latest release, 1.18.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
 
-[CHANGELOG.md](./CHANGELOG.md) をご覧ください。これまでで一度だけ見直しが必要だった変更、`r` の意味については [docs/migrating.md](./docs/migrating.md) にあります。最新のリリース 1.18.0 では、各ゲームの遊び方のタグを追加しました。英語、日本語、フランス語の名前や別の言い方で検索できます。
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。これまでで一度だけ見直しが必要だった変更、`r` の意味については [docs/migrating.md](./docs/migrating.md) にあります。最新のリリース 1.18.1 では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
 
 ## Licence / ライセンス
 

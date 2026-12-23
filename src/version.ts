@@ -6,4 +6,4 @@
  * console.log(VERSION);
  * ```
  */
-export const VERSION = "1.18.0";
+export const VERSION = "1.18.1";
