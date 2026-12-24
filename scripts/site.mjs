@@ -75,7 +75,6 @@ const parts = {
     links: [
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
-      { href: "builder.html", say: "pageBuilder" },
     ],
   }),
   "<!-- family:unreviewed -->": familyUnreviewed({ id }),
