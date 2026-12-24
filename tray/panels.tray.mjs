@@ -1,6 +1,7 @@
 // History, stats, odds, sharing, the seed and the language.
 import { expect, test } from "@playwright/test";
 
+import { speak } from "./header.mjs";
 import { die, open, roll, sound, state, tap, type } from "./tray.mjs";
 
 test("every roll is kept, newest first, and the history is cleared when asked", async ({ page }) => {
@@ -70,11 +71,11 @@ test("a shared roll shows exactly what was thrown, and refuses faces the dice co
 
 test("the language is chosen on the page and remembered", async ({ page }) => {
   const errors = await open(page);
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator('[data-testid="kk-games-panel"] summary')).toContainText("ゲーム");
   await page.reload();
   await expect(page.locator('[data-testid="kk-games-panel"] summary')).toContainText("ゲーム");
-  await tap(page, '[data-lang="en"]');
+  await speak(page, "en");
   await expect(page.locator('[data-testid="kk-games-panel"] summary')).toContainText("Games");
   await sound(page, errors);
 });

@@ -1,6 +1,7 @@
 // The tray at its three sizes, the embed page an iframe shows, and the code the demo writes for it.
 import { expect, test } from "@playwright/test";
 
+import { inMenu } from "./header.mjs";
 import { open } from "./tray.mjs";
 
 const root = (page) => page.locator('[data-testid="korokoro"]');
@@ -29,18 +30,18 @@ test("the embed page speaks Japanese when asked, and falls back to two d6", asyn
   expect(errors).toEqual([]);
 });
 
-test("the demo writes the iframe and the tag for the size chosen", async ({ page }) => {
+test("the demo's panel writes the tag and the iframe for the size chosen", async ({ page }) => {
   const errors = await open(page, "/?lang=en");
-  const frame = page.locator('[data-testid="embed-frame"]');
-  await expect(frame).toContainText("size=medium");
-  await page.locator('[data-testid="embed-size"] [data-size="small"]').click();
-  await expect(frame).toContainText("size=small");
-  await expect(frame).toContainText('height="540"');
-  await expect(page.locator('[data-testid="embed-tag"]')).toContainText(
-    '<korokoro-roller notation="2d6" size="small">',
-  );
-  await expect(page.locator('[data-testid="embed-says"]')).toContainText("Small:");
-  await expect(page.locator('[data-testid="embed-preview"]')).toHaveAttribute("src", /embed\/\?dice=2d6&size=small$/);
+  const panel = page.getByTestId("embed-panel");
+  const code = panel.locator('[part="code"]');
+  await panel.scrollIntoViewIfNeeded();
+  await expect(code).toContainText('<korokoro-roller notation="2d6" size="medium">');
+  await panel.locator('[data-testid="embed-size"] [data-size="small"]').click();
+  await expect(code).toContainText('<korokoro-roller notation="2d6" size="small">');
+  await expect(page.getByTestId("embed-says")).toContainText("Small:");
+  await panel.getByRole("tab", { name: "iframe" }).click();
+  await expect(code).toContainText('height="540"');
+  await expect(panel.getByTestId("embed-preview")).toHaveAttribute("src", /embed\/\?dice=2d6&size=small$/);
   expect(errors).toEqual([]);
 });
 
@@ -48,21 +49,24 @@ test("the cloth: chosen on the header's patches, the demo's tray and the code fo
   page,
 }) => {
   const errors = await open(page, "/?lang=en&cloth=red");
+  const code = page.getByTestId("embed-panel").locator('[part="code"]');
+  const preview = page.getByTestId("embed-preview");
   // Every patch is named and big enough to press; the address's cloth is the one pressed.
   await expect(page.locator('button[data-cloth="red"]')).toHaveAttribute("aria-checked", "true");
   await expect(page.locator('button[data-cloth="wood"]')).toHaveAttribute("aria-label", "Wood");
   await expect(root(page)).toHaveAttribute("data-cloth", "red");
-  await expect(page.locator('[data-testid="embed-tag"]')).toContainText('cloth="red"');
-  await page.locator('button[data-cloth="wood"]').click();
+  await page.getByTestId("embed-panel").scrollIntoViewIfNeeded();
+  await expect(code).toContainText('cloth="red"');
+  await inMenu(page, 'button[data-cloth="wood"]');
   await expect(root(page)).toHaveAttribute("data-cloth", "wood");
   expect(await root(page).evaluate((tray) => getComputedStyle(tray).getPropertyValue("--kk-felt").trim())).toBe(
     "#e2ba7a",
   );
-  await expect(page.locator('[data-testid="embed-preview"]')).toHaveAttribute("src", /cloth=wood/);
-  await expect(page.locator('[data-testid="embed-tag"]')).toContainText('cloth="wood"');
+  await expect(preview).toHaveAttribute("src", /cloth=wood/);
+  await expect(code).toContainText('cloth="wood"');
   // Green is the tray's own, and is never written into the code.
-  await page.locator('button[data-cloth="green"]').click();
-  await expect(page.locator('[data-testid="embed-tag"]')).not.toContainText("cloth=");
+  await inMenu(page, 'button[data-cloth="green"]');
+  await expect(code).not.toContainText("cloth=");
   expect(errors).toEqual([]);
 });
 

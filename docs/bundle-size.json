@@ -1,25 +1,55 @@
 {
-  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 319956,
-      "gzip": 113813
+      "minified": 284309,
+      "gzip": 90198,
+      "chunks": {
+        "count": 1,
+        "minified": 35773,
+        "gzip": 22669,
+        "largestGzip": 22669
+      }
     },
     "./react": {
-      "minified": 330708,
-      "gzip": 118464
+      "minified": 294574,
+      "gzip": 92987,
+      "chunks": {
+        "count": 2,
+        "minified": 36378,
+        "gzip": 23057,
+        "largestGzip": 22696
+      }
     },
     "./element": {
-      "minified": 306671,
-      "gzip": 109004
+      "minified": 270701,
+      "gzip": 85418,
+      "chunks": {
+        "count": 2,
+        "minified": 36215,
+        "gzip": 22953,
+        "largestGzip": 22696
+      }
     },
     "./element/define": {
-      "minified": 306681,
-      "gzip": 109009
+      "minified": 270711,
+      "gzip": 85433,
+      "chunks": {
+        "count": 2,
+        "minified": 36215,
+        "gzip": 22953,
+        "largestGzip": 22696
+      }
     },
     "./vue": {
-      "minified": 337429,
-      "gzip": 121905
+      "minified": 301782,
+      "gzip": 98311,
+      "chunks": {
+        "count": 1,
+        "minified": 35773,
+        "gzip": 22669,
+        "largestGzip": 22669
+      }
     },
     "./sounds": {
       "minified": 35773,

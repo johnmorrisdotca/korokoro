@@ -79,7 +79,7 @@ for (const width of [390, 1280]) {
       await shot("games-more");
       await page.locator('[data-testid="kk-tab-history"]').click();
       await page.locator('[data-testid="kk-export"] summary').click();
-      await page.locator('[data-lang="en"]').focus();
+      await page.locator("header kazoku-language-picker button.opener").focus();
       await shot("history-export-focus");
       await context.close();
     }

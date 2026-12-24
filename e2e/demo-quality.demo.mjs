@@ -36,6 +36,7 @@ for (const { name, url, ready } of views) {
       const errors = await open(page, url(lang));
       await expect(page.locator(ready)).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
       // Scan each document on its own, including the embedded views listed above.
       const { violations } = await new AxeBuilder({ page })
         .options({ iframes: false })
@@ -52,8 +53,8 @@ for (const { name, url, ready } of views) {
 test.describe("visual regressions", () => {
   test.use({ colorScheme: "light", timezoneId: "UTC" });
   test.skip(
-    ({ browserName }) => process.platform !== "linux" || browserName !== "chromium",
-    "Linux Chromium baselines",
+    ({ browserName }) => process.platform !== "linux" || process.arch !== "x64" || browserName !== "chromium",
+    "x64 Linux Chromium baselines",
   );
 
   for (const { name, url, ready } of views.slice(0, 3)) {

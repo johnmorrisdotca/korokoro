@@ -2,6 +2,7 @@
 // And the choosers' marks: every die's mark is one size, and every label sits at the middle of its button.
 import { expect, test } from "@playwright/test";
 
+import { inMenu, speak } from "./header.mjs";
 import { open } from "./tray.mjs";
 
 const lines = (page) => page.locator(".fam-help");
@@ -15,7 +16,7 @@ test("Help is off at first, shows one line under each option row when pressed, a
   await expect(switchButton).toHaveAttribute("aria-pressed", "false");
   await expect(lines(page).first()).toBeHidden();
   const felt = await page.locator('[data-testid="kk-tray"]').boundingBox();
-  await switchButton.click();
+  await inMenu(page, "[data-help-switch]");
   await expect(switchButton).toHaveAttribute("aria-pressed", "true");
   await expect(row.locator(".fam-help")).toBeVisible();
   await expect(row.locator(".fam-help")).toContainText("Tap a die to add one");
@@ -23,14 +24,14 @@ test("Help is off at first, shows one line under each option row when pressed, a
   expect(await page.locator('[data-testid="kk-tray"]').boundingBox()).toEqual(felt);
   // Every die button has hover words.
   for (const button of await row.locator("button").all()) expect(await button.getAttribute("title")).toBeTruthy();
-  await page.locator('[data-lang="ja"]').click();
+  await speak(page, "ja");
   await expect(row.locator(".fam-help")).toContainText("ダイスをタップ");
   // A row drawn again keeps its line, and the choice is kept.
   await page.locator('[data-testid="kk-sides"] [data-value="20"]').click();
   await expect(page.locator('.kk-row:has([data-testid="kk-sides"]) .fam-help')).toBeVisible();
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("[data-help-switch]").click();
+  await inMenu(page, "[data-help-switch]");
   await expect(lines(page).first()).toBeHidden();
   expect(errors).toEqual([]);
 });
