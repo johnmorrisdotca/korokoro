@@ -65,7 +65,7 @@ const fixedWarPicture = () => {
 const scrollTo = (selector) => (page) =>
   page
     .locator(selector)
-    .evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 16));
+    .evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 10));
 
 await takePictures({
   shots: [
