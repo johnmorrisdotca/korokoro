@@ -700,7 +700,7 @@ project* の Issue を開いていただければ、追加します。
 Korokoro is one of forty-nine packages, all made for the same site. Each is at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Each is MIT unless it says otherwise.
 
-Korokoro は、同じサイトのために作られた 49 個のパッケージの一つです。どのパッケージも上の2か所のいずれかにあります。特に書かれていなければ、ライセンスは MIT です。
+Korokoro は、同じサイトのために作られた 49 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
 
 **Games — board / ボードゲーム**
 
@@ -709,11 +709,11 @@ Korokoro は、同じサイトのために作られた 49 個のパッケージ�
 - [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
   駒の階級を隠して遊ぶ戦略ゲーム。
 - [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games on one engine.
-  アブストラクトゲームを一つのエンジンで。
+  一つのエンジンで動くアブストラクトゲーム。
 - [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
   バックギャモンとその派生ルール。
 - [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): a conquest game on a real map.
-  実際の地図で世界を征服。
+  実際の地図で遊ぶ征服ゲーム。
 
 **Games — cards & tiles / カードと牌のゲーム**
 
@@ -737,9 +737,9 @@ Korokoro は、同じサイトのために作られた 49 個のパッケージ�
 - [Karakuri](https://github.com/johnmorrisdotca/karakuri) (からくり), [demo](https://johnmorrisdotca.github.io/karakuri/): eight hyper-casual puzzles.
   手軽に遊べる8種類のパズル。
 - [Kazu](https://github.com/johnmorrisdotca/kazu) (数), [demo](https://johnmorrisdotca.github.io/kazu/): Sudoku and other number puzzles.
-  数独などの数字パズル。
+  ナンプレなどの数字パズル。
 - [Kyuubu](https://github.com/johnmorrisdotca/kyuubu) (キューブ), [demo](https://johnmorrisdotca.github.io/kyuubu/): a cube puzzle, 2×2 to 7×7.
-  回して遊ぶキューブ（2×2〜7×7）。
+  回して遊ぶキューブパズル（2×2〜7×7）。
 - [Meikyuu](https://github.com/johnmorrisdotca/meikyuu) (迷宮), [demo](https://johnmorrisdotca.github.io/meikyuu/): mazes on grids of many shapes.
   さまざまな形のマスで作る迷路。
 - [Suido](https://github.com/johnmorrisdotca/suido) (水道), [demo](https://johnmorrisdotca.github.io/suido/): a pipe puzzle.
@@ -759,7 +759,7 @@ Korokoro は、同じサイトのために作られた 49 個のパッケージ�
 **Language / ことばと文字**
 
 - [Bushu](https://github.com/johnmorrisdotca/bushu) (部首), [demo](https://johnmorrisdotca.github.io/bushu/): find a kanji by its parts.
-  漢字を部分から探す。
+  漢字を部品から探す。
 - [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し), [demo](https://johnmorrisdotca.github.io/hikidashi/): tools for Japanese text.
   日本語の文章に使える小さなツール。
 - [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書), [demo](https://johnmorrisdotca.github.io/jisho/): Japanese words and kanji.
@@ -795,18 +795,18 @@ Korokoro は、同じサイトのために作られた 49 個のパッケージ�
 - [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and calendars as SVG.
   SVG のカレンダーアイコンと月間カレンダー。
 - [Kuni](https://github.com/johnmorrisdotca/kuni) (国), [demo](https://johnmorrisdotca.github.io/kuni/): countries and their regions.
-  国とその地域。
+  世界の国と行政区画。
 
 **Sports / スポーツ**
 
 - [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
   SVG のスポーツのエンブレムと用具。
 - [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場), [demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/): sports venues drawn to scale.
-  縮尺どおりに描いたスポーツ会場。
+  縮尺どおりに描いた競技場。
 - [Meigen Sports](https://github.com/johnmorrisdotca/meigen-sports) (名言), [demo](https://johnmorrisdotca.github.io/meigen-sports/): sports quotations and history.
   スポーツの名言と歴史。
 - [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手), [demo](https://johnmorrisdotca.github.io/senshu-jerseys/): sports jerseys and kits as SVG.
-  スポーツのジャージーとユニフォーム一式を SVG で。
+  SVG のスポーツ用ジャージとユニフォーム。
 - [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦), [demo](https://johnmorrisdotca.github.io/taisen-brackets/): tournament brackets as SVG.
   SVG のトーナメント表。
 
@@ -822,7 +822,7 @@ Korokoro は、同じサイトのために作られた 49 個のパッケージ�
 - [Kamon Font](https://github.com/johnmorrisdotca/kamon-font) (家紋フォント), [demo](https://johnmorrisdotca.github.io/kamon-font/): Japanese family crests as a font. Not on npm yet.
   日本の家紋を収録したフォント。npm ではまだ公開していません。
 - [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
-  横長の欧文・かな書体。
+  横長の欧文・かなの見出し用書体。
 - [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
   フォントの字形を描くオープンソースのエディター。
 
