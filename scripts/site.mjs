@@ -35,7 +35,7 @@ const HEADER = {
   ja: {
     name: "コロコロ Korokoro",
     what: "ダイスローラー",
-    description: "タップや表記でダイスを振り、確率を調べられます。",
+    description: "タップやダイス表記で振り、確率を調べられます。",
   },
 };
 const BUILDER_HEADER = {
@@ -55,7 +55,7 @@ const API_HEADER = {
   ja: {
     name: "コロコロ Korokoro",
     what: "API リファレンス（英語）",
-    description: "パッケージのすべてのエクスポートを、ソースから作っています。",
+    description: "ソースから自動生成した、全エクスポートの一覧です。",
   },
 };
 const credits = () =>

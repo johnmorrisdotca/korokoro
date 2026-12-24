@@ -9,7 +9,7 @@ description: スクリプトタグ、iframe、Vite、React、Vue、TypeScript、
 
 ## スクリプトタグ
 
-CDN のモジュールを一つ読み込むと、どのページでもタグが使えます。`@1` はメジャーバージョンです。
+CDN のモジュールを一つ読み込むだけで、どのページでも `<korokoro-roller>` タグが使えます。`@1` はメジャーバージョンです。
 
 ```html
 <!doctype html>
@@ -56,7 +56,7 @@ document.querySelector("#dice")!.append(tray);
 
 ## React
 
-コンポーネントと、それを表示する入り口のファイルです。ページには `<div id="dice"></div>` を置き、`main.tsx` を読み込みます。
+コンポーネントと、それを表示するエントリーファイルです。ページには `<div id="dice"></div>` を置き、`main.tsx` を読み込みます。
 
 ```tsx
 import "@johnmorrisdotca/korokoro/element/define";
@@ -98,7 +98,7 @@ Vue コンポーネントの [`DiceRoller`](entry:vue) もあります。
 
 ## TypeScript と Node
 
-型定義はパッケージに含まれています。ロールと確率の計算にページは要りません。
+型定義はパッケージに含まれています。ダイスを振る処理や確率の計算は、Web ページがなくても動きます。
 
 ```ts no-run
 import { type Roll, parseNotation, roll, seededSource } from "@johnmorrisdotca/korokoro";
