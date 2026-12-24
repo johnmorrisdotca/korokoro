@@ -53,19 +53,19 @@ How the code is written, formatted and checked, and why, is in
 - **Needs Node 22 or later.**
 - **A README table, example or count that a test holds to the code** changes
   together with the code.
-- **The family's own files are the same in every package**: `demo/family.css`,
-  `scripts/family-template.mjs`, `scripts/family-readme.mjs`,
-  `scripts/release-notes.mjs`, the files in `scripts/community/`,
-  `CODE-STYLE.md`, `scripts/biome-family.json`, `scripts/check-size.mjs`,
-  `src/embed-attributes.ts` where the package has an element, and
-  `family.test.js` (in `src/`, or in `test/`). Do not edit one here. To change
-  one, change it in every repository at once, bump `FAMILY_TEMPLATE_VERSION` for
-  the template, and record the new hash in `family.test.js`. What is the
-  package's own goes in its own stylesheet, `demo/<name>.css`, and its page
-  builder, `scripts/site.mjs`.
+- **The page's header, footer and look, and the family's list in the README, come
+  from [`@johnmorrisdotca/kazoku-ui`](https://github.com/johnmorrisdotca/kazoku-ui).**
+  No copy is kept here. A change to one of them is made there, and reaches this
+  package with its next kazoku-ui version. What is the package's own goes in its
+  own stylesheet, `demo/<name>.css`, and its page builder, `scripts/site.mjs`.
 - **The list of the family in the README is made, not written.**
-  `pnpm family:readme` writes it between its markers from
-  `scripts/family-template.mjs`.
+  `pnpm family:readme` writes it between its markers.
+- **The files the packages still share are the same in every one**:
+  `scripts/release-notes.mjs`, the files in `scripts/community/`,
+  `CODE-STYLE.md`, `scripts/check-size.mjs`, `src/embed-attributes.ts` where the
+  package has an element, and `family.test.js` (in `src/`, or in `test/`). Do not
+  edit one here. To change one, change it in every repository at once and record
+  the new hash in `family.test.js`.
 - **The workflows are the family's too.** `ci.yml` runs `pnpm check`, the demo's
   browser tests and the packed package on Linux, macOS and Windows; `pages.yml`
   is the same text in every package. A package adds jobs of its own after those.

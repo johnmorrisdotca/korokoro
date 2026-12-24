@@ -18,8 +18,8 @@ const FILES = {
   "scripts/release-notes.mjs": "efab0fb78ad05973a8885624c0d2ce3b458b55799c11eabaa5176603ce8cd1e9",
   "scripts/community/SECURITY.md": "ff6f650be7789396233671d2558439736efe7f96a1d1d39115dd5cf94d29275c",
   "scripts/community/CODE_OF_CONDUCT.md": "34da1f56f004ce8f7f95d4449b64d2ecb5827dd9f0d4eea1da351a20713ebe70",
-  "scripts/community/CONTRIBUTING.md": "2ba2a0ee6d5374413e42ed2fee92844e8d202cacc9fef9c5d4dfba79de13a24e",
-  "CODE-STYLE.md": "28023371c89181b55cb4f65854584a3d866fd551be573c14d62f88a0d6419590",
+  "scripts/community/CONTRIBUTING.md": "b769ec08ce68e86958238a901c8d737e99dcb518b30e5a65d428803ddc28c893",
+  "CODE-STYLE.md": "6dfffac1f02c0c358d58cb6fc6c63c538f6958940792daa2b083258a48706656",
   "scripts/check-size.mjs": "94e0b0ec2c8c335f03965fcee393610742c34b7cabcd1ddfc74c1bb8132581b5",
 };
 // Shared files only a package with a custom element has: both, or neither.
