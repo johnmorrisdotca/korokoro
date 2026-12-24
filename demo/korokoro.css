@@ -84,7 +84,7 @@ kazoku-page-header {
 }
 
 /* The tray's lines are as tall in Japanese as in English, so choosing a language never moves the dice to choose. */
-#roller :is(.kk-hint, .kk-sum, .kk-luck, .kk-actions button, .kk-pool-hint) {
+#roller :is(.kk-hint, .kk-sum, .kk-luck, .kk-actions button, .kk-pool-hint, .kk-label) {
   line-height: 1.5;
 }
 #roller .kk-pool-hint {
