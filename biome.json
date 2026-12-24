@@ -1,10 +1,106 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json", "./scripts/biome-family.json"],
-  "formatter": { "enabled": true },
-  "linter": {
-    "domains": { "react": "none" },
-    "rules": { "preset": "recommended", "a11y": { "preset": "recommended" } }
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
   },
-  "overrides": [{ "includes": ["**/*.tsx"], "linter": { "domains": { "react": "recommended" } } }]
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.html",
+      "!**/*.yml",
+      "!**/*.yaml",
+      "!docs",
+      "!**/*.data.ts",
+      "!**/tsconfig*.json",
+      "!demo/builder.html",
+      "!e2e/docs-site.demo.mjs",
+      "!playwright.config.mjs",
+      "!scripts/api.mjs",
+      "!scripts/check-readme-examples.mjs",
+      "!scripts/docs.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
+      "!**/api.test.js",
+      "!**/docs-site.test.js",
+      "!**/embed-day.ts",
+      "!**/embed-day.test.ts",
+      "!**/family.test.js",
+      "!**/readme.test.js",
+      "!scripts/check-standard.mjs",
+      "!examples"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120,
+    "enabled": true
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "domains": {
+      "react": "none"
+    },
+    "rules": {
+      "complexity": {
+        "noImportantStyles": "off"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      },
+      "suspicious": {
+        "noShadowRestrictedNames": "error"
+      },
+      "preset": "recommended",
+      "a11y": {
+        "preset": "recommended"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.tsx"],
+      "linter": {
+        "domains": {
+          "react": "recommended"
+        }
+      }
+    }
+  ]
 }

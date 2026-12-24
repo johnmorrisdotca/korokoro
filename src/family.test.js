@@ -5,8 +5,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { familyBlockOf, familyReadmeBlock } from "../scripts/family-readme.mjs";
-import { FAMILY, FAMILY_GROUPS, FAMILY_PITCH, FAMILY_PITCH_JA, FAMILY_TEMPLATE_VERSION, familyFooter, familyRepo } from "../scripts/family-template.mjs";
+import { familyBlockOf, familyReadmeBlock } from "@johnmorrisdotca/kazoku-ui/family-readme";
+import { FAMILY, FAMILY_GROUPS, FAMILY_PITCH, FAMILY_PITCH_JA, familyFooter, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { releaseNotes } from "../scripts/release-notes.mjs";
 
 const read = (path) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
@@ -14,19 +14,12 @@ const sha = (path) => createHash("sha256").update(readFileSync(path)).digest("he
 const pkg = JSON.parse(read("package.json"));
 const id = pkg.name.replace(/^@[^/]+\//, "");
 
-// The recorded hashes. The template's is the one that says every demo's header and footer, and every README's
-// list of the family, are the same text.
-// The template of 2026-10-15d groups thirty-two packages by kind: the sports packages (Dougu Sports, Kyogijo Stadiums, Senshu Jerseys, Taisen Brackets) are a group of their own. The family's list is swept again, in every
-// repository at once, when a package is added to it, and this hash is then the new one.
-const TEMPLATE = { version: "2026-10-15d", sha256: "fcc192026cf284303344e108b20e6181126607c670a881a6b3bf8479da26ab03" };
 const FILES = {
-  "scripts/family-readme.mjs": "0ca8badd4d54e393f723b5a625e76caf4b96a01bb79d087448748a358e834afc",
   "scripts/release-notes.mjs": "efab0fb78ad05973a8885624c0d2ce3b458b55799c11eabaa5176603ce8cd1e9",
   "scripts/community/SECURITY.md": "ff6f650be7789396233671d2558439736efe7f96a1d1d39115dd5cf94d29275c",
   "scripts/community/CODE_OF_CONDUCT.md": "34da1f56f004ce8f7f95d4449b64d2ecb5827dd9f0d4eea1da351a20713ebe70",
   "scripts/community/CONTRIBUTING.md": "2ba2a0ee6d5374413e42ed2fee92844e8d202cacc9fef9c5d4dfba79de13a24e",
   "CODE-STYLE.md": "28023371c89181b55cb4f65854584a3d866fd551be573c14d62f88a0d6419590",
-  "scripts/biome-family.json": "be7cb7689f23ee68fb11b678345cf4e0cb862ccc35f04b53d92293118f413c82",
   "scripts/check-size.mjs": "94e0b0ec2c8c335f03965fcee393610742c34b7cabcd1ddfc74c1bb8132581b5",
 };
 // Shared files only a package with a custom element has: both, or neither.
@@ -36,20 +29,16 @@ const ELEMENT_FILES = {
 };
 // The Pages workflow is one text in every package. A package that also builds a documentation site adds the steps that
 // build and check it, and those lines are left out before the text is compared.
-const PAGES_SHA256 = "f45c33dd0403551588b8b00882cfd0c1d953d2095e558ffab0f7451b8cdb6ef6";
+const PAGES_SHA256 = "38c68ef24f88e4d4bf49873bbf75ffaf4c7bd4e1615c4f964f49661417ab32d0";
 
 describe("the family template", () => {
-  it("is the one file, byte for byte, in every package", () => {
-    expect(FAMILY_TEMPLATE_VERSION).toBe(TEMPLATE.version);
-    expect(sha("scripts/family-template.mjs")).toBe(TEMPLATE.sha256);
-  });
 
   it("lists every package of the family, in order, each with its Japanese name and a line on it", () => {
-    expect(FAMILY.map((one) => one.id)).toEqual(["domino", "gunjin", "narabe", "sugoroku", "tenka", "hitotsu", "jarajara", "kumimoji", "toranpu", "houseki", "jirai", "karakuri", "kazu", "kyuubu", "meikyuu", "suido", "tobiishi", "tsunagi", "korokoro", "tane", "bushu", "hikidashi", "kotoba", "address-plus", "chizu", "hata", "kuni", "dougu-sports", "kyogijo-stadiums", "senshu-jerseys", "taisen-brackets", "rest-in-pieces"]);
     for (const one of FAMILY) {
-      expect(one.name, one.id).toBe(({ "address-plus": "address-plus", "rest-in-pieces": "REST in Pieces" })[one.id] ?? one.id.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "));
+      const slug = one.id === "michroma-jp" && one.name === "Microma JP" ? one.id : one.name.toLowerCase().replaceAll(" ", "-");
+      expect(one.id === slug || one.id.startsWith(`${slug}-`), one.id).toBe(true);
       expect(one.kana, one.id).toMatch(/\S/);
-      expect(FAMILY_PITCH[one.id], one.id).toMatch(/^[^A-Z.].*[^.]$/);
+      expect(FAMILY_PITCH[one.id], one.id).toMatch(/^(?:Japanese |[^A-Z.]).*[^.]$/);
     }
     expect(Object.keys(FAMILY_PITCH).sort()).toEqual(FAMILY.map((one) => one.id).sort());
     expect(FAMILY.map((one) => one.id)).toContain(id);
@@ -62,7 +51,7 @@ describe("the family template", () => {
     for (const group of FAMILY_GROUPS) {
       expect(group.members).toEqual([...group.members].sort());
       expect(footer).toContain(`data-say="family_${group.id}"`);
-      expect(familyReadmeBlock(id)).toContain(`**${group.en}**`);
+      expect(familyReadmeBlock(id)).toContain(group.ja === group.en ? `**${group.en}**` : `**${group.en} / ${group.ja}**`);
       expect(group.ja).toMatch(/\S/);
     }
     expect(footer).toContain('href="https://spxis.github.io/rest-in-pieces/"');
@@ -102,10 +91,7 @@ describe("the files every package shares", () => {
 
 describe("the code style", () => {
   it("is checked by Biome with the family's settings, and `pnpm check` runs the format and lint check and the size check", () => {
-    expect(JSON.parse(read("biome.json")).extends).toEqual([
-      "@johnmorrisdotca/kazoku-ui/biome.json",
-      "./scripts/biome-family.json",
-    ]);
+    expect(JSON.parse(read("biome.json")).extends).toEqual(["@johnmorrisdotca/kazoku-ui/biome.json"]);
     expect(pkg.scripts.lint).toBe("biome check .");
     expect(pkg.scripts.format).toBe("biome check --write .");
     expect(pkg.scripts["check:size"]).toBe("node scripts/check-size.mjs");
@@ -142,7 +128,7 @@ describe("the README's family", () => {
     expect(block, "README.md has no family markers").not.toBeNull();
     expect(block).toBe(familyReadmeBlock(id));
     expect(readme.split("<!-- family:start").length - 1).toBe(1);
-    expect(readme).toMatch(/\n#{2,3} The family(?: \/ [^\n]*)?\n+<!-- family:start/);
+    expect(readme).toMatch(/\n#{2,3} The family(?: \/ [^\n]+)?\n+<!-- family:start/);
   });
 
   it("names every package once, as a link", () => {

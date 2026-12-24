@@ -13,9 +13,25 @@
   font-weight: 600;
 }
 
-/* Korokoro's own: the code to put the tray on another page, and a look at what it gives. */
-.embed-sizes {
+/* "Put the dice on your own page". */
+kazoku-embed-panel {
+  --kazoku-preview-width: 376px;
+}
+.embed-options .fam-seg {
   max-width: 22rem;
+}
+.card {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.card h2 {
+  font-size: 1.05rem;
+}
+.card p {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 .embed-says {
   margin: 8px 0;
@@ -23,15 +39,6 @@
   font-size: 0.9rem;
   min-height: 1.4em;
 }
-.embed-preview {
-  display: block;
-  width: 360px;
-  max-width: 100%;
-  border: 1px dashed var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-#embed pre,
 #one-die pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -61,4 +68,17 @@
 }
 .solo-dice .kk-die {
   filter: drop-shadow(0 7px 6px rgba(0, 0, 0, 0.35));
+}
+
+:root {
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
+}
+kazoku-page-header {
+  margin-bottom: 12px;
+}
+@media (max-width: 999px) {
+  header .intro {
+    flex-basis: 100%;
+  }
 }

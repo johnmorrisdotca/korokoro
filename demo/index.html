@@ -17,6 +17,7 @@
   <body>
     <main>
       <!-- family:header -->
+      <!--frame:header-->
       <div id="roller"></div>
       <!-- family:unreviewed -->
       <section class="more" aria-labelledby="more-title">
@@ -59,33 +60,34 @@
 &lt;korokoro-die sides="20" size="large"&gt;&lt;/korokoro-die&gt;                    &lt;!-- a die a tap rolls --&gt;
 &lt;korokoro-die sides="6" face="5" rollable="off"&gt;&lt;/korokoro-die&gt;        &lt;!-- a die that shows a 5 --&gt;</code></pre>
       </section>
-      <section class="more" aria-labelledby="embed-title" id="embed">
+      <section class="fam-panel card" aria-labelledby="embed-title" id="embed">
         <h2 id="embed-title" data-say="embedTitle"></h2>
         <p data-say="embedText"></p>
-        <div class="fam-row" data-help-en="How much of the tray the code below shows. The preview and the code change with it." data-help-ja="下のコードが表示するトレイの範囲です。プレビューとコードがそれに合わせて変わります。">
-          <div class="fam-seg embed-sizes" id="embed-size" role="group" data-say-label="embedSize" data-testid="embed-size">
-            <button type="button" data-size="small" data-say="embedSmall"></button>
-            <button type="button" data-size="medium" data-say="embedMedium"></button>
-            <button type="button" data-size="large" data-say="embedLarge"></button>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue iframe" size="360" aspect="1.5" open-href="embed/" docs-href="docs/index.html">
+          <div slot="options" class="embed-options">
+            <div class="fam-row" data-help-en="How much of the tray the code below shows. The preview and the code change with it." data-help-ja="下のコードが表示するトレイの範囲です。プレビューとコードがそれに合わせて変わります。">
+              <span class="fam-label" id="embed-size-label" data-say="embedSize"></span>
+              <div class="fam-seg" id="embed-size" role="group" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-size="small" data-say="embedSmall"></button>
+                <button type="button" data-size="medium" data-say="embedMedium"></button>
+                <button type="button" data-size="large" data-say="embedLarge"></button>
+              </div>
+            </div>
+            <p class="embed-says" id="embed-says" data-testid="embed-says"></p>
           </div>
-        </div>
-        <p class="embed-says" id="embed-says" data-testid="embed-says"></p>
-        <iframe class="embed-preview" id="embed-preview" title="Korokoro" loading="lazy" data-testid="embed-preview"></iframe>
-        <h3 data-say="embedFrame"></h3>
-        <pre><code id="embed-frame" data-testid="embed-frame"></code></pre>
-        <button class="fam-button" type="button" data-copy="embed-frame" data-say="embedCopy"></button>
-        <h3 data-say="embedTag"></h3>
-        <pre><code id="embed-tag" data-testid="embed-tag"></code></pre>
-        <button class="fam-button" type="button" data-copy="embed-tag" data-say="embedCopy"></button>
-        <p class="embed-says" id="embed-copied" aria-live="polite"></p>
+        </kazoku-embed-panel>
       </section>
+      <!--frame:credits-->
       <!-- family:footer -->
     </main>
     <script>
       /* family:script */
     </script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>
     <script type="module">
-      import { formatNotation, mountDie, mountRoller, parseNotation } from "./dist/index.js";
+      import { mountDie, mountRoller, parseNotation } from "./dist/index.js";
+      import { mountPanel } from "./embed-panel.js";
 
       // The page's own words, in the two languages the tray speaks. Set as text, never as HTML.
       const WORDS = {
@@ -107,7 +109,8 @@
           ex10: "Six ability scores in one tap",
           docs: "Read the documentation",
           pageDocs: "Docs",
-          pageApi: "API reference",
+          pageBuilder: "Build an embed",
+          pageApi: "API",
           plain: "Dice as plain text, from an address",
           embedTitle: "Put the dice on your own page",
           embedText: "Choose how much of the tray you want, and copy the code. It shows the dice you rolled last here, and works on any site: nothing to install and nothing to pay.",
@@ -118,11 +121,6 @@
           saysSmall: "Small: the felt and the result, for the dice you chose. Tap to roll.",
           saysMedium: "Medium: the felt, the result and the choice of dice and bonus.",
           saysLarge: "Large: everything, with the history, the stats and the odds.",
-          embedFrame: "An iframe, for a page that allows no scripts",
-          embedTag: "One tag, for a page that does",
-          embedCopy: "Copy",
-          embedCopied: "Copied.",
-          embedNotCopied: "Select the code and copy it.",
           soloTitle: "One die on its own",
           soloText: "A single die with nothing round it, for a page of your own. One rolls when you tap it. The other only shows a face you give it, and never rolls.",
           soloKind: "Die",
@@ -133,7 +131,7 @@
           soloShows: "Shows a face",
           soloNext: "Next face",
           soloLanded: "Rolled {face}.",
-          foot: "Rolls use your device's cryptographic generator unless you choose a seed. Your history stays on this device. Dice sounds from Kenney's Casino Audio, CC0.",
+          foot: "Rolls use your device's cryptographic generator unless you choose a seed. Your history stays on this device.",
         },
         ja: {
           pitch: "卓のための公平なダイスです。すべての出目の確率がわかります。ダイスをタップして選び、さらにタップして追加し（10個まで）、フェルトをタップして振ります。",
@@ -152,7 +150,8 @@
           ex9: "有利: d20を2個振って大きいほうを採用し、5を足します",
           ex10: "能力値6つを一度に振ります",
           pageDocs: "ドキュメント",
-          pageApi: "APIリファレンス",
+          pageBuilder: "埋め込みコードの作成",
+          pageApi: "API",
           docs: "ドキュメントを読む（英語）",
           plain: "アドレスからダイスを振り、テキストで受け取る",
           embedTitle: "自分のページにダイスを置く",
@@ -164,11 +163,6 @@
           saysSmall: "小: フェルトと結果だけ。選んだダイスをタップして振ります。",
           saysMedium: "中: フェルト、結果、ダイスと修正値の選択。",
           saysLarge: "大: すべて。履歴、統計、確率も表示します。",
-          embedFrame: "iframe（スクリプトを使えないページ用）",
-          embedTag: "タグひとつ（スクリプトを使えるページ用）",
-          embedCopy: "コピー",
-          embedCopied: "コピーしました。",
-          embedNotCopied: "コードを選択してコピーしてください。",
           soloTitle: "ダイス1個だけ",
           soloText: "まわりに何もない、ダイス1個だけの表示です。自分のページに置けます。ひとつはタップで振れます。もうひとつは、指定した出目を見せるだけで、振れません。",
           soloKind: "ダイス",
@@ -179,58 +173,28 @@
           soloShows: "出目を見せるだけ",
           soloNext: "次の出目",
           soloLanded: "出目は {face} です。",
-          foot: "シードを選ばないかぎり、この端末の暗号論的乱数で振ります。履歴はこの端末にだけ保存されます。ダイスの音は Kenney の Casino Audio（CC0）です。",
+          foot: "シードを選ばないかぎり、この端末の暗号論的乱数で振ります。履歴はこの端末にだけ保存されます。",
         },
       };
 
-      // The header, the footer and the language chooser are the family's (scripts/family-template.mjs): the address first, then what this device chose, then the browser's language.
+      // The header, the footer and the language chooser are the family's (Kazoku UI): the address first, then what this device chose, then the browser's language.
       let roller;
       let rollDie;
       let showDie;
       function docsLink(lang) {
         for (const link of document.querySelectorAll('[data-say="pageDocs"], [data-say="docs"]')) link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
       }
-      const language = familyLanguage({ id: "korokoro", words: WORDS, onChange: (lang) => { roller.setLocale(lang); rollDie.setLocale(lang); showDie.setLocale(lang); docsLink(lang); embed(); } });
+      const language = familyLanguage({ id: "korokoro", words: WORDS, onChange: (lang) => { roller.setLocale(lang); rollDie.setLocale(lang); showDie.setLocale(lang); docsLink(lang); } });
       docsLink(language.lang);
 
-      // The code to put the tray on another page: the dice rolled last here, at the size chosen.
-      const HEIGHTS = { small: 540, medium: 1320, large: 1600 };
-      let embedSize = "medium";
-      let embedDice = "2d6";
-      const escaped = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-      function embed() {
-        const q = new URLSearchParams({ dice: embedDice, size: embedSize });
-        if (language.lang === "ja") q.set("lang", "ja");
-        // The cloth chosen on the header's patches goes with the code, green being the tray's own.
-        const cloth = document.documentElement.dataset.cloth ?? "green";
-        if (cloth !== "green") q.set("cloth", cloth);
-        const src = new URL("embed/", location.href.split(/[?#]/)[0]).href + "?" + q;
-        const frame = document.getElementById("embed-preview");
-        if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
-        frame.style.height = HEIGHTS[embedSize] + "px";
-        document.getElementById("embed-frame").textContent = `<iframe src="${escaped(src)}" title="Korokoro" width="360" height="${HEIGHTS[embedSize]}" style="border:0;max-width:100%" loading="lazy"></iframe>`;
-        document.getElementById("embed-tag").textContent = `<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/korokoro@1/dist/element-define.js"></` + `script>\n<korokoro-roller notation="${escaped(embedDice)}" size="${embedSize}"${cloth !== "green" ? ` cloth="${cloth}"` : ""}${language.lang === "ja" ? ' lang="ja"' : ""}></korokoro-roller>`;
-        document.getElementById("embed-says").textContent = language.word("says" + embedSize[0].toUpperCase() + embedSize.slice(1));
-        for (const button of document.getElementById("embed-size").children) button.setAttribute("aria-pressed", String(button.dataset.size === embedSize));
-      }
-      for (const button of document.getElementById("embed-size").children) button.addEventListener("click", () => { embedSize = button.dataset.size; embed(); });
-      for (const button of document.querySelectorAll("[data-copy]")) {
-        button.addEventListener("click", async () => {
-          const said = document.getElementById("embed-copied");
-          try {
-            await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
-            said.textContent = language.word("embedCopied");
-          } catch {
-            said.textContent = language.word("embedNotCopied");
-          }
-        });
-      }
+      // The panel's code takes the dice rolled last here.
+      let rolled = () => {};
+
       // A shared link keeps the language it was made in.
-      roller = mountRoller(document.getElementById("roller"), { diceWar: true, onRoll: (roll) => { embedDice = formatNotation(roll.spec); embed(); }, wide: true, locale: language.lang, cloth: document.documentElement.dataset.cloth, shareBase: location.origin + location.pathname + (language.asked !== null ? "?lang=" + language.asked : "") });
+      roller = mountRoller(document.getElementById("roller"), { diceWar: true, onRoll: (roll) => rolled(roll), wide: true, locale: language.lang, cloth: document.documentElement.dataset.cloth, shareBase: location.origin + location.pathname + (language.asked !== null ? "?lang=" + language.asked : "") });
       // The tray wears the cloth chosen on the header's patches, as the page's own felt does.
       document.addEventListener("family-cloth", (event) => {
         roller?.setCloth(event.detail.cloth);
-        embed();
       });
 
       // One die on its own: one that rolls on a tap, and one that only shows a face.
@@ -270,7 +234,7 @@
         });
       }
 
-      embed();
+      rolled = mountPanel((key) => language.word(key));
 
       for (const button of document.querySelectorAll("[data-roll]")) {
         button.addEventListener("click", () => {

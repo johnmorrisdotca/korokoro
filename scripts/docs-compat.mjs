@@ -3,7 +3,8 @@ import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join, posix } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { modelOf } from "./docs-site.mjs";
+
+import { modelOf } from "@johnmorrisdotca/kazoku-ui/docs-site";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const guideAliases = {

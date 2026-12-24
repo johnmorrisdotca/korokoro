@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The demo's "Put the dice on your own page" is the family's embed panel: HTML, ES module, React, Vue and iframe code with a preview, at the dice last rolled.
+- Every page of the demo has the family's page header and credits, the embed page a credit line, and the builder links to the documentation and the API.
+- A guide, "Use it in your project", holds a tested example for a script tag, an iframe, Vite, React, Vue, TypeScript and Node; `pnpm test:usage` runs each against the packed package.
+- The README, the documentation site and the demo use the family's files from Kazoku UI 1.14.1, and the size badge is measured its way (the main entry's figure changes from 113.8 kB to 90.2 kB with no change to the code).
+
 ## [1.18.1] - 2026-12-23
 
 ### Fixed

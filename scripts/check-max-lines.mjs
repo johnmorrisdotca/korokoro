@@ -21,8 +21,6 @@ const NOT_COUNTED = [
 // File path -> its line count when it was listed. Why each is listed is in the board ticket named beside it.
 const KNOWN_OVER = {
   // Family files, copied from johnmorrisdotca/.github; split there and synced (MODULES-276, MODULES-277).
-  "scripts/docs-site.mjs": 1378,
-  "scripts/family-template.mjs": 995,
 };
 
 const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })

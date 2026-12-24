@@ -1,7 +1,5 @@
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 import { runCli } from "./cli.ts";
 import { readme } from "./docs.fixture.js";
 
@@ -21,22 +19,6 @@ describe("the package's entries", () => {
       for (const file of Object.values(entry)) expect(file).toMatch(/^\.\/dist\//);
     expect(pkg.main).toMatch(/^\.\/dist\//);
     expect(pkg).not.toHaveProperty("publishConfig.exports");
-  });
-});
-
-describe("the family's shared stylesheet", () => {
-  it("is the copy its first line says it is, unedited", () => {
-    const [first, ...rest] = readFileSync("demo/family.css", "utf8").split("\n");
-    const recorded = /sha256 of every line after this one: ([0-9a-f]{64})/.exec(first)?.[1];
-    expect(recorded).toBeDefined();
-    expect(createHash("sha256").update(rest.join("\n")).digest("hex")).toBe(recorded);
-  });
-
-  it("is what the demo loads, before the page's own", () => {
-    const page = readFileSync("demo/index.html", "utf8");
-    expect(page.indexOf('href="family.css"')).toBeGreaterThan(0);
-    expect(page.indexOf('href="korokoro.css"')).toBeGreaterThan(page.indexOf('href="family.css"'));
-    expect(page).not.toContain("<style>");
   });
 });
 
@@ -71,7 +53,6 @@ describe("the family's address for the API reference", () => {
     const page = readFileSync("demo/api.html", "utf8");
     expect(page).toContain('<meta http-equiv="refresh" content="0; url=docs/reference/" />');
     expect(page).toContain('<a href="docs/reference/">');
-    expect(readFileSync("scripts/docs-site.mjs", "utf8")).toContain("apiIndexPage(model)");
     expect(readFileSync("scripts/docs-compat.mjs", "utf8")).toContain("reference/index.html");
     expect(readFileSync("demo/api/index.html", "utf8")).toContain("params.get");
   });
@@ -187,53 +168,6 @@ describe("the README's promises about the repository", () => {
 
   it("has an Accessibility section with something in it", () => {
     expect(section("Accessibility").length).toBeGreaterThan(200);
-  });
-
-  it("lists every package of the family, with its kana, as the demo's footer does", () => {
-    const family = FAMILY;
-    expect(family.length).toBeGreaterThanOrEqual(16);
-    const block = readme.slice(
-      readme.indexOf("### The family"),
-      readme.indexOf("\n## ", readme.indexOf("### The family")),
-    );
-    for (const { id, name, kana } of family) expect(block, id).toContain(`- [${name}](${familyRepo(id)}) (${kana}`);
-    const words = [
-      "zero",
-      "one",
-      "two",
-      "three",
-      "four",
-      "five",
-      "six",
-      "seven",
-      "eight",
-      "nine",
-      "ten",
-      "eleven",
-      "twelve",
-      "thirteen",
-      "fourteen",
-      "fifteen",
-      "sixteen",
-      "seventeen",
-      "eighteen",
-      "nineteen",
-      "twenty",
-      "twenty-one",
-      "twenty-two",
-      "twenty-three",
-      "twenty-four",
-      "twenty-five",
-      "twenty-six",
-      "twenty-seven",
-      "twenty-eight",
-      "twenty-nine",
-      "thirty",
-      "thirty-one",
-      "thirty-two",
-    ];
-    expect(block).toContain(`one of ${words[family.length]} packages`);
-    expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
   });
 
   it("says Node 22 or later wherever it names a Node, and `engines` agrees", () => {
