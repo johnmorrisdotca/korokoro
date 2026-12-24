@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { speak } from "./header.mjs";
 import { open } from "./tray.mjs";
 
 test("the shared builder makes both a tray and a die and shares every host format", async ({ page }) => {
@@ -14,7 +15,7 @@ test("the shared builder makes both a tray and a die and shares every host forma
     await expect(page.locator("#bld-code")).not.toHaveText("");
   }
   await expect(page.locator("#bld-code")).toContainText("/embed/die/?sides=20");
-  await page.locator('[data-lang="ja"]').click();
+  await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("ダイス1個");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);

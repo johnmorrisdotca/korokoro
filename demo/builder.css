@@ -68,7 +68,7 @@ kazoku-page-header {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-@media (max-width: 999px) {
+@media (max-width: 1099px) {
   header .intro {
     flex-basis: 100%;
   }

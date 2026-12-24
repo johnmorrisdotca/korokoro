@@ -77,8 +77,16 @@ kazoku-embed-panel {
 kazoku-page-header {
   margin-bottom: 12px;
 }
-@media (max-width: 999px) {
+@media (max-width: 1099px) {
   header .intro {
     flex-basis: 100%;
   }
+}
+
+/* The tray's lines are as tall in Japanese as in English, so choosing a language never moves the dice to choose. */
+#roller :is(.kk-hint, .kk-sum, .kk-luck, .kk-actions button, .kk-pool-hint) {
+  line-height: 1.5;
+}
+#roller .kk-pool-hint {
+  min-height: 3em;
 }
