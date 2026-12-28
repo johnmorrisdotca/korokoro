@@ -6,10 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.18.2] - 2026-12-28
+
 - The demo's "Put the dice on your own page" is the family's embed panel: HTML, ES module, React, Vue and iframe code with a preview, at the dice last rolled.
 - Every page of the demo has the family's page header and credits, the embed page a credit line, and the builder links to the documentation and the API.
 - A guide, "Use it in your project", holds a tested example for a script tag, an iframe, Vite, React, Vue, TypeScript and Node; `pnpm test:usage` runs each against the packed package.
 - The README, the documentation site and the demo use the family's files from Kazoku UI 1.14.1, and the size badge is measured its way (the main entry's figure changes from 113.8 kB to 90.2 kB with no change to the code).
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [1.18.1] - 2026-12-23
 
@@ -639,7 +642,8 @@ Nothing that was exported has changed.
 - `DiceRoller`, a React component, from `@johnmorrisdotca/korokoro/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.2...HEAD
+[1.18.2]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.1...v1.18.2
 [1.18.1]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.0...v1.18.1
 [1.18.0]: https://github.com/johnmorrisdotca/korokoro/compare/v1.17.0...v1.18.0
 [1.16.0]: https://github.com/johnmorrisdotca/korokoro/compare/v1.15.2...v1.16.0

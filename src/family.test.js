@@ -47,10 +47,12 @@ describe("the family template", () => {
   it("groups every member once and renders the same headings in the footer and README", () => {
     expect(FAMILY_GROUPS.flatMap((group) => group.members)).toEqual(FAMILY.map((one) => one.id));
     expect(new Set(FAMILY.map((one) => one.id)).size).toBe(FAMILY.length);
-    const footer = familyFooter({ id });
+    const { credits } = JSON.parse(read("docs/site.json"));
+    const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
     for (const group of FAMILY_GROUPS) {
       expect(group.members).toEqual([...group.members].sort());
-      expect(footer).toContain(`data-say="family_${group.id}"`);
+      expect(footer).toContain(`<section data-kind="${group.id}">`);
+      expect(footer).toContain(group.en === group.ja ? `<b>${group.en}</b>` : `<b data-text-en="${group.en}" data-text-ja="${group.ja}">${group.en}</b>`);
       expect(familyReadmeBlock(id)).toContain(group.ja === group.en ? `**${group.en}**` : `**${group.en} / ${group.ja}**`);
       expect(group.ja).toMatch(/\S/);
     }

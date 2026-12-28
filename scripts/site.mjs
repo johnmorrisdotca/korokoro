@@ -12,6 +12,7 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
@@ -26,18 +27,7 @@ cpSync(familyCssPath(), "site/family.css");
 
 const id = "korokoro";
 const ALT = "Korokoro: a d4, a d6, a d12 and a d20, thrown, drawn as SVG.";
-const HEADER = {
-  en: {
-    name: "Korokoro コロコロ",
-    what: "Dice roller",
-    description: "Roll by tapping or by notation, with exact odds.",
-  },
-  ja: {
-    name: "コロコロ Korokoro",
-    what: "ダイスローラー",
-    description: "タップやダイス表記で振り、確率を調べられます。",
-  },
-};
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
 const BUILDER_HEADER = {
   en: { name: "Korokoro コロコロ", what: "Embed builder", description: "Choose dice and copy the code for your page." },
   ja: {
@@ -46,26 +36,6 @@ const BUILDER_HEADER = {
     description: "ダイスを選んで、ページに入れるコードをコピーできます。",
   },
 };
-const API_HEADER = {
-  en: {
-    name: "Korokoro コロコロ",
-    what: "API reference",
-    description: "Every export of the Korokoro package, made from the source.",
-  },
-  ja: {
-    name: "コロコロ Korokoro",
-    what: "API リファレンス（英語）",
-    description: "ソースから自動生成した、全エクスポートの一覧です。",
-  },
-};
-const credits = () =>
-  pageCreditsHtml(
-    {
-      en: ["Korokoro draws its own dice (MIT). The dice sounds are from Kenney's Casino Audio (CC0)."],
-      ja: ["ダイスの絵は Korokoro のために描いたものです（MIT）。音は Kenney の Casino Audio（CC0）です。"],
-    },
-    { href: "https://github.com/johnmorrisdotca/korokoro/blob/main/SOUNDS.md" },
-  );
 const PARTS_SCRIPTS = `<script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page-frame.js"></script>`;
 const filled = (page, frame) => page.replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frame[key]);
@@ -78,7 +48,7 @@ const parts = {
     ],
   }),
   "<!-- family:unreviewed -->": familyUnreviewed({ id }),
-  "<!-- family:footer -->": familyFooter({ id }),
+  "<!-- family:footer -->": familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href }),
   "/* family:script */": FAMILY_SCRIPT,
   "<!-- family:thumbnail -->": thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
 };
@@ -87,14 +57,9 @@ for (const [mark, part] of Object.entries(parts)) {
   if (!page.includes(mark)) throw new Error(`demo/index.html has no ${mark}`);
   page = page.replace(mark, () => part);
 }
-writeFileSync("site/index.html", filled(page, { header: pageHeaderHtml(HEADER), credits: credits() }));
+writeFileSync("site/index.html", withFamilyTabs(page, { id, api: "api.html" }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-// The API reference is made by `pnpm docs:site` into site/docs/api; the README and every package of the family link `api.html`.
-writeFileSync(
-  "site/api.html",
-  filled(readFileSync("demo/api.html", "utf8"), { header: pageHeaderHtml(API_HEADER), credits: credits() }),
-);
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
@@ -110,13 +75,12 @@ const builderParts = {
   builderHeader: familyHeader({
     id,
     links: [
-      { href: "./", say: "toGallery" },
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer: familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href }),
   script: `<script>${FAMILY_SCRIPT}</script>
     ${PARTS_SCRIPTS}`,
 };
@@ -127,7 +91,10 @@ writeFileSync(
       /<!-- ?family:([A-Za-z]+) ?-->/g,
       (_match, key) => builderParts[key],
     ),
-    { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() },
+    {
+      header: pageHeaderHtml(BUILDER_HEADER),
+      credits: pageCreditsHtml({ en: [credits.en], ja: [credits.ja] }, { href: credits.href }),
+    },
   ),
 );
 

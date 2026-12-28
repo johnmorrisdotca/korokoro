@@ -74,7 +74,8 @@ export async function open(page, query = "?seed=tray") {
   });
   await page.goto(query.startsWith("/") ? query : `/${query}`);
   if (!/^\/(api\/|embed\/die\/|pages\/frame|korokoro\/docs\/)/.test(query))
-    await expect(page.locator('[data-testid="kk-tray"]')).toBeVisible();
+    // An address that opens another tab leaves the tray drawn behind it.
+    await expect(page.locator('[data-testid="kk-tray"]').first()).toBeVisible({ visible: !query.includes("#") });
   return errors;
 }
 

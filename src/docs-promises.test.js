@@ -49,10 +49,7 @@ describe("the page on other languages", () => {
 });
 
 describe("the family's address for the API reference", () => {
-  it("/api.html leads on to the reference in the documentation site, and /api/ stays the page that rolls dice from an address", () => {
-    const page = readFileSync("demo/api.html", "utf8");
-    expect(page).toContain('<meta http-equiv="refresh" content="0; url=docs/reference/" />');
-    expect(page).toContain('<a href="docs/reference/">');
+  it("the documentation build writes /api.html, and /api/ stays the page that rolls dice from an address", () => {
     expect(readFileSync("scripts/docs-compat.mjs", "utf8")).toContain("reference/index.html");
     expect(readFileSync("demo/api/index.html", "utf8")).toContain("params.get");
   });

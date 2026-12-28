@@ -8,7 +8,7 @@
 //
 //   "family": { "notApplicable": { "angular": "a data package with no element", "embed": "no view to frame" } }
 //
-// The items: demo, pages, homepage, embed, embed-panel, page-frame, language-picker, family-files, docs-site, ja-guides, usage-tested, usage-in-ci, data-door, software-gl, playwright-image, pnpm-version, release-cooldown, and the README's (or a guide's) usage for script-tag,
+// The items: demo, family-version, family-header, family-tabs, family-footer, family-buttons, readme-family, pages, homepage, embed, embed-panel, page-frame, language-picker, family-files, docs-site, ja-guides, usage-tested, usage-in-ci, data-door, software-gl, playwright-image, pnpm-version, release-cooldown, and the README's (or a guide's) usage for script-tag,
 // esm, bundlers, react, vue, svelte, angular, iframe and typescript.
 import console from "node:console";
 import { createHash } from "node:crypto";
@@ -18,7 +18,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 /** The day this file was last changed. A test in each repository records the file's hash. */
-export const STANDARD_VERSION = "2026-12-23b";
+export const STANDARD_VERSION = "2026-12-28";
 
 const OWNER = "johnmorrisdotca";
 
@@ -30,6 +30,7 @@ export const DATA_DOOR_SHA256 = "5a8ac56005ef4f5c2800429c2d724a7749bcf930186bc94
 
 /** The oldest pnpm allowed in "packageManager": the version in the family's template (older versions have published security advisories). */
 export const MIN_PNPM = "10.34.10";
+const MIN_KAZOKU = 2;
 
 /** The days a new release waits before pnpm installs it (minimumReleaseAge is in minutes: 7 days). */
 export const MIN_RELEASE_AGE = 10080;
@@ -50,11 +51,17 @@ export const USAGE = {
 /** Every item of the list: its id and what it requires. */
 export const ITEMS = {
   demo: "a demo page, demo/index.html",
+  "family-version": `@johnmorrisdotca/kazoku-ui ${MIN_KAZOKU}.0 or later, so that the header, the tabs, the footer and the buttons are the ones every site has`,
+  "family-header": "the front page's header is kazoku-ui's familyHeader, not one of its own",
+  "family-tabs": "the front page is in its kind's tabs, written by kazoku-ui's withFamilyTabs or familyTabs, which stop the build when a tab has nothing in it",
+  "family-footer": "the demo page has the family footer: kazoku-ui's familyFooter, or the page frame's <kazoku-page-footer>",
+  "family-buttons": "the demo's buttons are kazoku-ui's (.fam-button, .fam-chip, .fam-seg, .fam-tabs or its elements): no CSS in demo/ gives a button its own background or border. A button that is part of the drawing or the game (a card, a tile, a key) goes in package.json's family.ownButtons, as { \"the selector\": \"what it is\" }",
+  "readme-family": "the README lists the family between the family:start and family:end comments, written by kazoku-family-readme",
   pages: "a GitHub Pages workflow, .github/workflows/pages.yml, that deploys it",
   homepage: `package.json's homepage is the demo (https://${OWNER}.github.io/<package>/) and the README links to it`,
   embed: "an embed page, demo/embed.html (or demo/embed/index.html)",
   "embed-panel": "the demo's \"Put it in your page\" is kazoku-ui's <kazoku-embed-panel> (a package without a visual part shows only the code tabs)",
-  "page-frame": "every demo page, except embed and test pages, has a <title>, kazoku-ui's <kazoku-page-header> (what the page is, a link home, the printable sheets) and <kazoku-page-credits>; an embed page has the credit line",
+  "page-frame": "every demo page, except embed and test pages and a front page in tabs (its header and footer say it), has a <title>, kazoku-ui's <kazoku-page-header> (what the page is, a link home, the printable sheets) and <kazoku-page-credits>; an embed page has the credit line",
   "language-picker": "no demo page has the language picker's row of buttons (inline) in its header; the header shows the globe and the current language code",
   "family-files": "the family's files from kazoku-ui 1.2 or later (@johnmorrisdotca/kazoku-ui/family-template, family-readme and family.css, with no copies in the repository), and this package in the list; or, with an older version, unedited copies: scripts/family-template.mjs (with the kazoku-ui language picker and theme switch in the header), scripts/family-readme.mjs and demo/family.css",
   "docs-site": "a documentation site: kazoku-ui's docs-site (the kazoku-docs-site command; or, with an older version, scripts/docs-site.mjs), docs/site.json and at least one guide in docs/guides/",
@@ -71,6 +78,29 @@ export const ITEMS = {
 
 const read = (path) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 const at = (root, ...parts) => join(root, ...parts);
+
+/** A selector that ends in a button: the element, or a class named for one. */
+const BUTTON = /(?:^|[\s>+~(,])button(?![\w-])[^\s>+~]*$|\.(?:btn|button|pill|chip)(?![\w-])[^\s>+~]*$|\[role="?button"?\][^\s>+~]*$/;
+/** A background or a border that draws something. */
+const DRAWN = /(?:^|;)\s*(?:background(?:-color)?|border(?:-color)?)\s*:\s*(?!(?:none|0|transparent|inherit|initial|unset)\s*(?:!important\s*)?(?:;|$))\S/;
+
+/** The selectors in demo/ that give a button a look of their own: [{ file, selector }]. */
+export function ownButtons(root = ".") {
+  const demo = at(root, "demo");
+  if (!existsSync(demo)) return [];
+  return readdirSync(demo, { recursive: true, withFileTypes: true })
+    .filter((one) => one.isFile() && /\.(?:css|html)$/.test(one.name) && one.name !== "family.css")
+    .flatMap((one) => {
+      const text = read(join(one.parentPath, one.name));
+      const css = (one.name.endsWith(".css") ? text : [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((style) => style[1]).join("\n")).replace(/\/\*[\s\S]*?\*\//g, "");
+      return [...css.matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+        .filter((rule) => DRAWN.test(rule[2]))
+        .flatMap((rule) => rule[1].split(/,(?![^(]*\))/))
+        .map((selector) => selector.trim().replace(/\s+/g, " "))
+        .filter((selector) => BUTTON.test(selector) && !/\.fam-/.test(selector))
+        .map((selector) => ({ file: join(one.parentPath, one.name).slice(at(root).length + 1), selector }));
+    });
+}
 
 /** The guides (English), as their files. */
 const guidesOf = (root) => (existsSync(at(root, "docs", "guides")) ? readdirSync(at(root, "docs", "guides")).filter((name) => name.endsWith(".md")) : []);
@@ -130,10 +160,28 @@ export function standardOf(root = ".") {
   for (const item of Object.keys(exempt)) if (!(item in ITEMS)) missing.push({ item, say: `package.json's family.notApplicable has "${item}", which is not on the list (${Object.keys(ITEMS).join(", ")})` });
 
   need("demo", existsSync(at(root, "demo", "index.html")), "add demo/index.html, made with the family's header and footer");
+  // The footer is in the page, as a tag or a build's placeholder, or a build or page script writes it. A copy of the family template only defines it.
+  const index = at(root, "demo", "index.html");
+  const writes = (names) => ["demo", "scripts"].map((dir) => at(root, dir)).some((dir) => existsSync(dir) && readdirSync(dir, { recursive: true, withFileTypes: true }).some((one) => one.isFile() && /\.(?:[cm]?[jt]sx?)$/.test(one.name) && !/^(family-template|check-standard)\.|\.(test|d)\./.test(one.name) && new RegExp(`(?<!function )\\b(${names})\\(`).test(read(join(one.parentPath ?? one.path, one.name)))));
+  const inDemo = (pattern) => !existsSync(index) || pattern.test(read(index));
+  const range = pkg.devDependencies?.[`@${OWNER}/kazoku-ui`] ?? pkg.dependencies?.[`@${OWNER}/kazoku-ui`] ?? "";
+  need("family-version", Number(/\d+/.exec(range)?.[0] ?? 0) >= MIN_KAZOKU, `set "@${OWNER}/kazoku-ui": "^${MIN_KAZOKU}.0.0" in devDependencies (now ${range || "absent"})`);
+  need("family-header", inDemo(/<!--\s*family:header\s*-->/) || writes("familyHeader"), "take the header of demo/index.html from familyHeader({ id }) (@johnmorrisdotca/kazoku-ui/family-template)");
+  need("family-tabs", inDemo(/<!--\s*family:tabs\s*-->/) || writes("withFamilyTabs|familyTabs"), "put the content of demo/index.html between <!--family:tabs--> and <!--/family:tabs-->, one <!--tab:id--> line for each tab, and build it with withFamilyTabs");
+  need("family-footer", !existsSync(index) || /<kazoku-page-footer\b|<!--\s*(family|frame):foot(er)?\s*-->/.test(read(index)) || writes("familyFooter|pageFooterHtml"), "put the family footer on demo/index.html: familyFooter({ id }) from @johnmorrisdotca/kazoku-ui/family-template, or the page frame's <kazoku-page-footer>");
+  const kept = pkg.family?.ownButtons ?? {};
+  const own = ownButtons(root);
+  const strange = [...new Set(own.filter(({ selector }) => String(kept[selector] ?? "").trim().length < 4).map(({ file, selector }) => `${selector} (${file})`))];
+  const gone = Object.keys(kept).filter((selector) => !own.some((one) => one.selector === selector));
+  need("family-buttons", strange.length === 0 && gone.length === 0, [
+    ...(strange.length ? [`use kazoku-ui's buttons in place of these, or say in package.json's family.ownButtons what each one is: ${strange.join("; ")}`] : []),
+    ...(gone.length ? [`take these out of package.json's family.ownButtons, because no CSS in demo/ has them: ${gone.join("; ")}`] : []),
+  ].join("; "));
   const pages = at(root, ".github", "workflows", "pages.yml");
   need("pages", existsSync(pages) && /deploy-pages/.test(read(pages)), "add .github/workflows/pages.yml (copy kazoku-ui's) and turn on GitHub Pages: gh api -X POST repos/" + OWNER + "/" + id + "/pages -f build_type=workflow");
   const readme = existsSync(at(root, "README.md")) ? read(at(root, "README.md")) : "";
   const home = `https://${OWNER}.github.io/${id}/`;
+  need("readme-family", /<!-- family:start\b[^>]*-->\s*(?!<!-- family:end)\S[\s\S]*?<!-- family:end -->/.test(readme), "add a \"The family\" heading to the README with <!-- family:start --> and <!-- family:end --> under it, and run kazoku-family-readme");
   need("homepage", String(pkg.homepage ?? "").replace(/\/?$/, "/") === home && readme.includes(home), `set "homepage": "${home}" in package.json, link to it from the README, and set it on the repository: gh repo edit ${OWNER}/${id} --homepage ${home}`);
   need("embed", existsSync(at(root, "demo", "embed.html")) || existsSync(at(root, "demo", "embed", "index.html")), "add demo/embed.html: a page for use in an iframe, which shows what its URL parameters select");
 
@@ -148,6 +196,7 @@ export function standardOf(root = ".") {
     const embed = /^embed(-3d|-page)?\.html$|-embed\.html$/.test(name);
     const lacks = [];
     if (!/<title>[^<]*\S[^<]*<\/title>|<!--(frame|family):head-->/.test(html)) lacks.push("a <title>");
+    if (name === "index.html" && /<!--\s*family:tabs\s*-->/.test(html)) return lacks.length > 0 ? [`${name} (${lacks.join(", ")})`] : [];
     if (!embed && !/<kazoku-page-header\b|<!--frame:header-->/.test(html)) lacks.push("<kazoku-page-header>");
     if (!/<kazoku-page-credits\b|<!--frame:credits-->/.test(html)) lacks.push("<kazoku-page-credits>");
     return lacks.length > 0 ? [`${name} (${lacks.join(", ")})`] : [];

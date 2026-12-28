@@ -4,15 +4,6 @@
  * the tray itself (src/ui/style.ts).
  */
 
-/* The two ways on from this page, the documentation and the plain-output page: links a finger can find. */
-.more .ways a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ink);
-  font-weight: 600;
-}
-
 /* "Put the dice on your own page". */
 kazoku-embed-panel {
   --kazoku-preview-width: 376px;
@@ -20,18 +11,18 @@ kazoku-embed-panel {
 .embed-options .fam-seg {
   max-width: 22rem;
 }
-.card {
-  margin-top: 24px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
+.embed-own,
+.one-die {
+  display: grid;
+  gap: 12px;
 }
-.card h2 {
-  font-size: 1.05rem;
+.one-die {
+  margin-top: 28px;
 }
-.card p {
-  color: var(--muted);
-  font-size: 0.9rem;
+.embed-own > *,
+.one-die > * {
+  min-width: 0;
+  margin-block: 0;
 }
 .embed-says {
   margin: 8px 0;
@@ -68,19 +59,6 @@ kazoku-embed-panel {
 }
 .solo-dice .kk-die {
   filter: drop-shadow(0 7px 6px rgba(0, 0, 0, 0.35));
-}
-
-:root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
-}
-kazoku-page-header {
-  margin-bottom: 12px;
-}
-@media (max-width: 1099px) {
-  header .intro {
-    flex-basis: 100%;
-  }
 }
 
 /* The tray's lines are as tall in Japanese as in English, so choosing a language never moves the dice to choose. */
