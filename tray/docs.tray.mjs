@@ -29,3 +29,20 @@ test("Japanese documentation is translated and the old API address reaches the n
   await open(page, "/korokoro/docs/reference/functions/roll.html");
   await expect(page.locator("h1")).toContainText("roll");
 });
+
+test("How to play explains the tray in both languages, and its notation link follows the language", async ({
+  page,
+}) => {
+  const facts = page.locator("#how .fam-facts dd");
+  const notation = page.locator('#how [data-say="howNotation"]');
+  await open(page, "?lang=en#how");
+  await expect(facts).toHaveText(Array(6).fill(/[a-z]/));
+  await expect(notation).toHaveAttribute("href", "docs/guides/roll-with-notation.html");
+  await expect(page.locator("footer")).toContainText("Kenney");
+  await page.goto("/?lang=ja#how");
+  await page.reload();
+  await expect(facts).toHaveText(Array(6).fill(/[ぁ-ん]/));
+  await expect(notation).toHaveAttribute("href", "docs/ja/guides/roll-with-notation.html");
+  await page.locator('[data-family-tabs] [role="tab"][href="#play"]').click();
+  await expect(page.locator('[data-testid="kk-tray"]')).toBeVisible();
+});

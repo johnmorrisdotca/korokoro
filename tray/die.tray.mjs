@@ -9,7 +9,7 @@ const face = async (page, selector) => Number(await page.locator(selector).getAt
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 test("a die that rolls: a tap throws it onto a face it has, and says so", async ({ page }) => {
-  const errors = await open(page, "?lang=en");
+  const errors = await open(page, "?lang=en#one-die");
   await expect(page.locator(rolls)).toHaveJSProperty("tagName", "BUTTON");
   await expect(page.locator(rolls)).toHaveAttribute("aria-label", "d20 showing 20. Tap to roll");
   const seen = new Set();
@@ -29,7 +29,7 @@ test("a die that rolls: a tap throws it onto a face it has, and says so", async 
 });
 
 test("a die that does not roll shows the face it is given, and a tap does nothing", async ({ page }) => {
-  const errors = await open(page, "?lang=en");
+  const errors = await open(page, "?lang=en#one-die");
   await expect(page.locator(shows)).toHaveJSProperty("tagName", "SPAN");
   await expect(page.locator(shows)).toHaveAttribute("role", "img");
   await expect(page.locator(shows)).toHaveAttribute("aria-label", "d20 showing 20");
@@ -50,7 +50,7 @@ test("a die that does not roll shows the face it is given, and a tap does nothin
 });
 
 test("a d6's one pip is red, and black when asked, on the die and on the tray", async ({ page }) => {
-  await open(page, "?lang=en");
+  await open(page, "?lang=en#one-die");
   await tap(page, '[data-testid="solo-kind"] [data-sides="6"]');
   await tap(page, '[data-testid="solo-next"]');
   await expect(page.locator(shows)).toHaveAttribute("data-face", "1");
@@ -70,7 +70,7 @@ test("a d6's one pip is red, and black when asked, on the die and on the tray", 
 });
 
 test("the die is one steady square, never selectable, and the page still fits", async ({ page }) => {
-  await open(page, "?lang=en");
+  await open(page, "?lang=en#one-die");
   const box = (selector) =>
     page.locator(selector).evaluate((el) => {
       const r = el.closest(".kk-solo").getBoundingClientRect();
@@ -86,7 +86,7 @@ test.describe("with motion allowed", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("it tumbles inside its square, and lands after the throw it was given", async ({ page }) => {
-    await open(page, "?lang=en");
+    await open(page, "?lang=en#one-die");
     const square = () =>
       page.locator(rolls).evaluate((el) => {
         const r = el.closest(".kk-solo").getBoundingClientRect();
@@ -103,7 +103,7 @@ test.describe("with motion allowed", () => {
   });
 
   test("a throw in the middle of a tumble is not taken", async ({ page }) => {
-    await open(page, "?lang=en");
+    await open(page, "?lang=en#one-die");
     const landings = await page.evaluate(async () => {
       const { mountDie } = await import("/dist/index.js");
       const box = document.createElement("div");
@@ -122,7 +122,7 @@ test.describe("with motion allowed", () => {
 });
 
 test("a seeded die throws the same faces every time", async ({ page }) => {
-  await open(page, "?lang=en");
+  await open(page, "?lang=en#one-die");
   const run = () =>
     page.evaluate(async () => {
       const { mountDie, seededSource } = await import("/dist/index.js");
@@ -145,7 +145,7 @@ test("a seeded die throws the same faces every time", async ({ page }) => {
 });
 
 test("the element: a die by tag, one that shows a face, and an event for each throw", async ({ page }) => {
-  const errors = await open(page, "?lang=en");
+  const errors = await open(page, "?lang=en#one-die");
   await page.addScriptTag({ type: "module", content: 'import "/dist/element-define.js";' });
   await page.evaluate(() => {
     const holder = document.createElement("div");
@@ -171,7 +171,7 @@ test("the element: a die by tag, one that shows a face, and an event for each th
 });
 
 test("in Japanese the die speaks Japanese", async ({ page }) => {
-  await open(page, "?lang=ja");
+  await open(page, "?lang=ja#one-die");
   await expect(page.locator(rolls)).toHaveAttribute("aria-label", "d20、出目は 20。タップで振る");
   expect(await fits(page)).toBeLessThanOrEqual(0);
 });

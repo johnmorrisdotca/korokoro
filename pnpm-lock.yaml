@@ -15,8 +15,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.17.1
-        version: 1.17.1(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: ^2.1.3
+        version: 2.1.3(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -406,14 +406,17 @@ packages:
   '@gerrit0/mini-shiki@3.23.0':
     resolution: {integrity: sha512-bEMORlG0cqdjVyCEuU0cDQbORWX+kYCeo0kV1lbxF5bt4r7SID2l9bqsxJEM0zndaxpOUT7riCyIVEuqq/Ynxg==}
 
-  '@johnmorrisdotca/kazoku-ui@1.17.1':
-    resolution: {integrity: sha512-/Q7Hj1YczYBUQWQ+oIGUVauCBKoLd5EMA+k5d3oexfYxRHM18oSQzAM0p0MmenDxzzzHJ4uYmUECRok0vtCAbg==}
+  '@johnmorrisdotca/kazoku-ui@2.1.3':
+    resolution: {integrity: sha512-aPJy1BMZc6/aZLoq9XN0ooPmt22m/7KVpmvPwLh6ZbLkcjAKMhuvCjXDRKJkN5V3SkcfwpydXea8OrltDLDZjQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       esbuild: '>=0.25.0'
       marked: '>=15.0.0'
       pagefind: '>=1.0.0'
+      radix-ui: '>=1.6.0'
+      react: '>=19.0.0'
+      react-dom: '>=19.0.0'
       three: '>=0.160.0'
       typescript: '>=5.0.0'
     peerDependenciesMeta:
@@ -423,10 +426,21 @@ packages:
         optional: true
       pagefind:
         optional: true
+      radix-ui:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
       three:
         optional: true
       typescript:
         optional: true
+
+  '@johnmorrisdotca/ludishtein@1.1.0':
+    resolution: {integrity: sha512-04gMenfg+TUe57aZ/xSxdxA72fAz2/khF0RYcoI18vtWjK4oLMp4WyaG06zDQXsfyz1Huap2FJoHQe/BG7YHVA==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -1469,12 +1483,18 @@ snapshots:
       '@shikijs/types': 3.23.0
       '@shikijs/vscode-textmate': 10.0.2
 
-  '@johnmorrisdotca/kazoku-ui@1.17.1(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@2.1.3(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)':
+    dependencies:
+      '@johnmorrisdotca/ludishtein': 1.1.0
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.0
       pagefind: 1.5.2
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
       typescript: 5.9.3
+
+  '@johnmorrisdotca/ludishtein@1.1.0': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 

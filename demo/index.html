@@ -17,13 +17,12 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
+      <!--family:tabs-->
+      <!--tab:play-->
       <div id="roller"></div>
-      <!-- family:unreviewed -->
       <section class="more" aria-labelledby="more-title">
         <h2 id="more-title" data-say="moreTitle"></h2>
         <p data-say="moreText"></p>
-        <p class="ways"><a href="docs/" data-say="docs"></a> · <a href="api/" data-say="plain"></a></p>
         <ul>
           <li><button type="button" data-roll="4d6dl1"><code>4d6dl1</code><span data-say="ex1"></span></button></li>
           <li><button type="button" data-roll="6#4d6dl1"><code>6#4d6dl1</code><span data-say="ex10"></span></button></li>
@@ -37,7 +36,36 @@
           <li><button type="button" data-roll="2d20kh1+5"><code>2d20kh1+5</code><span data-say="ex9"></span></button></li>
         </ul>
       </section>
-      <section class="more" aria-labelledby="solo-title" id="one-die">
+      <!--tab:how-->
+      <dl class="fam-facts">
+        <div><dt data-say="howPick"></dt><dd data-say="howPickText"></dd></div>
+        <div><dt data-say="howHold"></dt><dd data-say="howHoldText"></dd></div>
+        <div><dt data-say="howType"></dt><dd data-say="howTypeText"></dd></div>
+        <div><dt data-say="howGames"></dt><dd data-say="howGamesText"></dd></div>
+        <div><dt data-say="howWar"></dt><dd data-say="howWarText"></dd></div>
+        <div><dt data-say="howOdds"></dt><dd data-say="howOddsText"></dd></div>
+      </dl>
+      <p><a class="fam-button" href="docs/guides/roll-with-notation.html" data-say="howNotation">The whole notation</a></p>
+      <!--tab:use-->
+      <section class="embed-own" aria-labelledby="embed-title" id="embed">
+        <h2 id="embed-title" data-say="embedTitle"></h2>
+        <p data-say="embedText"></p>
+        <p><a class="fam-button" href="builder.html" data-say="pageBuilder">Build an embed</a></p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue iframe" size="360" aspect="1.5" open-href="embed/" docs-href="docs/index.html">
+          <div slot="options" class="embed-options">
+            <div class="fam-row" data-help-en="How much of the tray the code below shows. The preview and the code change with it." data-help-ja="下のコードが表示するトレイの範囲です。プレビューとコードがそれに合わせて変わります。">
+              <span class="fam-label" id="embed-size-label" data-say="embedSize"></span>
+              <div class="fam-seg" id="embed-size" role="group" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-size="small" data-say="embedSmall"></button>
+                <button type="button" data-size="medium" data-say="embedMedium"></button>
+                <button type="button" data-size="large" data-say="embedLarge"></button>
+              </div>
+            </div>
+            <p class="embed-says" id="embed-says" data-testid="embed-says"></p>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <section class="one-die" aria-labelledby="solo-title" id="one-die">
         <h2 id="solo-title" data-say="soloTitle"></h2>
         <p data-say="soloText"></p>
         <div class="fam-row" data-help-en="Pick the size of the two dice below: from a d4 to a d100." data-help-ja="下の2つのダイスの面数を選びます（d4からd100まで）。">
@@ -59,33 +87,16 @@
         <pre><code>&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/korokoro@1/dist/element-define.js"&gt;&lt;/script&gt;
 &lt;korokoro-die sides="20" size="large"&gt;&lt;/korokoro-die&gt;                    &lt;!-- a die a tap rolls --&gt;
 &lt;korokoro-die sides="6" face="5" rollable="off"&gt;&lt;/korokoro-die&gt;        &lt;!-- a die that shows a 5 --&gt;</code></pre>
+        <p><a class="fam-button" href="api/" data-say="plain">Dice as plain text, from an address</a></p>
       </section>
-      <section class="fam-panel card" aria-labelledby="embed-title" id="embed">
-        <h2 id="embed-title" data-say="embedTitle"></h2>
-        <p data-say="embedText"></p>
-        <p><a href="builder.html" data-say="pageBuilder"></a></p>
-        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue iframe" size="360" aspect="1.5" open-href="embed/" docs-href="docs/index.html">
-          <div slot="options" class="embed-options">
-            <div class="fam-row" data-help-en="How much of the tray the code below shows. The preview and the code change with it." data-help-ja="下のコードが表示するトレイの範囲です。プレビューとコードがそれに合わせて変わります。">
-              <span class="fam-label" id="embed-size-label" data-say="embedSize"></span>
-              <div class="fam-seg" id="embed-size" role="group" aria-labelledby="embed-size-label" data-testid="embed-size">
-                <button type="button" data-size="small" data-say="embedSmall"></button>
-                <button type="button" data-size="medium" data-say="embedMedium"></button>
-                <button type="button" data-size="large" data-say="embedLarge"></button>
-              </div>
-            </div>
-            <p class="embed-says" id="embed-says" data-testid="embed-says"></p>
-          </div>
-        </kazoku-embed-panel>
-      </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <script>
       /* family:script */
     </script>
     <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>
     <script type="module">
       import { mountDie, mountRoller, parseNotation } from "./dist/index.js";
       import { mountPanel } from "./embed-panel.js";
@@ -108,10 +119,22 @@
           ex8: "A die of your own: any faces you like",
           ex9: "Advantage: two d20, keep the highest, add 5",
           ex10: "Six ability scores in one tap",
-          docs: "Read the documentation",
           pageDocs: "Docs",
           pageBuilder: "Build an embed",
           pageApi: "API",
+          howPick: "Pick and roll",
+          howPickText: "Tap the dice you want, up to ten, then roll. The total is worked out for you.",
+          howHold: "Hold some",
+          howHoldText: "After a roll, tap a die to hold it. The next roll throws only the rest.",
+          howType: "Type a roll",
+          howTypeText: "Write the dice in the notation box: 2d6+3 is two six-sided dice plus 3, and 4d6dl1 drops the lowest of four.",
+          howGames: "Games",
+          howGamesText: "Choose a game under Games. Korokoro rolls its dice and reads the result, and your table keeps the turns and the score.",
+          howWar: "Dice War",
+          howWarText: "Everyone rolls, and the highest total scores a point. Those who tie for highest roll again, for every point at stake.",
+          howOdds: "Odds",
+          howOddsText: "The Odds tab counts every way the dice can fall and gives the exact chance of each total.",
+          howNotation: "The whole notation",
           plain: "Dice as plain text, from an address",
           embedTitle: "Put the dice on your own page",
           embedText: "Choose how much of the tray you want, and copy the code. It shows the dice you rolled last here, and works on any site: nothing to install and nothing to pay.",
@@ -153,7 +176,19 @@
           pageDocs: "ドキュメント",
           pageBuilder: "埋め込みコードの作成",
           pageApi: "API",
-          docs: "ドキュメントを読む",
+          howPick: "選んで振る",
+          howPickText: "使うダイスを10個までタップして選び、振ります。合計は自動で計算します。",
+          howHold: "残して振り直す",
+          howHoldText: "振ったあと、ダイスをタップするとホールドできます。次は残りのダイスだけを振ります。",
+          howType: "表記で振る",
+          howTypeText: "表記欄に入力します。2d6+3 は六面ダイス2個に3を足し、4d6dl1 は4個のうち最小の1個を除きます。",
+          howGames: "ゲーム",
+          howGamesText: "「ゲーム」から選ぶと、そのゲームのダイスを振って結果を読みます。順番と得点は、遊ぶ人が管理します。",
+          howWar: "ダイスウォー",
+          howWarText: "全員がダイスを振り、合計がいちばん大きい人が1点です。同点なら、並んだ人だけがもう一度振り、かかっている点をすべて取ります。",
+          howOdds: "確率",
+          howOddsText: "「確率」では、すべての出方を数えて、それぞれの合計が出る正確な確率を表示します。",
+          howNotation: "表記のすべて",
           plain: "アドレスからダイスを振り、テキストで受け取る",
           embedTitle: "自分のページにダイスを置く",
           embedText: "トレイをどこまで表示するかを選び、コードをコピーしてください。ここで最後に振ったダイスが入ります。どのサイトでも使え、インストールも費用も不要です。",
@@ -183,7 +218,8 @@
       let rollDie;
       let showDie;
       function docsLink(lang) {
-        for (const link of document.querySelectorAll('[data-say="pageDocs"], [data-say="docs"]')) link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+        for (const link of document.querySelectorAll('header [data-say="pageDocs"]')) link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+        document.querySelector('[data-say="howNotation"]').setAttribute("href", `docs/${lang === "ja" ? "ja/" : ""}guides/roll-with-notation.html`);
       }
       const language = familyLanguage({ id: "korokoro", words: WORDS, onChange: (lang) => { roller.setLocale(lang); rollDie.setLocale(lang); showDie.setLocale(lang); docsLink(lang); } });
       docsLink(language.lang);

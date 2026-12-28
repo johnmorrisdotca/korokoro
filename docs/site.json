@@ -8,6 +8,11 @@
     "en": "Korokoro describes something small rolling in Japanese.",
     "ja": "「コロコロ」は、小さなものが転がる様子を表す言葉です。"
   },
+  "credits": {
+    "en": "Korokoro draws its own dice (MIT). The dice sounds are from Kenney's Casino Audio (CC0).",
+    "ja": "ダイスの絵は Korokoro のために描いたものです（MIT）。音は Kenney の Casino Audio（CC0）です。",
+    "href": "https://github.com/johnmorrisdotca/korokoro/blob/main/SOUNDS.md"
+  },
   "entries": {
     ".": {
       "en": "Rolls and exact odds",

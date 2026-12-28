@@ -31,7 +31,7 @@ test("the embed page speaks Japanese when asked, and falls back to two d6", asyn
 });
 
 test("the demo's panel writes the tag and the iframe for the size chosen", async ({ page }) => {
-  const errors = await open(page, "/?lang=en");
+  const errors = await open(page, "/?lang=en#embed");
   const panel = page.getByTestId("embed-panel");
   const code = panel.locator('[part="code"]');
   await panel.scrollIntoViewIfNeeded();
@@ -48,7 +48,7 @@ test("the demo's panel writes the tag and the iframe for the size chosen", async
 test("the cloth: chosen on the header's patches, the demo's tray and the code follow; the embed and the element take it by name", async ({
   page,
 }) => {
-  const errors = await open(page, "/?lang=en&cloth=red");
+  const errors = await open(page, "/?lang=en&cloth=red#embed");
   const code = page.getByTestId("embed-panel").locator('[part="code"]');
   const preview = page.getByTestId("embed-preview");
   // Every patch is named and big enough to press; the address's cloth is the one pressed.
