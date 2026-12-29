@@ -47,6 +47,13 @@ const row = (id, kind, names, en, ja, extra = {}) => ({
   ...extra,
 });
 const both = (id) => ({ roller: id, die: id });
+const sizeChoices = {
+  choices: ["small", "medium", "large"],
+  choiceLabels: {
+    en: { small: "Small", medium: "Medium", large: "Large" },
+    ja: { small: "小", medium: "中", large: "大" },
+  },
+};
 const options = [
   row(
     "notation",
@@ -78,14 +85,7 @@ const options = [
     { roller: "size" },
     ["Display size", "Small, medium or large."],
     ["表示の大きさ", "小・中・大を選びます。"],
-    {
-      default: "large",
-      choices: ["small", "medium", "large"],
-      choiceLabels: {
-        en: { small: "Small", medium: "Medium", large: "Large" },
-        ja: { small: "小", medium: "中", large: "大" },
-      },
-    },
+    { default: "large", ...sizeChoices },
   ),
   row(
     "size",
@@ -93,7 +93,7 @@ const options = [
     { die: "size" },
     ["Display size", "Small, medium or large."],
     ["表示の大きさ", "小・中・大を選びます。"],
-    { default: "medium", choices: ["small", "medium", "large"] },
+    { default: "medium", ...sizeChoices },
   ),
   row(
     "width",
@@ -315,6 +315,13 @@ const builder = familyEmbedBuilder({
     return undefined;
   },
 });
+// The tray defaults to large, but its embed page defaults to medium.
+const { embedAddress } = builder;
+builder.embedAddress = (list, settings, maker) => {
+  const href = embedAddress(list, settings, maker);
+  if (maker === "roller" && (settings["tray-size"] ?? "large") === "large") return `${href}&size=large`;
+  return href;
+};
 builder.validateCoverage({ roller: KorokoroRoller.observedAttributes, die: KorokoroDie.observedAttributes });
 mounted = builder.mount({
   words,

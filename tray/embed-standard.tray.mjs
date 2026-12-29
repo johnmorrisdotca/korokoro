@@ -69,11 +69,26 @@ test("the shared builder makes both a tray and a die and shares every host forma
   await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/die\/\?sides=20&/);
   await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("ダイス1個");
+  await expect(page.getByTestId("opt-size").getByRole("button")).toHaveText(["小", "中", "大"]);
   await expect(tabs.first()).toHaveText("カスタム要素");
   await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("ダイスの絵");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("the builder opens a large tray even after reloading its shared settings", async ({ page }) => {
+  const errors = await open(page, "/builder.html?lang=en");
+  const link = page.getByTestId("bld-embed").locator('[part="open"]');
+  await page.getByTestId("opt-tray-size").locator('[data-value="large"]').click();
+  await expect(page.getByTestId("bld-stage").locator(".kk-panels")).toBeVisible();
+  await expect(link).toHaveAttribute("href", /[?&]size=large(&|$)/);
+  await page.reload();
+  await expect(link).toHaveAttribute("href", /[?&]size=large(&|$)/);
+  await page.goto(await link.evaluate((anchor) => anchor.href));
+  await expect(page.locator(".kk-root")).toHaveAttribute("data-size", "large");
+  await expect(page.locator(".kk-panels")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
