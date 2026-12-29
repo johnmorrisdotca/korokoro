@@ -5,19 +5,104 @@ import { open } from "./tray.mjs";
 test("the shared builder makes both a tray and a die and shares every host format", async ({ page }) => {
   const errors = await open(page, "/builder.html?lang=en");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
-  await expect(page.locator("#bld-code")).toContainText("korokoro-roller");
-  await expect(page.locator("#bld-code")).toContainText('storage="none"');
+  const panel = page.getByTestId("bld-embed");
+  const code = panel.locator('[part="code"]');
+  const tabs = panel.getByRole("tab");
+  const formats = ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"];
+  const names = [
+    "Custom element",
+    "iframe",
+    "ES module",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "Plain HTML",
+    "iframe URL",
+  ];
+  await expect(page.getByTestId("bld-makers").getByRole("button")).toHaveText(["A dice tray", "One die"]);
+  await expect(page.getByTestId("bld-stage").locator("korokoro-roller")).toBeVisible();
+  await expect(page.locator("#bld-groups [data-option]")).toHaveCount(18);
+  await expect(page.getByTestId("opt-tray-size").getByRole("button")).toHaveText(["Small", "Medium", "Large"]);
+  await expect(panel.locator('[part="size"]')).toBeHidden();
+  await expect(panel.locator('[part="preview"]')).toBeHidden();
+  await expect(panel.locator('[part="note"]')).toContainText("differ from the defaults");
+  await expect(panel.locator('[part="credits"]')).toContainText("Kenney");
+  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
+  await expect(panel.locator('button[slot="actions"]')).toHaveText(["Copy a link to these dice", "Start again"]);
+  await expect(panel.getByRole("link")).toHaveText(["Open the embed page", "Read the docs"]);
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/\?notation=2d6&/);
+  await expect(code).toContainText("korokoro-roller");
+  await expect(code).toContainText('storage="none"');
+  await expect(code).toContainText('size="small"');
+  await expect(tabs).toHaveText(names);
+  for (const format of formats) {
+    await panel.locator(`[data-kind="${format}"]`).click();
+    const expected = format === "iframe" || format === "url" ? "/embed/?notation=2d6" : "korokoro-roller";
+    await expect(code).toContainText(expected);
+  }
   await page.locator('[data-maker="die"]').click();
   await expect(page.locator("#bld-stage korokoro-die .kk-die")).toBeVisible();
+  await expect(page.locator("#bld-groups [data-option]")).toHaveCount(13);
+  await expect(page.getByTestId("opt-size").getByRole("button")).toHaveText(["Small", "Medium", "Large"]);
+  await expect(page.getByTestId("opt-sides").getByRole("button")).toHaveText([
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "20",
+    "100",
+    "F",
+  ]);
   await page.locator('[data-option="sides"] [data-value="20"]').click();
-  for (const format of ["iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
-    await page.locator(`#bld-formats [data-format="${format}"]`).click();
-    await expect(page.locator("#bld-code")).not.toHaveText("");
+  await expect(tabs).toHaveText(names);
+  for (const format of formats) {
+    const tab = panel.locator(`[data-kind="${format}"]`);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(code).toContainText(format === "iframe" || format === "url" ? "/embed/die/?sides=20" : "korokoro-die");
+    await expect(page).toHaveURL(new RegExp(`&show=${format}$`));
   }
-  await expect(page.locator("#bld-code")).toContainText("/embed/die/?sides=20");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/die\/\?sides=20&/);
   await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("ダイス1個");
+  await expect(tabs.first()).toHaveText("カスタム要素");
+  await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
+  await expect(panel.locator('[part="credits"]')).toContainText("ダイスの絵");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("Copy code, a shared builder link and Start again follow the selected die and tab", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.copied = [];
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text) => window.copied.push(text) },
+    });
+  });
+  const errors = await open(page, "/builder.html?lang=en#make=die&sides=20&show=react");
+  const panel = page.getByTestId("bld-embed");
+  const code = panel.locator('[part="code"]');
+  await expect(code).toContainText('sides="20"');
+  await page.getByTestId("opt-size").locator('[data-value="large"]').click();
+  await expect(code).toContainText('size="large"');
+  await panel.locator('[part="copy"]').click();
+  await page.getByTestId("bld-link").click();
+  await expect(page.getByTestId("bld-copied")).toHaveText("The link is copied.");
+  const snippet = await code.textContent();
+  const copied = await page.evaluate(() => window.copied);
+  expect(copied).toEqual([snippet, page.url()]);
+  await page.reload();
+  await expect(panel.getByRole("tab", { name: "React 19" })).toHaveAttribute("aria-selected", "true");
+  await expect(code).toHaveText(snippet);
+  await page.getByTestId("bld-reset").click();
+  await expect(code).toContainText("korokoro-die");
+  await expect(code).not.toContainText("sides=");
+  await expect(code).not.toContainText("size=");
   expect(errors).toEqual([]);
 });
 

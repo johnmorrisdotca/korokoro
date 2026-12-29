@@ -26,7 +26,13 @@ tray.destroy();
 <korokoro-roller notation="2d6" size="small" sound="off"></korokoro-roller>
 ```
 
-[Try both single dice](https://johnmorrisdotca.github.io/korokoro/#one-die), [Try the live tray](https://johnmorrisdotca.github.io/korokoro/embed/?notation=2d6&size=small&lang=en) or [build your own setup](https://johnmorrisdotca.github.io/korokoro/builder.html). The builder supplies framework snippets, validated iframe URLs and copied setup links. The frame stores nothing. [Element attributes, events and the original embedding reference](../embedding.md) describe the full contract.
+[Try both single dice](https://johnmorrisdotca.github.io/korokoro/#one-die) or [try the live tray](https://johnmorrisdotca.github.io/korokoro/embed/?notation=2d6&size=small&lang=en). The frame stores nothing. [Element attributes, events and the original embedding reference](../embedding.md) describe the full contract.
+
+## Build your own setup
+
+In the [embed builder](https://johnmorrisdotca.github.io/korokoro/builder.html), choose **A dice tray** or **One die**. Set the display size and try the dice in the preview. **Open the embed page** shows the same setup on its own page.
+
+Choose a tab under **The code** and press **Copy code**. For a page that asks for an address, use **iframe URL**. **Copy a link to these dice** shares the builder settings and the selected tab. **Start again** resets the settings for the tray or die you chose.
 
 ## Receive a frame message
 

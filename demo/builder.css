@@ -14,9 +14,6 @@ kazoku-page-header {
 .family-bld-controls {
   min-width: 0;
 }
-.family-bld-preview .fam-actions {
-  margin-top: 12px;
-}
 .family-bld-stage {
   display: flex;
   justify-content: center;
@@ -68,10 +65,6 @@ kazoku-page-header {
 .family-bld-code {
   margin-top: 24px;
 }
-.family-bld-code pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 @media (max-width: 1099px) {
   header .intro {
     flex-basis: 100%;
@@ -81,13 +74,6 @@ kazoku-page-header {
   .family-bld-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.family-bld-code .fam-tabs {
-  flex-wrap: wrap;
-}
-.family-bld-code .fam-tabs button {
-  min-width: 90px;
 }
 
 .family-bld-layout {
