@@ -21,7 +21,7 @@ you need and ignore the rest.
 ```json
 {
   "format": 1,
-  "generator": "korokoro 1.18.2",
+  "generator": "korokoro 1.19.0",
   "rolls": [
     {
       "id": "…",
