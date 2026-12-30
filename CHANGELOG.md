@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ## [1.19.0] - 2026-12-29
 
-- The dice builder puts Copy code, Copy a link and Start again beside the nine code tabs. You can open the configured tray or die and read the docs there. / ダイスの埋め込みビルダーでは、9つのコードタブのそばに、コードのコピー、リンクのコピー、最初からやり直すボタンをまとめました。設定したトレイやダイスを開いたり、ドキュメントを読んだりできます。
+- The dice builder puts Copy code, Copy a link and Start again beside the nine code tabs. You can open the configured tray or die and read the docs there. / ダイスの埋め込みビルダーでは、9つのコードのタブのそばに「コードをコピー」「このダイスへのリンクをコピー」「最初からやり直す」をまとめました。そこから、設定したトレイやダイスを開いたり、ドキュメントを読んだりできます。
 
 ## [1.18.2] - 2026-12-28
 
