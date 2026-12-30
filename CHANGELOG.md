@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-29
+
+- The dice builder puts Copy code, Copy a link and Start again beside the nine code tabs. You can open the configured tray or die and read the docs there. / ダイスの埋め込みビルダーでは、9つのコードのタブのそばに「コードをコピー」「このダイスへのリンクをコピー」「最初からやり直す」をまとめました。そこから、設定したトレイやダイスを開いたり、ドキュメントを読んだりできます。
+
 ## [1.18.2] - 2026-12-28
 
 - The demo's "Put the dice on your own page" is the family's embed panel: HTML, ES module, React, Vue and iframe code with a preview, at the dice last rolled.
@@ -642,7 +646,8 @@ Nothing that was exported has changed.
 - `DiceRoller`, a React component, from `@johnmorrisdotca/korokoro/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.2...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/korokoro/compare/v1.19.0...HEAD
+[1.19.0]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.2...v1.19.0
 [1.18.2]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.1...v1.18.2
 [1.18.1]: https://github.com/johnmorrisdotca/korokoro/compare/v1.18.0...v1.18.1
 [1.18.0]: https://github.com/johnmorrisdotca/korokoro/compare/v1.17.0...v1.18.0

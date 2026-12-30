@@ -35,6 +35,12 @@ test("the demo's panel writes the tag and the iframe for the size chosen", async
   const panel = page.getByTestId("embed-panel");
   const code = panel.locator('[part="code"]');
   await panel.scrollIntoViewIfNeeded();
+  await expect(panel.getByRole("tab")).toHaveText(["HTML", "ES module", "React", "Vue", "iframe"]);
+  await expect(panel.getByTestId("embed-size").getByRole("button")).toHaveText(["Small", "Medium", "Large"]);
+  await expect(panel.getByTestId("embed-preview")).toBeVisible();
+  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
+  await expect(panel.getByRole("link")).toHaveText(["Open the embed page", "Read the docs"]);
+  await expect(panel.locator('[part="credits"]')).toContainText("MIT");
   await expect(code).toContainText('<korokoro-roller notation="2d6" size="medium">');
   await panel.locator('[data-testid="embed-size"] [data-size="small"]').click();
   await expect(code).toContainText('<korokoro-roller notation="2d6" size="small">');

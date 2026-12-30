@@ -69,7 +69,7 @@ test.describe("visual regressions", () => {
         await expect(page.getByTestId("kk-total")).toContainText("2d20kh1+5");
       } else if (name === "builder") {
         await page.getByRole("button", { name: "One die" }).click();
-        await expect(page.getByTestId("bld-code")).toContainText("korokoro-die");
+        await expect(page.getByTestId("bld-embed").locator('[part="code"]')).toContainText("korokoro-die");
       }
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.mouse.move(0, 0);

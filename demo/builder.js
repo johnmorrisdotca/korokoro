@@ -3,7 +3,8 @@
 import { KorokoroDie, KorokoroRoller } from "./dist/element.js";
 import { VERSION } from "./dist/index.js";
 import "./dist/element-define.js";
-import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
+import "./embed-panel.js";
+import { builderCredits, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
 
 const words = {
   en: {
@@ -46,6 +47,13 @@ const row = (id, kind, names, en, ja, extra = {}) => ({
   ...extra,
 });
 const both = (id) => ({ roller: id, die: id });
+const sizeChoices = {
+  choices: ["small", "medium", "large"],
+  choiceLabels: {
+    en: { small: "Small", medium: "Medium", large: "Large" },
+    ja: { small: "小", medium: "中", large: "大" },
+  },
+};
 const options = [
   row(
     "notation",
@@ -77,14 +85,7 @@ const options = [
     { roller: "size" },
     ["Display size", "Small, medium or large."],
     ["表示の大きさ", "小・中・大を選びます。"],
-    {
-      default: "large",
-      choices: ["small", "medium", "large"],
-      choiceLabels: {
-        en: { small: "Small", medium: "Medium", large: "Large" },
-        ja: { small: "小", medium: "中", large: "大" },
-      },
-    },
+    { default: "large", ...sizeChoices },
   ),
   row(
     "size",
@@ -92,7 +93,7 @@ const options = [
     { die: "size" },
     ["Display size", "Small, medium or large."],
     ["表示の大きさ", "小・中・大を選びます。"],
-    { default: "medium", choices: ["small", "medium", "large"] },
+    { default: "medium", ...sizeChoices },
   ),
   row(
     "width",
@@ -255,12 +256,22 @@ for (const option of options) {
 const formats = ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"];
 const sides = { small: 48, medium: 96, large: 150 };
 let mounted;
-const page = globalThis.familyLanguage({ id: "korokoro", words, onChange: () => mounted?.draw() });
+const docs = { en: "docs/index.html", ja: "docs/ja/index.html" };
+const page = globalThis.familyLanguage({
+  id: "korokoro",
+  words,
+  onChange: (lang) => {
+    document.getElementById("bld-embed").docsHref = docs[lang];
+    mounted?.draw();
+  },
+});
 const builder = familyEmbedBuilder({
   id: "korokoro",
   packageName: "@johnmorrisdotca/korokoro",
   major: VERSION.split(".")[0],
   site: "https://johnmorrisdotca.github.io/korokoro/",
+  docsHref: docs[page.lang],
+  credits: ({ lang }) => builderCredits[lang],
   title: "Korokoro · dice",
   titleJa: "ダイスの埋め込み",
   options,
@@ -304,6 +315,13 @@ const builder = familyEmbedBuilder({
     return undefined;
   },
 });
+// The tray defaults to large, but its embed page defaults to medium.
+const { embedAddress } = builder;
+builder.embedAddress = (list, settings, maker) => {
+  const href = embedAddress(list, settings, maker);
+  if (maker === "roller" && (settings["tray-size"] ?? "large") === "large") return `${href}&size=large`;
+  return href;
+};
 builder.validateCoverage({ roller: KorokoroRoller.observedAttributes, die: KorokoroDie.observedAttributes });
 mounted = builder.mount({
   words,
