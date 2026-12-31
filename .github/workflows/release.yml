@@ -1,57 +1,21 @@
 name: Release
-# A version tag builds the package, attaches its tarball to a GitHub release,
-# and publishes that version to npm.
-# Run by hand (Actions → Release → Run workflow) from main, it tags the commit
-# with package.json's version itself: for a checkout that cannot push tags.
-#
-# npm trusts this workflow by name (npmjs.com → the package → Settings →
-# Trusted Publisher), so publishing needs no token and no secret: GitHub proves
-# which repository and workflow is asking.
+# Run by hand (Actions > Release > Run workflow) from main, or push a v<version> tag. The steps are Kazoku UI's shared
+# release workflow (docs/release-workflow.md there). One job checks the package and packs it. A second job, which runs
+# none of the package's code, publishes that tarball with npm publish --provenance. The GitHub release's notes come from
+# scripts/release-notes.mjs.
+# npm trusts this file by name (npmjs.com > the package > Settings > Trusted Publisher: release.yml), so publishing
+# needs no token and no secret.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: write
   id-token: write
 jobs:
   release:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          registry-url: https://registry.npmjs.org
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - name: The tag is the version in package.json
-        run: |
-          VERSION="$(node -p "require('./package.json').version")"
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then test "v$VERSION" = "$GITHUB_REF_NAME"; fi
-          {
-            echo "VERSION=$VERSION"
-            echo "TAG=v$VERSION"
-            echo "NAME=$(node -p "require('./package.json').name")"
-          } >> "$GITHUB_ENV"
-      - run: pnpm pack
-      - name: Attach the tarball to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" ./*.tgz --clobber
-          else
-            node scripts/release-notes.mjs "$VERSION" > "$RUNNER_TEMP/notes.md"
-            gh release create "$TAG" ./*.tgz --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
-          fi
-      - name: Publish to npm, unless this version is already there
-        run: |
-          npm install -g npm@latest
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            echo "$NAME@$VERSION is already on npm."
-          else
-            npm publish --access public --provenance --ignore-scripts
-          fi
+    uses: johnmorrisdotca/kazoku-ui/.github/workflows/reusable-release.yml@v2.6.0
+    with:
+      check-command: pnpm check && pnpm build
+      github-release: true
